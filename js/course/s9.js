@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 9: virtual machines, backup, recovery
-import { L, S, R, Q, K, has, same, labels } from './lib.js';
-import { ADM, csv, onM } from './s1.js';
-import { NOW, D, F, GB, MB, SYS, mkAcl, ev, ping } from '../sim/world.js';
-import { clone } from '../sim/fs.js';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231071142';
+import { ADM, csv, onM } from './s1.js?v=20261231071142';
+import { NOW, D, F, GB, MB, SYS, mkAcl, ev, ping } from '../sim/world.js?v=20261231071142';
+import { clone } from '../sim/fs.js?v=20261231071142';
 const A = 'BUILTIN\\Administrators', DAY = 864e5, vm = (v, n) => v.m('HV01').vms.find(x => same(x.Name, n));
 const eDrive = f => { f.vols.E = { label: 'Backup', size: 2048 * GB, used: 640 * GB }; f.drives.E = D({}, { own: true, acl: [mkAcl(SYS, 'F'), mkAcl(A, 'F')] }); f.disks.push({ Number: 2, FriendlyName: 'Msft Virtual Disk', Size: 2048 * GB, style: 'GPT', parts: [{ n: 1, l: 'E', size: 2048 * GB, type: 'Basic' }], online: true }); };
 const wsb = f => { f.features['Windows-Server-Backup'] = true; };

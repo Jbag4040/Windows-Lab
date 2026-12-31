@@ -1,16 +1,16 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // One terminal window: which shell runs in it, on which machine, as whom. Commands go in as text, coloured pieces come out.
-import { createWorld, NB, DOMAIN, connect, findMachine, isLocalAdmin, idsOf, adUser, SYS, nic, dhcpAsk } from './world.js';
-import { parse, PSParseError, exec, Scope, PSError, Signal, report, CMDS, EXES, ALIAS, resetSteps, callBody, spread } from './eval.js';
-import { render, obj, str, TYPE, Hash } from './objects.js';
-import { locate, norm, can } from './fs.js';
-import { runCmd, cmdNames, CLEAR } from './cmd.js';
-import './cmdlets-core.js';
-import './cmdlets-system.js';
-import './cmdlets-net.js';
-import './cmdlets-ad.js';
-import './cmdlets-server.js';
-import './exes.js';
+import { createWorld, NB, DOMAIN, connect, findMachine, isLocalAdmin, idsOf, adUser, SYS, nic, dhcpAsk } from './world.js?v=20261231071142';
+import { parse, PSParseError, exec, Scope, PSError, Signal, report, CMDS, EXES, ALIAS, resetSteps, callBody, spread } from './eval.js?v=20261231071142';
+import { render, obj, str, TYPE, Hash } from './objects.js?v=20261231071142';
+import { locate, norm, can } from './fs.js?v=20261231071142';
+import { runCmd, cmdNames, CLEAR } from './cmd.js?v=20261231071142';
+import './cmdlets-core.js?v=20261231071142';
+import './cmdlets-system.js?v=20261231071142';
+import './cmdlets-net.js?v=20261231071142';
+import './cmdlets-ad.js?v=20261231071142';
+import './cmdlets-server.js?v=20261231071142';
+import './exes.js?v=20261231071142';
 
 export { CLEAR };
 export function createShell(user = 'alex') {
@@ -59,7 +59,7 @@ export function createShell(user = 'alex') {
     if (s.sw) { const r = s.swRun(line, s); add(r); return finish(out, line); }
     if (s.kind === 'cmd') { const cx = { sh, s, line, st: s.st, scope: s.scope, err: { push: t => add(t, 'err') }, host: (t, c) => add(t, c) }; const r = runCmd(sh, cx, line); if (r === CLEAR) return CLEAR; add(r?.replace(/\n$/, '')); return finish(out, line); }
     const src = buffer ? buffer + '\n' + line : line; if (!src.trim()) { buffer = ''; return []; }
-    let tree; try { tree = parse(src); buffer = ''; } catch (e) { if (!(e instanceof PSParseError)) throw e; if (e.more && !(buffer && !line.trim())) { buffer = src; return []; } buffer = ''; s.st.last = false; add('ParserError:\n' + e.message, 'err'); unknown.push('ParserError'); return finish(out, src); }
+    let tree; try { tree = parse(src); buffer = ''; } catch (e) { if (e instanceof RangeError) { buffer = ''; s.st.last = false; add('The script failed due to call depth overflow.', 'err'); return finish(out, line); } if (!(e instanceof PSParseError)) throw e; if (e.more && !(buffer && !line.trim())) { buffer = src; return []; } buffer = ''; s.st.last = false; add('ParserError:\n' + e.message, 'err'); unknown.push('ParserError'); return finish(out, src); }
     let pend = []; const flush = () => { if (pend.length) { const t = render(pend, width); pend = []; add(t, null); } }; let cleared = false; const cx = { sh, s, line: src, scope: s.scope, st: s.st, err: { push: t => { flush(); add(t, 'err'); } }, host: (t, c) => { flush(); if (t === CLEAR) { cleared = true; out.length = 0; } else add(t === '' ? ' ' : t, c ?? 'host'); } }; s.st.ok = true; s.st.depth = 0;
     const sink = { push: v => { pend.push(v); } };
     try { exec(tree, cx, sink); flush(); } catch (e) { flush(); if (e instanceof Signal) { /* return or exit at the prompt */ } else if (e instanceof PSError) { s.st.last = false; if (!e.done) { try { report({ ...cx, ea: 'Continue' }, e); } catch { /* already shown */ } } else add(`${e.cmd ? e.cmd + ': ' : ''}${e.message}`, 'err'); } else throw e; }
@@ -78,9 +78,9 @@ export function createShell(user = 'alex') {
 
   // ---- a fresh network. `o`: {on: machine, kind, elevated, admin, setup}
   function reset(o = {}) {
-    W = createWorld(user); base = o.on ?? 'WS-014'; log = []; history = []; unknown = []; buffer = ''; rec = null; const m = W.m[base], who = NB + '\\' + (o.admin ? 'adm-' : '') + user;
+    W = createWorld(user); base = o.on ?? 'WS-014'; log = []; history = []; unknown = []; buffer = ''; rec = null; const m = W.m[base], who = o.as ? (o.as.includes('\\') ? o.as : NB + '\\' + o.as) : NB + '\\' + (o.admin ? 'adm-' : '') + user;
     stack = [session(m, who, o.kind ?? 'ps', { elevated: !!o.elevated })]; if (o.setup) { const quiet = (...ls) => { for (const l of ls) { const r = run(l); if (r !== CLEAR && r.some(x => x.cls === 'err')) throw new Error(`setup: ${l}: ${r.map(x => x.t).join(' ')}`); } }; const el = stack[0].elevated; stack[0].elevated = true; o.setup({ W, m: n => W.m[n ?? base], sh: quiet, write: (p, t, n) => { const l = locate(root(n), p); if (l.node) l.node.d = t; else if (l.parent) l.parent.c[l.name] = { t: 'f', d: t, mt: W.clock - 36e5 }; else throw new Error('setup: no folder for ' + p); }, node: (p, n) => locate(root(n), p).node, user, s: stack[0] }); stack[0].elevated = el; stack = [stack[0]]; stack[0].scope = new Scope(); stack[0].cwd = o.cwd ? norm(stack[0], o.cwd).full : stack[0].home; }
-    if (!o.setup && o.cwd) stack[0].cwd = norm(stack[0], o.cwd).full; log = []; history = []; unknown = []; W.notes = []; return sh;
+    if (!o.setup && o.cwd) stack[0].cwd = norm(stack[0], o.cwd).full; log = []; history = []; unknown = []; W.notes = []; view.talk = null; return sh;
   }
   sh.transcript = r => { const old = rec; rec = r; return old; }; sh.root = root; sh.logRef = () => log; sh.historyRef = () => history;
 

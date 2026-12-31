@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Walks the tree that parse.js makes: variables, operators, loops, functions, the pipeline and the binding of parameters.
-import { parse, PSParseError } from './parse.js';
-import { TYPE, obj, typeOf, Hash, Span, Secure, Block, isObj, str, truthy, toNum, toDate, list, prop, keyOf, cmp, sortCmp, like, rx, dateFmt, DAYS, FORMAT } from './objects.js';
-import { locate, can, write, norm } from './fs.js';
-import { DOMAIN, NB } from './world.js';
+import { parse, PSParseError } from './parse.js?v=20261231071142';
+import { TYPE, obj, typeOf, Hash, Span, Secure, Block, isObj, str, truthy, toNum, toDate, list, prop, keyOf, cmp, sortCmp, like, rx, dateFmt, DAYS, FORMAT } from './objects.js?v=20261231071142';
+import { locate, can, write, norm } from './fs.js?v=20261231071142';
+import { DOMAIN, NB } from './world.js?v=20261231071142';
 
 export const CMDS = new Map(), EXES = new Map(), ALIAS = new Map();
 const COMMON = 'ErrorAction|ea ErrorVariable|ev WarningAction|wa InformationAction OutVariable|ov OutBuffer PipelineVariable|pv Verbose|vb? Debug|db? WhatIf|wi? Confirm|cf?';
@@ -116,8 +116,8 @@ function statics(t, name, a, cx) {
 // ---------------------------------------------------------------- statements
 function assign(target, v, cx) {
   if (target.t === 'cast') return assign(target.e, cast(target.type, v, cx), cx); if (target.t === 'var') return setVar(cx, target.v, v);
-  if (target.t === 'array') { list(v).forEach((x, i) => target.items[i] && assign(target.items[i], x, cx)); return; }
-  if (target.t === 'member') { const o = ev(target.e, cx), k = typeof target.name === 'string' ? target.name : str(ev(target.name, cx)); if (o instanceof Hash) return o.set(k, v); if (!isObj(o)) throw new PSError(`The property '${k}' cannot be found on this object. Verify that the property exists and can be set.`); const q = keyOf(o, k); if (q === undefined) throw new PSError(`The property '${k}' cannot be found on this object. Verify that the property exists and can be set.`); o[q] = v; return; }
+  if (target.t === 'array') { const l = list(v), k = target.items.length; target.items.forEach((q, i) => assign(q, i === k - 1 && l.length > k ? l.slice(i) : l[i] ?? null, cx)); return; }
+  if (target.t === 'member') { const o = ev(target.e, cx), k = typeof target.name === 'string' ? target.name : str(ev(target.name, cx)); if (o instanceof Hash) return o.set(k, v); if (!isObj(o)) throw new PSError(`The property '${k}' cannot be found on this object. Verify that the property exists and can be set.`); const q = keyOf(o, k); if (q === undefined) throw new PSError(`The property '${k}' cannot be found on this object. Verify that the property exists and can be set.`); if (o.node?.t) { const l = String(list(v).map(str).join(',')).toLowerCase(); if (q === 'IsReadOnly') o.node.ro = truthy(v); if (q === 'LastWriteTime') o.node.mt = +toDate(v); if (q === 'Attributes') { o.node.hidden = l.includes('hidden'); o.node.ro = l.includes('readonly'); o.node.sys = l.includes('system'); } } o[q] = v; return; }
   if (target.t === 'index') { const o = ev(target.e, cx), x = ev(target.x, cx); if (o instanceof Hash) return o.set(x, v); if (Array.isArray(o)) { const i = toNum(x); if (i >= o.length) throw new PSError('Index was outside the bounds of the array.'); o[i < 0 ? o.length + i : i] = v; return; } throw new PSError('Cannot index into a null array.'); }
   throw new PSError('The assignment expression is not valid. The input to an assignment operator must be an object that is able to accept assignments.');
 }
@@ -204,7 +204,7 @@ export function invokeCmdlet(def, p, cx, input, out) {
   const must = MUST[def.name.toLowerCase()]; if (must && !must.some(k => p[k] !== undefined && p[k] !== null) && !(input ?? []).length) throw new PSError(`Cannot process command because of one or more missing mandatory parameters: ${must[0]}.`, { cmd: def.name, id: 'MissingMandatoryParameter' });
   // -CimSession and -ComputerName: the same cmdlet, run on the named machines
   if (def.cim && p.CimSession !== undefined) { const { CimSession, ...rest } = p; for (const t of list(CimSession)) { const n = str(prop(t, 'ComputerName') ?? t); if (n === '.' || n.toLowerCase() === 'localhost' || n.toLowerCase() === cx.s.m.name.toLowerCase()) { invokeCmdlet(def, rest, cx, input, out); continue; } let s2; try { s2 = cx.sh.remote(cx, n); } catch (e) { const c3 = { ...cx, ea: p.ErrorAction !== undefined ? str(p.ErrorAction) : cx.ea, ev: p.ErrorVariable ? str(p.ErrorVariable) : cx.ev }; cx.sh.note(cx, def.name, p).ok = false; report(c3, Object.assign(new PSError(e.message.replace(/^\[.*?message : /, ''), { cmd: def.name, target: n }))); continue; } invokeCmdlet(def, rest, { ...cx, s: s2 }, input, { push: v => { if (isObj(v) && v[TYPE] !== FORMAT && !v.PSComputerName) Object.defineProperty(v, 'PSComputerName', { value: n, enumerable: true, configurable: true }); out.push(v); } }); const L = cx.sh.logRef().at(-1); L.s += ` -CimSession ${n}`; } return; }
-  for (const k of INTS) if (p[k] !== undefined && list(p[k]).some(v => v !== null && Number.isNaN(toNum(v)))) throw new PSError(`Cannot bind parameter '${k}'. Cannot convert value "${str(list(p[k])[0])}" to type "System.Int32". Error: "The input string '${str(list(p[k])[0])}' was not in a correct format."`, { cmd: def.name, id: 'CannotConvertArgumentNoMessage' });
+  for (const k of INTS) if (p[k] !== undefined && !/TimeZone/.test(def.name) && list(p[k]).some(v => v !== null && Number.isNaN(toNum(v)))) throw new PSError(`Cannot bind parameter '${k}'. Cannot convert value "${str(list(p[k])[0])}" to type "System.Int32". Error: "The input string '${str(list(p[k])[0])}' was not in a correct format."`, { cmd: def.name, id: 'CannotConvertArgumentNoMessage' });
   const c2 = { ...cx, ea: p.ErrorAction !== undefined ? str(p.ErrorAction) : cx.ea, ev: p.ErrorVariable ? str(p.ErrorVariable) : cx.ev }; const rec = cx.sh.note(cx, def.name, p, input);
   const c = { p, cx: c2, s: cx.s, m: cx.s.m, W: cx.s.W, sh: cx.sh, input: input ?? [], piped: input !== null, name: def.name, def, out: v => spread(out, v), one: v => out.push(v), has: k => k in p,
     err: (m, o = {}) => { rec.ok = false; report(c2, Object.assign(new PSError(m, { cmd: def.name, ...o }), {})); }, fail: (m, o = {}) => { rec.ok = false; throw new PSError(m, { cmd: def.name, ...o }); }, host: (t, cls) => cx.host(t, cls), warn: t => cx.host('WARNING: ' + t, 'warn'), verbose: t => { if (p.Verbose) cx.host('VERBOSE: ' + t, 'warn'); },

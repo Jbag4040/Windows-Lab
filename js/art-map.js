@@ -2,8 +2,9 @@
 // Which plate each lesson has, chosen by its subject, and which inks each chapter is printed in. Two items in a row
 // never have the same subject; tests/art.test.mjs checks this.
 export const INK_OF = {
-  t1: 'navy', t2: 'indigo', t3: 'wine', t4: 'graphite', tm: 'chart', t5: 'sea', t6: 'pine', t7: 'chart', tf: 'navy',
+  t1: 'navy', t2: 'indigo', t3: 'wine', t4: 'graphite', tm: 'chart', t5: 'sea', t6: 'pine', t7: 'chart', tp: 'pine', tf: 'navy',
   s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart',
+  p1: 'sea', p2: 'indigo', pc: 'pine', p3: 'graphite', p4: 'wine',
 };
 export const PLATE_OF = {
   // First Contact
@@ -43,6 +44,57 @@ export const PLATE_OF = {
   's9-inside': 'treemap', 's9-vms': ['stacks', { tall: 12 }], 's9-new': 'rack', 's9-checkpoint': ['branches', { back: true }], 's9-ghana': ['globe', { big: true, hops: 3 }], 's9-backup': 'vault', 's9-restore': 'flow', 's9-cloud': 'contours', 's9-sc-update': 'orbits', 's9-sc-deleted': 'treemap', 's9-check': 'decide',
   // Professional Practice
   's10-change': 'curves', 's10-plan': 'passage', 's10-doc': 'text', 's10-message': 'waves', 's10-oncall': 'beacon', 's10-night': ['dial', { jobs: 1 }], 's10-project': 'quay', 's10-career': 'chart', 's10-exam': 'decide',
+  // Practice Scenarios
+  'p-holiday': 'tumbler', 'p-forgot': 'passage', 'p-printall': 'schedule', 'p-locked': 'chords', 'p-dns': 'forest', 'p-full': 'platter', 'p-uptime': 'dial', 'p-rdp': 'sessions', 'p-drive': 'table', 'p-excel': 'traces', 'p-vpn': 'guilloche', 'p-clock': 'orbits',
+  'p-oldsecret': 'vault', 'p-trust': 'passage', 'p-ou': 'registry', 'p-newprinter': 'switchport', 'p-contractor': 'consoles', 'p-temporary': 'bits', 'p-suspended': 'tumbler', 'p-exclusion': 'hexes', 'p-phish': 'waves', 'p-startup': 'gears', 'p-moved': 'treemap', 'p-twochairs': 'stacks', 'p-stolen': 'globe',
+  'p-expired': 'guilloche', 'p-twoaddresses': 'branches', 'p-forwarder': 'beacon', 'p-rogue': 'sorting', 'p-iislogs': 'text', 'p-svcpass': 'gears', 'p-backup': 'flow', 'p-public': 'barrier', 'p-diskoffline': 'platter', 'p-checkpoints': 'stacks', 'p-gpo': 'forest', 'p-taskpath': 'dial', 'p-doublelock': 'treemap',
+  'p-ransom': 'fault', 'p-nonames': 'graph', 'p-timeroot': 'curves', 'p-replication': 'strands', 'p-massdisable': 'table', 'p-nightadmin': 'print', 'p-shares': 'treemap', 'p-switch': 'switchport', 'p-lockout': 'barrier', 'p-growing': 'traces', 'p-hostpatch': 'rack', 'p-friday': 'chart',
+  // First Contact, second edition
+  'r-prompt': 'beacon', 't1-hidden': 'contours', 't1-search': 'sorting', 't1-chain': 'decide', 't1-for': 'sessions', 't1-sc-inbox': 'stacks',
+  // PowerShell, second edition
+  't2-calc': 'curves', 't2-compare': 'branches', 't2-json': 'tree', 't2-dates': 'dial', 't2-sc-licenses': 'registry',
+  // Users and Permissions, second edition
+  'r-secrets': 'vault', 't3-owner': 'print', 't3-sid': 'registry', 't3-copyacl': 'strands', 't3-sc-intern': 'passage',
+  // The Running Machine, second edition
+  'r-memory': 'stacks', 't4-path': 'tree', 't4-depend': 'graph', 't4-recovery': 'branches', 't4-sc-port': 'switchport',
+  // Networking, second edition
+  't5-subnet': 'hilbert', 't5-http': 'pipeline', 't5-domain': 'forest', 'r-ipv6': 'hexes', 't5-sc-slow': 'waves',
+  // Scripting, second edition
+  't6-params': 'rack', 't6-switch': 'decide', 't6-log': 'text', 't6-until': 'orbits', 't6-sc-photos': 'treemap',
+  // Troubleshooting, second edition
+  't7-crash': 'fault', 't7-healthy': 'beacon', 't7-halves': 'branches', 'r-calm': 'contours', 't7-sc-update': 'schedule',
+  // Difficult Customers, second edition
+  'tp-why': 'waves', 'tp-angry': 'traces', 'tp-words': 'strands', 'tp-panic': 'beacon', 'tp-expert': 'decide', 'tp-vague': 'contours', 'tp-mail': 'text', 'tp-line': 'barrier', 'tp-no': 'passage', 'tp-mistake': 'branches', 'tp-note': 'print', 'tp-sc-loud': 'curves', 'tp-check': 'decide',
+  // Remote Foundations, second edition
+  's1-cim': 'registry', 's1-carry': 'flow', 's1-winrs': 'consoles', 's1-sc-fivefiles': 'stacks',
+  // The Remote Help Desk, second edition
+  's2-question': 'decide', 's2-notes': 'text', 's2-compare': 'chords', 's2-sc-onlyme': 'strands',
+  // Active Directory, second edition
+  's3-groups': 'graph', 's3-ageing': 'curves', 's3-ends': 'dial', 's3-sc-rename': 'table',
+  // Network Services, second edition
+  's4-cable': 'traces', 's4-errors': 'fault', 's4-options': 'table', 's4-sc-labels': 'switchport',
+  // Servers and Storage, second edition
+  's5-grow': 'platter', 's5-hosthead': 'passage', 's5-weblog': 'print', 's5-sc-archive': 'vault',
+  // Security, second edition
+  's6-friendly': 'waves', 's6-scope': 'barrier', 's6-powerful': 'orbits', 's6-sc-listener': 'hexes',
+  // Monitoring and Diagnosis, second edition
+  's7-wolf': 'beacon', 's7-probe': 'rack', 's7-trend': 'chart', 's7-sc-green': 'contours',
+  // Automation, second edition
+  's8-config': 'registry', 's8-twice': 'gears', 's8-splat': 'table', 's8-sc-standard': 'rack',
+  // Virtual Machines and Recovery, second edition
+  's9-wake': 'schedule', 's9-wire': 'switchport', 's9-drill': 'dial', 's9-sc-drill': 'flow',
+  // Professional Practice, second edition
+  's10-runbook': 'text', 's10-order': 'sorting', 's10-after': 'contours', 's10-sc-handover': 'passage',
+  // The Help Desk, second edition
+  'p-readonly': 'vault', 'p-updates': 'curves', 'p-install': 'flow', 'p-newhire': 'graph', 'p-namechange': 'text', 'p-guest': 'schedule', 'p-reminder': 'dial', 'p-warranty': 'registry',
+  // The Remote Desk, second edition
+  'p-undelete': 'branches', 'p-transfer': 'passage', 'p-agent': 'beacon', 'p-appport': 'barrier', 'p-stalepcs': 'stacks', 'p-spacehog': 'treemap', 'p-strayright': 'chords',
+  // Difficult Customers, second edition
+  'p-sound': 'waves', 'p-countdown': 'dial', 'p-talker': 'strands', 'p-onlytidied': 'stacks', 'p-knowitall': 'forest', 'p-private': 'vault', 'p-ninedays': 'schedule', 'p-queuejump': 'sorting', 'p-tenoclock': 'orbits', 'p-boss': 'guilloche', 'p-supplier': 'fault', 'p-impostor': 'print', 'p-insult': 'switchport', 'p-ourfault': 'graph', 'p-conference': 'chords',
+  // Servers and the Network, second edition
+  'p-scopefull': 'hilbert', 'p-twosites': 'passage', 'p-biggerdisk': 'platter', 'p-nightfall': 'curves', 'p-sameaddress': 'chords', 'p-rdpworld': 'barrier', 'p-logforgets': 'stacks', 'p-autostart': 'beacon', 'p-certlist': 'guilloche', 'p-newname': 'forest', 'p-patchlist': 'registry', 'p-ghostjobs': 'gears',
+  // Major Incidents, second edition
+  'p-badupdate': 'fault', 'p-recyclebin': 'branches', 'p-dnsfake': 'forest', 'p-defaced': 'print', 'p-powerout': 'sessions', 'p-exfil': 'flow', 'p-spray': 'hexes', 'p-inspection': 'chart',
 };
 // Everything paint() needs for one lesson
 export function plateOf(chapterId, itemId) { const v = PLATE_OF[itemId] ?? 'contours', [plate, opt = {}] = Array.isArray(v) ? v : [v]; return { id: itemId, plate, opt, ink: INK_OF[chapterId] ?? 'navy' }; }
