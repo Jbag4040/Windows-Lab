@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 1: remote foundations
-import { L, S, R, Q, K, has, same, labels } from './lib.js';
-import { parseCsv } from '../sim/cmdlets-core.js';
-import { connect, D, F } from '../sim/world.js';
-import { stopSvc, findSvc } from '../sim/ops.js';
-import { regGet } from '../sim/exes2.js';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231071142';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20261231071142';
+import { connect, D, F } from '../sim/world.js?v=20261231071142';
+import { stopSvc, findSvc } from '../sim/ops.js?v=20261231071142';
+import { regGet } from '../sim/exes2.js?v=20261231071142';
 export const ADM = { on: 'ADM01', admin: true, elevated: true }; const WS = { on: 'WS-014' };
 export const csv = (v, p) => { const t = v.file(p); return t ? parseCsv(t) : []; };
 // Was it run on this machine? It counts as well when the machine was named: -ComputerName WEB01, /s WEB01, \\WEB01

@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, level 3: difficult customers. Every ticket has a conversation and a technical problem.
-import { P, talk, talked, same } from './lib.js';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, ping, mkProc, mkService, mkAcl } from './practice-kit.js';
-import { ADM, DAY, user, inG, calm, members, fresh, reach } from './p1.js';
-import { person } from './p3.js';
-import { findSvc, stopSvc, syncSwitch } from '../sim/ops.js';
-import { http } from '../sim/exes.js';
+import { P, talk, talked, same } from './lib.js?v=20261231071142';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, ping, mkProc, mkService, mkAcl } from './practice-kit.js?v=20261231071142';
+import { ADM, DAY, user, inG, calm, members, fresh, reach } from './p1.js?v=20261231071142';
+import { person } from './p3.js?v=20261231071142';
+import { findSvc, stopSvc, syncSwitch } from '../sim/ops.js?v=20261231071142';
+import { http } from '../sim/exes.js?v=20261231071142';
 
 const A = 'BUILTIN\\Administrators', AREA = 'Customer care';
 const said = miss => ['You brought the conversation to a good end, without doing harm.', talked, miss ?? 'The conversation is not finished, or one of your sentences made it worse.'];
@@ -16,7 +16,7 @@ const hosts = m => m.drives.C.c.Windows.c.System32.c.drivers.c.etc.c.hosts;
 export const levelCare = [
   P('p-sound', 'Four minutes', { on: ADM, area: AREA, resume: 'Solved a problem under time pressure while keeping an impatient customer informed', setup: ({ m }) => { for (const n of ['WS-047', 'WS-021']) { const w = m(n), b = mkService('AudioEndpointBuilder', 'Windows Audio Endpoint Builder', 'Running', 'Automatic', 'svchost'), a = mkService('Audiosrv', 'Windows Audio', 'Running', 'Automatic', 'svchost'); b.pid = 2310; a.pid = 2344; a.deps = ['AudioEndpointBuilder']; if (n === 'WS-047') { a.Status = 'Stopped'; a.pid = 0; a.StartType = 'Disabled'; } w.services.push(b, a); } },
     from: ['Sofia Brandt, Head of Finance', 'Phone, 08:56'],
-    body: ["The auditors are waiting in a video call. It begins at nine, and Sofia hears nothing. Her computer is `WS-047`.", "In Windows, sound is a service called `Audiosrv`. Talk to her on the left, and work in the terminal. She does not have time for a restart."],
+    body: ["The auditors are waiting in a video call. It begins at nine, and Sofia hears nothing. Her computer is `WS-047`.", "In Windows, sound is a service called `Audiosrv`. Talk to her, and work in the terminal at the same time. She does not have time for a restart."],
     talk: talk('Sofia Brandt', ["I have four minutes, and there is no sound. None. I'm sitting in front of three auditors like a fish in an aquarium. Fix it. Now.",
       ["Have you checked whether the volume is turned up, by any chance?", 0, "I am the Head of Finance. I know what a volume button is.", 'It may be a fair question. In this form and at this moment it sounds like an insult.'],
       ["Four minutes, understood. I'm on your computer now, and you can keep the call open.", 2, "Good. I'll nod at them for a while.", 'You repeated the deadline and told her what she can do. That is all she needs.'],

@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // The Command Prompt: cmd.exe with its built-in commands, %variables%, pipes, redirects, FOR, IF and batch files.
-import { EXES, envGet, envAll, PSError } from './eval.js';
-import { str, dateFmt, DAYS, like } from './objects.js';
-import { locate, norm, can, put, mkdirs, write, clone, size, walk, total, weigh, trimFull, D, F } from './fs.js';
+import { EXES, envGet, envAll, PSError } from './eval.js?v=20261231071142';
+import { str, dateFmt, DAYS, like } from './objects.js?v=20261231071142';
+import { locate, norm, can, put, mkdirs, write, clone, size, walk, total, weigh, trimFull, D, F } from './fs.js?v=20261231071142';
 
 const B = new Map(), bi = (n, syn, usage, run) => { for (const x of n.split(' ')) B.set(x, { name: n.split(' ')[0], syn, usage, run }); };
 export const cmdNames = () => [...B.keys()], cmdInfo = n => B.get(n.toLowerCase());

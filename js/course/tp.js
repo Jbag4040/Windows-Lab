@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter "Difficult Customers": what to say when somebody is angry, afraid, sure of himself, or simply right
-import { L, S, R, Q, K, T, talk, talked, has, labels } from './lib.js';
-import { NOW, F, D, MB, NB, ev, mkProc } from './practice-kit.js';
-import { findSvc, stopSvc } from '../sim/ops.js';
+import { L, S, R, Q, K, T, talk, talked, has, labels } from './lib.js?v=20261231071142';
+import { NOW, F, D, MB, NB, ev, mkProc } from './practice-kit.js?v=20261231071142';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20261231071142';
 
 const E = { elevated: true }, text = (v, p) => (v.file(p) ?? '').trim();
 const RUDE = /\b(idiot|stupid|dumb|annoying|rude|crazy|hysterical|clueless|moron|incompetent|ridiculous|lazy|yelled|screamed|whined|as usual)\b/i;
@@ -159,7 +159,7 @@ export const items = [
         ["The spooler service has terminated with 1067 because of a corrupt SPL file.", 0, "Is that good or bad? Speak English!", 'All of it is right, and none of it has arrived.'],
         ["One damaged document is blocking all the others. I'm taking it out, and then yours will come.", 2, "One document. All this because of one document. Go on.", 'A picture that everybody understands, and it is still correct.'],
         ["I'm working on it.", 1, "I can hear that.", 'Silence would be worse. A sentence with content would be better.']]),
-    body: ["Robert Lang is standing at your workbench computer, `WS-014`, with the receiver between his ear and his shoulder. He has to print a delivery note, and the print service is dead.", "Do both at the same time: **talk to him** (on the left), and **repair the service** (in the terminal). This is what the job is like."],
+    body: ["Robert Lang is standing at your workbench computer, `WS-014`, with the receiver between his ear and his shoulder. He has to print a delivery note, and the print service is dead.", "Do both at the same time: **talk to him**, and **repair the service** in the terminal. This is what the job is like."],
     goals: [['Bring the conversation to an end without doing harm.', talked], ['The print service `Spooler` runs.', v => v.svc('Spooler').Status === 'Running'], ['Find the reason in the event log, and not by luck.', v => v.did('get-winevent|wevtutil')], ['You have kept your word: the computer was not restarted.', v => !v.m().reboots && v.svc('Spooler').Status === 'Running']],
     sol: [{ say: [0, 0] }, "Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2 } -MaxEvents 2 | Format-List Message", 'Remove-Item C:\\Windows\\System32\\spool\\PRINTERS\\00077.*', { say: [1, 1] }, 'Start-Service Spooler', 'Get-Service Spooler'],
     hint: 'He needs a sentence every now and then. The spooler needs somebody who takes away the broken job.', key: 'Tell them what you are doing, in words that a truck driver would use.' }),

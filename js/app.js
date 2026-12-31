@@ -1,19 +1,19 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js';
-import { createShell } from './sim/shell.js';
-import { createTerminal } from './terminal.js';
-import { createEditor } from './editor.js';
-import { createScenery } from './scenery.js';
-import { initMobile } from './mobile.js';
-import { startDemo } from './demo.js';
-import { store } from './store.js';
-import { html, line, esc, words } from './text.js';
-import { netmap } from './netmap.js';
-import { COMMANDS, EVENTS, PORTS, WORDS } from './guide-data.js';
+import { courses } from './course/index.js?v=20261231071142';
+import { createShell } from './sim/shell.js?v=20261231071142';
+import { createTerminal } from './terminal.js?v=20261231071142';
+import { createEditor } from './editor.js?v=20261231071142';
+import { createScenery } from './scenery.js?v=20261231071142';
+import { initMobile } from './mobile.js?v=20261231071142';
+import { startDemo } from './demo.js?v=20261231071142';
+import { store } from './store.js?v=20261231071142';
+import { html, line, esc, words } from './text.js?v=20261231071142';
+import { netmap } from './netmap.js?v=20261231071142';
+import { COMMANDS, EVENTS, PORTS, WORDS } from './guide-data.js?v=20261231071142';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
-const SUB = { basics: 'Part 1. Files, objects, users, services, networking and scripts and the people behind the tickets, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, automation, and one night on call.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, and it is a pass or a fail.' };
+const SUB = { basics: 'Part 1. Files, objects, users, services, networking, scripts, and the people behind the tickets, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, automation, and one night on call.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, and it is a pass or a fail.' };
 const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
 const LETTER = { deny: 'Access is denied.', denied: 'Access is denied. An elevated window could save here.', path: 'The folder does not exist.', isdir: 'This is a folder.' };
 
