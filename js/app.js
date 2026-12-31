@@ -1,0 +1,147 @@
+/* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
+import { courses } from './course/index.js';
+import { createShell } from './sim/shell.js';
+import { createTerminal } from './terminal.js';
+import { createEditor } from './editor.js';
+import { createScenery } from './scenery.js';
+import { initMobile } from './mobile.js';
+import { startDemo } from './demo.js';
+import { store } from './store.js';
+import { html, line, esc, words } from './text.js';
+import { netmap } from './netmap.js';
+import { COMMANDS, EVENTS, PORTS, WORDS } from './guide-data.js';
+
+const $ = id => document.getElementById(id), index = new Map(), flat = {};
+for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
+const SUB = { basics: 'Part 1. Files, objects, users, services, networking and scripts, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, automation, and one night on call.' };
+const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
+const LETTER = { deny: 'Access is denied.', denied: 'Access is denied. An elevated window could save here.', path: 'The folder does not exist.', isdir: 'This is a folder.' };
+
+let shell = null, open = null, solved = false, hint = 0, quiz = null;
+const me = () => store.user, own = t => String(t ?? '').replaceAll('{user}', me()), live = t => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 60); };
+const scenery = createScenery({ backdrop: $('scene'), plate: $('plate') }), mobile = initMobile();
+const edit = createEditor({ root: $('editor'), onSave: () => check(), onClose: () => { term.prompt(); if (!mobile.phone()) term.focus(); } });
+const term = createTerminal({ out: $('out'), input: $('in'), promptEl: $('prompt'), titleEl: $('termtitle'), box: $('term'), onCommand: () => check() });
+const lab = it => it.kind === 'lesson' || it.kind === 'scenario';
+
+// ---------------------------------------------------------------- progress
+const total = c => flat[c].length, count = c => flat[c].filter(x => store.done(x.item.id)).length, full = c => flat[c].every(x => store.done(x.item.id) || x.item.kind === 'reading');
+const bar = c => { const n = count(c), t = total(c); $('progwrap').hidden = false; $('progress').textContent = `${n} of ${t}`; $('progressfill').style.width = `${100 * n / t}%`; };
+const complete = id => { if (store.mark(id)) { outline(); bar(open.course.id); } };
+
+// ---------------------------------------------------------------- opening screen
+function home() {
+  show('home'); scenery.home(); $('progwrap').hidden = true; document.title = 'Windows Lab';
+  $('name').value = store.name; const acc = () => { $('account').textContent = `Your account in the lab: HARBORPINE\\${me()}`; }; acc(); $('name').oninput = () => { store.name = $('name').value; open = null; acc(); }; $('who').onsubmit = e => { e.preventDefault(); $('name').blur(); };
+  $('courses').replaceChildren(...courses.map(c => {
+    const n = count(c.id), at = store.last(c.id), next = index.get(at)?.item.id ?? flat[c.id][0].item.id, a = document.createElement('article'); a.className = 'course';
+    a.innerHTML = `<a class="cardlink" href="#/${next}"><span class="art"></span><span class="ctext"><span class="cname">${esc(c.title)}</span><span class="csub">${esc(SUB[c.id])}</span><span class="cstate">${n ? `<span class="bar"><i style="width:${100 * n / total(c.id)}%"></i></span><span>${n} of ${total(c.id)} done</span>` : `<span>${flat[c.id].filter(x => x.item.kind === 'lesson').length} lessons, ${flat[c.id].filter(x => x.item.kind === 'scenario').length} scenarios, ${flat[c.id].filter(x => x.item.kind === 'reading').length} readings</span>`}</span><span class="cgo">${n ? `Continue: ${esc(index.get(next).item.title)}` : 'Start'}</span></span></a>${full(c.id) ? `<a class="recordlink" href="#/record/${c.id}">Your completion record</a>` : ''}`;
+    a.querySelector('.art').append(scenery.courseThumb(c.id)); return a;
+  }));
+}
+
+// ---------------------------------------------------------------- course outline
+function outline() {
+  const c = open.course; $('coursename').textContent = c.title; const shut = new Map([...$('nav').querySelectorAll('details')].map(d => [d.dataset.id, d.open]));
+  $('nav').replaceChildren(...c.chapters.map(k => {
+    const d = document.createElement('details'), n = k.items.filter(i => store.done(i.id)).length, cur = k === open.chapter; d.className = 'chap' + (cur ? ' cur' : ''); d.dataset.id = k.id; d.open = cur || (shut.get(k.id) ?? false);
+    const s = document.createElement('summary'); s.append(scenery.chapterThumb(k)); s.insertAdjacentHTML('beforeend', `<span class="chtext">${k.n ? `<span class="chn">${k.n}</span> ` : ''}${esc(k.title)}</span><span class="chcount">${n}/${k.items.length}</span><span class="bar chbar" aria-hidden="true"><i style="width:${100 * n / k.items.length}%"></i></span>`); d.append(s);
+    d.insertAdjacentHTML('beforeend', k.items.map(i => `<a href="#/${i.id}" class="${{ reading: 'rd', scenario: 'sc', quiz: 'ex', lesson: 'ls' }[i.kind]}${store.done(i.id) ? ' done' : ''}"${i === open.item ? ' aria-current="page"' : ''}>${esc(i.title)}${store.done(i.id) ? '<span class="sr">, done</span>' : ''}</a>`).join('')); return d;
+  }));
+}
+
+// ---------------------------------------------------------------- one lesson
+function lesson(x) {
+  const same = open?.item === x.item && shell; const fresh = !same; open = x; store.visit(x.course.id, x.item.id); show('app'); scenery.lesson(x.chapter, x.item); bar(x.course.id); outline(); document.title = `${x.item.title} · Windows Lab`;
+  $('main').classList.toggle('solo', !lab(x.item)); $('mtabs').classList.toggle('solo', !lab(x.item));
+  if (fresh) { solved = false; hint = 0; quiz = null; if (lab(x.item)) start(); if (x.item.kind === 'quiz') quiz = draw(x.item); }
+  paint(); mobile.lesson(); scrollTo({ top: 0 }); $('side').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); if (lab(x.item) && !mobile.phone()) term.focus();
+}
+function start() {
+  shell = createShell(me()); shell.editor = f => edit({ ...f, save: t => { const e = f.save(t); return e ? LETTER[e] ?? 'The file could not be saved.' : null; } }); shell.reset(open.item.start); term.open(shell);
+  const s = shell.view.s; term.print(`${s.m.name}, ${s.m.role || s.m.os.replace('Microsoft ', '')}, signed in as ${s.who}${s.elevated ? ', elevated' : ''}`, 'info');
+}
+const meta = () => { const { chapter, item, course } = open, i = chapter.items.indexOf(item); return `<p class="pmeta"><span>${chapter.n ? `Chapter ${chapter.n}: ` : ''}${esc(chapter.title)}</span><span>${kindOf(item)} ${chapter.items.length > 1 ? `, ${i + 1} of ${chapter.items.length}` : ''}</span>${store.done(item.id) ? '<span class="isdone">Done</span>' : ''}</p>`.replace(' ,', ','); };
+const stepText = s => typeof s === 'string' ? `<pre class="cmdline">${words(own(s))}</pre>` : `<p class="stepnote">Open the editor and write this file:</p><pre class="cmdline">notepad ${esc(own(s.edit))}</pre><pre class="file">${esc(own(s.text))}</pre>`;
+function hints(it) {
+  const L = [it.hint1 ? `<p>${line(own(it.hint1))}</p>` : `<p>You need ${it.tools.length === 1 ? 'one command' : `${it.tools.length} different commands`}. ${it.anatomy ? 'The line under “Anatomy” has the shape that you need.' : 'All of them are in the text above.'} <code>Get-Help NAME -Examples</code> shows how a command is used.</p>`, `<p>Your tools, in this order:</p><p class="tools">${it.tools.map(t => `<code>${esc(own(t))}</code>`).join(' ')}</p>`, `<p>The complete solution. Type it yourself, even now, because your fingers learn too.</p><div class="steps">${it.sol.map(stepText).join('')}</div>`], names = ['Give me a direction', 'Show me the tools', 'Show me the solution'];
+  return `<div class="hints">${L.slice(0, hint).map((h, i) => `<div class="hint"><h3>${['Direction', 'Tools', 'Solution'][i]}</h3>${h}</div>`).join('')}${hint < 3 ? `<button type="button" id="hint">${names[hint]}</button>` : ''}</div>`;
+}
+const pager = () => { const L = flat[open.course.id], p = L[open.i - 1], n = L[open.i + 1]; return `<div class="pager">${p ? `<a class="btn" href="#/${p.item.id}" rel="prev">Back</a>` : '<span></span>'}${n ? `<a class="btn primary" id="next" href="#/${n.item.id}" rel="next">Next: ${esc(n.item.title)}</a>` : `<a class="btn primary" id="next" href="${full(open.course.id) ? `#/record/${open.course.id}` : '#/'}">${full(open.course.id) ? 'See your record' : 'To the start page'}</a>`}</div>`; };
+function paint() {
+  const it = open.item, was = store.done(it.id); let h = meta() + `<h1>${esc(it.title)}</h1>`;
+  if (it.body) h += html(own(it.body));
+  if (it.kind === 'quiz') h += quizHtml();
+  if (it.anatomy) h += `<div class="anatomy"><h3>Anatomy</h3><dl>${it.anatomy.map(([a, b]) => `<div><dt>${words(own(a))}</dt><dd>${line(own(b))}</dd></div>`).join('')}</dl></div>`;
+  if (it.linux) h += `<p class="linux"><b>Coming from Linux?</b> ${line(own(it.linux))}</p>`;
+  if (it.task) h += `<div class="task" id="task"><h3>Your task</h3>${html(own(it.task))}</div>`;
+  if (it.goals) h += `<div class="task goals" id="task"><h3>Your goals</h3><ol>${it.goals.map(() => '<li></li>').join('')}</ol></div>`;
+  if (lab(it)) h += `<div class="solved" id="solved"${solved ? '' : ' hidden'}><h3>${it.kind === 'scenario' ? 'Case closed' : 'Done'}</h3><p>${line(own(it.key))}</p></div>` + (solved ? '' : hints(it)) + (was && !solved ? `<p class="keep"><b>Remember:</b> ${line(own(it.key))}</p>` : '') + `<p class="again"><button type="button" id="restart">Reset the network</button><span>The machines go back to the start of this ${it.kind === 'scenario' ? 'scenario' : 'lesson'}.</span></p>`;
+  $('lesson').innerHTML = h + pager(); if (it.goals) goals(); tie(); mini();
+}
+function goals() { const it = open.item, ok = it.goals.map(g => solved || safe(() => g.check(shell.view))); $('task').querySelectorAll('li').forEach((li, i) => { li.className = ok[i] ? 'ok' : ''; const t = line(own(it.goals[i].text)) + (ok[i] ? '<span class="sr"> (reached)</span>' : ''); if (li.innerHTML !== t) li.innerHTML = t; }); return ok; }
+const safe = f => { try { return !!f(); } catch (e) { console.warn(e); return false; } };
+function mini() { const it = open.item; if (!lab(it)) return mobile.sync(null); if (solved) return mobile.sync(`<b>Done.</b> ${line(own(it.key))}`); if (it.task) return mobile.sync(`<b>Task</b> ${line(own(it.task))}`); const i = it.goals.findIndex(g => !safe(() => g.check(shell.view))); mobile.sync(`<b>Goal ${i + 1} of ${it.goals.length}</b> ${line(own(it.goals[Math.max(0, i)].text))}`); }
+function check() {
+  if (!open || !lab(open.item) || solved) return; const it = open.item, ok = it.goals ? goals().every(Boolean) : safe(() => it.check(shell.view));
+  if (ok) { solved = true; complete(it.id); term.print(`${it.kind === 'scenario' ? 'Case closed.' : 'Task complete.'} ${own(it.key).replace(/[`*]/g, '')}`, 'good'); paint(); live(`${it.title}: done.`); const s = $('solved'), r = s.getBoundingClientRect(); if (!mobile.phone() && (r.bottom > innerHeight || r.top < 0)) s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); mobile.solved(); } else mini();
+}
+function tie() {
+  const it = open.item; $('hint')?.addEventListener('click', () => { hint++; const y = scrollY; paint(); scrollTo({ top: y }); }); $('restart')?.addEventListener('click', () => { solved = false; start(); paint(); if (!mobile.phone()) term.focus(); live('The network is reset.'); });
+  $('next')?.addEventListener('click', () => { if (it.kind === 'reading') complete(it.id); }); if (it.kind === 'quiz') tieQuiz();
+}
+
+// ---------------------------------------------------------------- knowledge checks and exams
+const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function draw(it) { let q = it.questions ?? []; if (it.draw) q = [...q, ...mix(it.draw.from.flatMap(id => index.get(id).item.questions)).slice(0, it.draw.n)]; return { exam: !!it.draw, over: false, list: mix(q).map(x => ({ ...x, opts: mix(x.o), pick: null })) }; }
+const right = q => q.pick === q.o[0], shown = q => quiz.exam ? quiz.over : q.pick !== null;
+const why = q => { const r = index.get(q.ref); return `<div class="why${right(q) ? ' yes' : ''}"><p><b>${q.pick === null ? 'No answer.' : right(q) ? 'Right.' : 'Not quite.'}</b> ${right(q) ? '' : `The answer is: ${line(q.o[0])}. `}${line(q.why)}</p>${right(q) || !r ? '' : `<p><a href="#/${r.item.id}">Read it again: ${esc(r.item.title)}</a></p>`}</div>`; };
+function quizHtml() {
+  const it = open.item, n = quiz.list.length, pass = it.pass ?? 80, got = quiz.list.filter(right).length, answered = quiz.list.filter(q => q.pick !== null).length, all = quiz.exam ? quiz.over : answered === n, pct = Math.round(100 * got / n), best = store.best(it.id);
+  return `${all ? `<div class="result ${pct >= pass ? 'pass' : ''}" role="status"><p class="score">${pct}%</p><p>${got} of ${n} right. ${pct >= pass ? quiz.exam ? 'You have passed.' : 'That is solid.' : `You need ${pass} percent. The explanations below show where to look again.`}</p></div>` : best ? `<p class="best">Your best result so far: ${best} percent.</p>` : ''}
+  <form id="quiz">${quiz.list.map((q, i) => `<fieldset class="mcq"><legend><span class="qn">${i + 1}</span> ${line(q.s)}</legend>${q.opts.map((o, j) => `<label class="${shown(q) ? o === q.o[0] ? 'right' : o === q.pick ? 'wrong' : '' : ''}"><input type="radio" name="q${i}" value="${j}"${q.pick === o ? ' checked' : ''}${shown(q) ? ' disabled' : ''}> <span>${line(o)}</span></label>`).join('')}${shown(q) ? why(q) : ''}</fieldset>`).join('')}</form>
+  <div class="qbar">${all ? '<button type="button" id="again" class="btn">Try again with a new order</button>' : quiz.exam ? `<button type="button" id="hand" class="btn primary">Hand in</button><span id="qleft">${answered} of ${n} answered</span>` : `<span id="qleft">${answered} of ${n} answered</span>`}</div>`;
+}
+function finishQuiz() { const it = open.item, pct = Math.round(100 * quiz.list.filter(right).length / quiz.list.length); store.score(it.id, pct); if (pct >= (it.pass ?? 80)) complete(it.id); live(`${pct} percent.`); }
+function tieQuiz() {
+  $('quiz').addEventListener('change', e => { const [i, j] = [+e.target.name.slice(1), +e.target.value], q = quiz.list[i]; if (shown(q)) return; q.pick = q.opts[j]; if (quiz.exam) { $('qleft').textContent = `${quiz.list.filter(x => x.pick !== null).length} of ${quiz.list.length} answered`; return; } const done = quiz.list.every(x => x.pick !== null); if (done) finishQuiz(); const y = scrollY; paint(); scrollTo({ top: y }); if (done) document.querySelector('.result')?.scrollIntoView({ block: 'center' }); });
+  $('hand')?.addEventListener('click', () => { const left = quiz.list.filter(q => q.pick === null).length; if (left && $('hand').dataset.sure !== '1') { $('hand').dataset.sure = '1'; $('hand').textContent = 'Hand in anyway'; $('qleft').textContent = `${left} ${left === 1 ? 'question has' : 'questions have'} no answer yet.`; return; } quiz.over = true; finishQuiz(); paint(); scrollTo({ top: 0 }); });
+  $('again')?.addEventListener('click', () => { quiz = draw(open.item); paint(); scrollTo({ top: 0 }); });
+}
+
+// ---------------------------------------------------------------- field guide
+const TABS = [['network', 'Network'], ['commands', 'Commands'], ['numbers', 'Events and ports'], ['words', 'Words'], ['ideas', 'Key ideas']];
+function guide(tab) {
+  if (!TABS.some(t => t[0] === tab)) tab = 'network'; show('guide'); scenery.guide(); document.title = 'Field Guide · Windows Lab'; if (!open) $('progwrap').hidden = true;
+  const g = $('guide'), find = ph => `<label class="find"><span class="sr">Search</span><input type="search" id="find" placeholder="${ph}" autocomplete="off" spellcheck="false"></label>`;
+  const ideas = courses.map(c => { const k = c.chapters.map(ch => [ch, ch.items.filter(i => i.key && store.done(i.id))]).filter(x => x[1].length), left = flat[c.id].filter(x => x.item.key && !store.done(x.item.id)).length; return `<h2>${esc(c.title)}</h2>${k.map(([ch, l]) => `<h3>${esc(ch.title)}</h3><ul class="ideas">${l.map(i => `<li>${line(own(i.key))} <a href="#/${i.id}">${esc(i.title)}</a></li>`).join('')}</ul>`).join('')}<p class="muted">${left ? `${left} more ${left === 1 ? 'idea is' : 'ideas are'} waiting in this part. Each lesson that you finish adds one.` : 'All ideas of this part are here.'}</p>`; }).join('');
+  const body = {
+    network: `<p>These machines exist in every lesson. The names always work, on the command line and in the scripts.</p><div class="mapwrap">${netmap()}</div>`,
+    commands: `<p>The same job in three languages. Not every one of these commands runs in the lab, but all of them exist in the wild.</p>${find('Search, for example dns or copy')}${COMMANDS.map(([t, r]) => `<section class="cgroup"><h2>${t}</h2><div class="tw"><table><thead><tr><th scope="col">Job</th><th scope="col">Command Prompt</th><th scope="col">PowerShell</th><th scope="col">Linux</th></tr></thead><tbody>${r.map(x => `<tr>${x.map((c, i) => i ? `<td data-l="${['', 'Command Prompt', 'PowerShell', 'Linux'][i]}">${c ? `<code>${esc(c)}</code>` : ''}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}<p id="nohit" hidden>Nothing found. Try a shorter word.</p>`,
+    numbers: `<h2>Event numbers worth knowing</h2><table class="plain"><tbody>${EVENTS.map(([n, l, t]) => `<tr><th scope="row">${n}</th><td class="log">${l}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table><h2>Ports worth knowing</h2><table class="plain"><tbody>${PORTS.map(([n, t]) => `<tr><th scope="row">${n}</th><td>${esc(t)}</td></tr>`).join('')}</tbody></table>`,
+    words: `${find('Search a word')}<dl class="words">${WORDS.map(([w, t]) => `<div><dt>${esc(w)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`, ideas,
+  }[tab];
+  g.innerHTML = `${open ? `<p class="backto"><a href="#/${open.item.id}">Back to: ${esc(open.item.title)}</a></p>` : ''}<h1>Field Guide</h1><nav class="tabs" aria-label="Field Guide">${TABS.map(([k, t]) => `<a href="#/guide/${k}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="gbody">${body}</div>`;
+  $('find')?.addEventListener('input', e => { const w = e.target.value.toLowerCase().trim().split(/\s+/), hit = el => w.every(q => el.textContent.toLowerCase().includes(q)); let n = 0; g.querySelectorAll('tbody tr,.words>div').forEach(r => { r.hidden = !hit(r); n += !r.hidden; }); g.querySelectorAll('.cgroup').forEach(s => { s.hidden = !s.querySelector('tbody tr:not([hidden])'); }); $('nohit').hidden = n > 0; });
+}
+
+// ---------------------------------------------------------------- the record of a finished part
+function record(id) {
+  const c = courses.find(x => x.id === id); if (!c || !full(id)) return go(''); show('record'); scenery.home(); document.title = 'Completion record · Windows Lab'; const L = flat[id], when = Math.max(...L.map(x => store.when(x.item.id) ?? 0)), ex = L.filter(x => x.item.kind === 'quiz').map(x => store.best(x.item.id)), n = k => L.filter(x => x.item.kind === k).length;
+  $('record').innerHTML = `<div class="paper"><div class="rart" aria-hidden="true"></div><p class="rlab">Windows Lab</p><h1>${esc(store.name || 'Alex')}</h1><p class="rwhat">has completed <strong>${esc(c.title)}</strong></p><p class="rlist">${c.chapters.map(k => esc(k.title)).join(', ')}</p><p class="rnum">${n('lesson')} lessons and ${n('scenario')} scenarios solved, ${Math.round(ex.reduce((a, b) => a + b, 0) / ex.length)} percent on average in ${ex.length} checks and exams</p><p class="rdate">${new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p><p class="rnote">A personal record of a self-paced course. It is not an accredited certificate.</p></div><p class="backto"><a class="btn" href="#/">To the start page</a></p>`;
+  $('record').querySelector('.rart').append(scenery.record(id, 1300, 860));
+}
+
+// ---------------------------------------------------------------- pages
+function show(id) { for (const k of ['home', 'app', 'guide', 'record']) $(k).hidden = k !== id; if (id !== 'app') { mobile.leave(); $('scene').classList.toggle('home', id === 'home'); } $('guidelink').toggleAttribute('aria-current', id === 'guide'); }
+const go = h => { location.hash = '#/' + h; };
+function route() { const [a, b] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (a === 'guide') { guide(b ?? 'network'); scrollTo({ top: 0 }); } else if (a === 'record') { record(b); scrollTo({ top: 0 }); } else if (index.has(a)) lesson(index.get(a)); else { home(); scrollTo({ top: 0 }); } }
+addEventListener('hashchange', route);
+
+const dlg = $('progdlg'), msg = t => { $('codemsg').textContent = t; };
+$('openprogress').onclick = () => { $('code').value = store.export(); msg(''); dlg.showModal(); }; $('progclose').onclick = () => dlg.close();
+$('codecopy').onclick = async () => { $('code').value = store.export(); $('code').select(); try { await navigator.clipboard.writeText($('code').value); msg('Copied.'); } catch { msg('The code is selected. Copy it with Ctrl+C.'); } };
+$('codeload').onclick = () => { if (store.import($('code').value)) { msg('Loaded. Your progress is here now.'); open = null; route(); } else msg('This is not a progress code. Paste the whole text.'); };
+$('wipe').onclick = () => { if ($('wipe').dataset.sure !== '1') { $('wipe').dataset.sure = '1'; $('wipe').textContent = 'Yes, delete everything'; return; } store.reset(); delete $('wipe').dataset.sure; $('wipe').textContent = 'Delete my progress'; msg('Your progress was deleted.'); $('code').value = store.export(); open = null; if (location.hash.length > 2) go(''); else route(); };
+
+route(); startDemo(document.querySelector('.demo'), () => !$('home').hidden && !document.hidden);

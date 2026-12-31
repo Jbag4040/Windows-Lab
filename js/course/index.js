@@ -1,0 +1,46 @@
+/* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
+// The two courses and their chapters. A chapter is a list of items made with the helpers of lib.js.
+import * as t1 from './t1.js';
+import * as t2 from './t2.js';
+import * as t3 from './t3.js';
+import * as t4 from './t4.js';
+import * as t5 from './t5.js';
+import * as t6 from './t6.js';
+import * as t7 from './t7.js';
+import * as s1 from './s1.js';
+import * as s2 from './s2.js';
+import * as s3 from './s3.js';
+import * as s4 from './s4.js';
+import * as s5 from './s5.js';
+import * as s6 from './s6.js';
+import * as s7 from './s7.js';
+import * as s8 from './s8.js';
+import * as s9 from './s9.js';
+import * as s10 from './s10.js';
+export const courses = [
+  { id: 'basics', title: 'Command Line Foundations', chapters: [
+    { id: 't1', title: 'First Contact', items: [t1.welcome, t1.company, ...t1.items] },
+    { id: 't2', title: 'PowerShell', items: t2.items },
+    { id: 't3', title: 'Users and Permissions', items: t3.items },
+    { id: 't4', title: 'The Running Machine', items: t4.items },
+    { id: 'tm', title: 'Midterm', items: t7.midterm },
+    { id: 't5', title: 'Networking', items: t5.items },
+    { id: 't6', title: 'Scripting', items: t6.items },
+    { id: 't7', title: 'Troubleshooting', items: t7.items },
+    { id: 'tf', title: 'Final Exam and Capstone', items: t7.final },
+  ] },
+  { id: 'remote', title: 'Remote Administration and Support', chapters: [
+    { id: 's1', title: 'Remote Foundations', items: s1.items },
+    { id: 's2', title: 'The Remote Help Desk', items: s2.items },
+    { id: 's3', title: 'Active Directory', items: s3.items },
+    { id: 's4', title: 'Network Services', items: s4.items },
+    { id: 's5', title: 'Servers and Storage', items: s5.items },
+    { id: 's6', title: 'Security', items: s6.items },
+    { id: 's7', title: 'Monitoring and Diagnosis', items: s7.items },
+    { id: 's8', title: 'Automation', items: s8.items },
+    { id: 's9', title: 'Virtual Machines and Recovery', items: s9.items },
+    { id: 's10', title: 'Professional Practice', items: s10.items },
+  ] },
+];
+// The chapters are numbered inside of their course; the midterm and the final part have no number
+for (const c of courses) { let n = 0; for (const k of c.chapters) k.n = /^t[mf]$/.test(k.id) ? '' : ++n; }

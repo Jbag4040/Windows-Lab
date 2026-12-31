@@ -1,0 +1,14 @@
+{
+  "name": "windows-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learn the Windows command line, PowerShell and remote administration in a simulated company network.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run.mjs && node tests/run.mjs user=maria && node tests/art.test.mjs && node tests/fuzz.mjs 8000 21",
+    "bump-version": "node scripts/bump-cache.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

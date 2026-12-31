@@ -1,0 +1,78 @@
+/* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
+// The tables of the Field Guide: commands in three languages, event numbers, ports, and words.
+export const COMMANDS = [
+  ['Files', [
+    ['Show the folder', 'dir /a', 'Get-ChildItem -Force', 'ls -la'],
+    ['Change the folder', 'cd /d D:\\Data', 'Set-Location D:\\Data', 'cd /data'],
+    ['Create a folder', 'mkdir Reports', 'New-Item Reports -ItemType Directory', 'mkdir Reports'],
+    ['Read a file', 'type app.log', 'Get-Content app.log', 'cat app.log'],
+    ['Last lines, and follow', '', 'Get-Content app.log -Tail 20 -Wait', 'tail -n 20 -f app.log'],
+    ['Search for text', 'findstr /i error *.log', 'Select-String error *.log', 'grep -i error *.log'],
+    ['Search for a file', 'dir /s /b *.log', 'Get-ChildItem -Recurse -Filter *.log', "find . -name '*.log'"],
+    ['Copy a folder', 'robocopy C:\\A D:\\A /E', 'Copy-Item C:\\A D:\\A -Recurse', 'cp -r a /mnt/a'],
+    ['Mirror a folder', 'robocopy C:\\A D:\\A /MIR', '', 'rsync -a --delete a/ /mnt/a/'],
+    ['Delete', 'del old.txt', 'Remove-Item old.txt -WhatIf', 'rm old.txt'],
+    ['Compare two files', 'fc a.txt b.txt', 'Compare-Object (gc a.txt) (gc b.txt)', 'diff a.txt b.txt'],
+    ['Fingerprint of a file', 'certutil -hashfile a.iso SHA256', 'Get-FileHash a.iso', 'sha256sum a.iso']]],
+  ['System', [
+    ['Who am I?', 'whoami /all', '$env:USERNAME', 'id'],
+    ['System information', 'systeminfo', 'Get-ComputerInfo', 'uname -a; hostnamectl'],
+    ['Since when is it running?', 'systeminfo | findstr Boot', '(Get-CimInstance Win32_OperatingSystem).LastBootUpTime', 'uptime -s'],
+    ['Processes', 'tasklist /v', 'Get-Process | Sort-Object CPU -Descending', 'ps aux --sort=-%cpu'],
+    ['End a process', 'taskkill /pid 4120 /f', 'Stop-Process -Id 4120', 'kill 4120'],
+    ['Services', 'sc query Spooler', 'Get-Service Spooler', 'systemctl status cups'],
+    ['Restart a service', 'net stop Spooler & net start Spooler', 'Restart-Service Spooler', 'systemctl restart cups'],
+    ['Start type of a service', 'sc config Spooler start= auto', 'Set-Service Spooler -StartupType Automatic', 'systemctl enable cups'],
+    ['Event log', 'wevtutil qe System /c:10 /rd:true /f:text', 'Get-WinEvent System -MaxEvents 10', 'journalctl -n 10'],
+    ['Only the errors of a day', '', "Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddDays(-1)}", 'journalctl -p err --since yesterday'],
+    ['Free disk space', 'fsutil volume diskfree C:', 'Get-Volume', 'df -h'],
+    ['Scheduled tasks', 'schtasks /query', 'Get-ScheduledTask', 'crontab -l; systemctl list-timers'],
+    ['Repair system files', 'sfc /scannow', '', 'debsums; dpkg --verify'],
+    ['Restart', 'shutdown /r /t 60', 'Restart-Computer', 'shutdown -r +1']]],
+  ['Network', [
+    ['My address', 'ipconfig /all', 'Get-NetIPConfiguration', 'ip addr; ip route'],
+    ['New address from DHCP', 'ipconfig /release & ipconfig /renew', '', 'dhclient -r && dhclient'],
+    ['Is it reachable?', 'ping FS01', 'Test-Connection FS01', 'ping -c 4 fs01'],
+    ['Is the port open?', '', 'Test-NetConnection FS01 -Port 445', 'nc -zv fs01 445'],
+    ['The way to it', 'tracert FS01', 'Test-NetConnection FS01 -TraceRoute', 'traceroute fs01'],
+    ['Name to address', 'nslookup FS01', 'Resolve-DnsName FS01', 'dig fs01'],
+    ['Empty the DNS cache', 'ipconfig /flushdns', 'Clear-DnsClientCache', 'resolvectl flush-caches'],
+    ['Who listens?', 'netstat -ano', 'Get-NetTCPConnection -State Listen', 'ss -tlnp'],
+    ['Neighbors', 'arp -a', 'Get-NetNeighbor', 'ip neigh'],
+    ['Routes', 'route print', 'Get-NetRoute', 'ip route'],
+    ['Firewall rule', 'netsh advfirewall firewall add rule ...', 'New-NetFirewallRule -DisplayName Web -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow', 'ufw allow 443/tcp'],
+    ['Fixed address', 'netsh interface ip set address ...', 'New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 10.20.10.50 -PrefixLength 24 -DefaultGateway 10.20.10.1', 'netplan apply'],
+    ['Get a web page', 'curl.exe -I https://portal', 'Invoke-WebRequest https://portal', 'curl -I https://portal'],
+    ['Record packets', 'pktmon start --capture', 'New-NetEventSession', 'tcpdump -i eth0']]],
+  ['Remote', [
+    ['Is it ready?', 'winrm id -r:WEB01', 'Test-WSMan WEB01', 'nc -zv web01 22'],
+    ['Step into it', 'winrs -r:WEB01 cmd', 'Enter-PSSession WEB01', 'ssh web01'],
+    ['One command there', 'winrs -r:WEB01 hostname', 'Invoke-Command WEB01 { hostname }', 'ssh web01 hostname'],
+    ['One command on many', '', 'Invoke-Command WEB01, FS01 { hostname }', 'ansible all -a hostname'],
+    ['Copy a file to it', 'copy a.txt \\\\WEB01\\C$\\Temp', 'Copy-Item a.txt C:\\Temp -ToSession $s', 'scp a.txt web01:/tmp'],
+    ['Service without WinRM', 'sc \\\\WEB01 query WinRM', '', ''],
+    ['Who is signed in?', 'quser /server:WEB01', '', 'who'],
+    ['End a session', 'logoff 5 /server:WEB01', '', 'loginctl terminate-session 5'],
+    ['Restart it', 'shutdown /r /m \\\\WEB01 /t 0', 'Restart-Computer WEB01 -Wait -For PowerShell', 'ssh web01 sudo reboot'],
+    ['Remote Desktop', 'mstsc /v:WEB01', '', '']]],
+  ['Accounts and rights', [
+    ['Local users', 'net user', 'Get-LocalUser', 'getent passwd'],
+    ['Members of a group', 'net localgroup Administrators', 'Get-LocalGroupMember Administrators', 'getent group sudo'],
+    ['Find a domain user', 'net user d.okafor /domain', 'Get-ADUser d.okafor -Properties *', 'ldapsearch ...'],
+    ['Unlock an account', '', 'Unlock-ADAccount d.okafor', 'faillock --reset --user daniel'],
+    ['Reset a password', 'net user d.okafor * /domain', 'Set-ADAccountPassword d.okafor -Reset', 'passwd daniel'],
+    ['Show permissions', 'icacls D:\\Shares', 'Get-Acl D:\\Shares', 'ls -l; getfacl'],
+    ['Give permissions', 'icacls D:\\Data /grant GG-Sales:(OI)(CI)M', 'Set-Acl', 'setfacl -m g:sales:rwx'],
+    ['Take ownership', 'takeown /f D:\\Data', '', 'chown'],
+    ['Fetch policies now', 'gpupdate /force', 'Invoke-GPUpdate WS-021', ''],
+    ['Which policies apply?', 'gpresult /r', 'Get-GPResultantSetOfPolicy', '']]],
+];
+export const EVENTS = [
+  ['41', 'System', 'The machine came back without having been shut down: a crash or a power failure'], ['1074', 'System', 'Somebody or something restarted the machine. The message names both'], ['6005 / 6006', 'System', 'The event log was started / stopped: the machine went up / down'], ['6008', 'System', 'The last shutdown was unexpected'],
+  ['7031 / 7034', 'System', 'A service crashed'], ['7036', 'System', 'A service was started or stopped'], ['7040', 'System', 'The start type of a service was changed'], ['7045', 'System', 'A new service was installed. After a break-in, look here'], ['153', 'System', 'A disk had to repeat an operation. Think about replacing it'], ['2004', 'System', 'Memory is running out. The message names the programs'],
+  ['4624', 'Security', 'A successful sign-in. Type 2 is at the keyboard, 3 over the network, 10 with Remote Desktop'], ['4625', 'Security', 'A failed sign-in, with name and address'], ['4648', 'Security', 'Somebody used another account for something'], ['4672', 'Security', 'A sign-in with administrative rights'], ['4688', 'Security', 'A program was started (only if auditing is on)'], ['4720', 'Security', 'An account was created'], ['4732 / 4728', 'Security', 'Somebody was added to a local / global group'], ['4740', 'Security', 'An account was locked out. The message names the computer'], ['1102', 'Security', 'The Security log was cleared. Ask who, and why'], ['5002', 'System', 'IIS switched off an application pool'],
+];
+export const PORTS = [['22', 'SSH'], ['53', 'DNS'], ['67 / 68', 'DHCP'], ['80 / 443', 'Web, HTTP and HTTPS'], ['88', 'Kerberos'], ['123', 'Time (NTP)'], ['135', 'RPC, used by sc, tasklist /s and other old tools'], ['389 / 636', 'LDAP, the directory'], ['445', 'SMB, file shares'], ['3389', 'Remote Desktop'], ['5985 / 5986', 'WinRM, PowerShell remoting'], ['9100', 'Network printers'], ['500 / 4500', 'IPsec and IKEv2, VPN']];
+export const WORDS = [
+  ['ACL', 'Access control list: the list of who may do what with a file, a folder or a key.'], ['APIPA', 'An address that begins with 169.254. Windows gives it to itself when no DHCP server answers.'], ['Application pool', 'The process behind a web site in IIS. If it stops, the answer is 503.'], ['Baseline', 'The measurements of a normal day, to compare with a bad one.'], ['Binding', 'The port, name and certificate under which a web site listens.'], ['Certificate', 'An identity card for a server, with an expiry date.'], ['Checkpoint', 'A bookmark in the life of a virtual machine. It is not a backup.'], ['CIM / WMI', 'The interface to ask Windows about itself and its hardware.'], ['Cmdlet', 'A command of PowerShell, with a verb and a noun: Get-Service.'], ['CNAME', 'A DNS record that points from one name to another.'], ['Domain controller', 'A server that holds the directory and vouches for users and computers.'], ['Elevated', 'A window that runs with your full administrative rights.'], ['Execution policy', 'The setting that decides whether scripts may run. A seat belt, not a lock.'], ['GPO', 'Group Policy Object: a collection of settings that is linked to a part of the domain.'], ['Hive', 'One of the big branches of the registry, such as HKLM.'], ['Idempotent', 'Said of a script that you can run twice without harm.'], ['Inheritance', 'Permissions that a folder passes on to everything inside of it.'], ['JEA', 'Just Enough Administration: an entrance with only a few allowed commands.'], ['Kerberos', 'The system with which the domain proves who you are. It needs names, and correct clocks.'], ['LAPS', 'Gives every computer its own local administrator password, and changes it.'], ['Lease', 'The time for which a computer may keep its DHCP address.'], ['Least privilege', 'Everybody gets the rights that the task needs, and no more.'], ['Module', 'A folder with PowerShell commands that belong together.'], ['NTFS', 'The file system of Windows, with permissions for each file.'], ['OU', 'Organizational unit: a folder in the directory, to which policies are linked.'], ['PID', 'The number of a running process.'], ['Pipeline', 'The connection of commands with |. In PowerShell, objects travel through it.'], ['Production freeze', 'A time in which nobody may change anything, for example the end of the year.'], ['Registry', 'The large tree in which Windows and its programs keep their settings.'], ['RPO / RTO', 'How much work may be lost / how long the repair may take.'], ['Scope', 'The range of addresses that a DHCP server hands out in one network.'], ['Second hop', 'Going on from a remote machine to a third one. Your identity does not travel along.'], ['SecureString', 'A text that PowerShell keeps encrypted in the memory, for passwords.'], ['Service account', 'An account for a program, not for a person.'], ['Share', 'A folder that can be reached over the network, as \\\\SERVER\\Name.'], ['SID', 'The real name of an account inside of Windows: S-1-5-21-…'], ['SMB', 'The language of file shares. Version 1 belongs into a museum.'], ['Splatting', 'Giving many parameters to a command with one table: @params.'], ['Token', 'The badge that you get at sign-in. Your groups are written on it.'], ['TTL', 'In DNS: how long an answer may be remembered. In ping: how many routers a packet may pass.'], ['UAC', 'The question that appears before a window gets administrative rights.'], ['VLAN', 'One of several separate networks on the same switch.'], ['WinRM', 'The service behind PowerShell remoting, on port 5985.'],
+];

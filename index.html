@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Windows Lab</title>
+  <meta name="claude:search" content="A two-part course in the Windows command line, cmd and PowerShell, taught in a simulated company network inside the browser. Part 1 covers files, objects, users, services, networking, scripting and troubleshooting. Part 2 covers remote administration and support: PowerShell remoting, Active Directory, DNS and DHCP, servers, security, monitoring, automation, virtual machines and recovery.">
+  <!-- Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141C32" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Windows Lab, start page">
+      <img class="logo" src="icons/icon.svg" width="36" height="36" alt="">
+      <span class="wordmark">Windows Lab</span>
+    </a>
+    <div class="meta">
+      <span class="progwrap" id="progwrap" hidden><span id="progress"></span><span class="bar" aria-hidden="true"><i id="progressfill"></i></span></span>
+      <a class="quiet" id="guidelink" href="#/guide/network">Field Guide</a>
+      <button class="quiet" id="openprogress" type="button">Progress</button>
+    </div>
+  </header>
+
+  <section id="home" class="hero" hidden>
+    <div class="herotxt">
+      <h1>The Windows command line, on a network you are allowed to break</h1>
+      <p class="herolead">You are the new technician at Harborpine, a shipping company with two sites, seven servers and a great many opinions about printers. Everything you type runs in a simulation, here in your browser.</p>
+      <form class="who" id="who" autocomplete="off">
+        <label for="name">Your first name</label>
+        <span class="whorow"><input id="name" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Alex"><output id="account" for="name"></output></span>
+      </form>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="termbar"><span class="termtitle"></span><i class="wmin"></i><i class="wmax"></i><i class="wx"></i></div>
+      <div class="demobody"></div>
+    </div>
+    <div class="courses" id="courses"></div>
+    <p class="fine">An independent course. It is not connected with or endorsed by Microsoft. Harborpine and its people are invented.</p>
+  </section>
+
+  <div class="layout" id="app" data-pane="lesson" hidden>
+    <div class="mtabs" id="mtabs">
+      <button id="tabChapters" class="mtab chaptab" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Chapters</span></button>
+      <button id="tabLesson" class="mtab" type="button" aria-pressed="true">Lesson</button>
+      <button id="tabTerm" class="mtab" type="button" aria-pressed="false">Terminal</button>
+    </div>
+    <div id="navback" class="navback" hidden></div>
+    <aside id="side"><div class="dclose"><span>Chapters</span><button id="navClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><h2 id="coursename"></h2><nav id="nav" aria-label="Chapters and lessons"></nav></aside>
+    <main class="grid" id="main">
+      <article class="panel lessoncard"><div id="plate" class="plate" aria-hidden="true"></div><div id="lesson"></div></article>
+      <section class="term" id="term" aria-label="Practice terminal">
+        <div class="termbar" aria-hidden="true"><span class="termtitle" id="termtitle"></span><i class="wmin"></i><i class="wmax"></i><i class="wx"></i></div>
+        <div id="minitask" hidden></div>
+        <div id="out" role="log" tabindex="-1"></div>
+        <label class="line"><span id="prompt"></span><input id="in" aria-label="Command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+        <div id="keys" class="keys"></div>
+      </section>
+    </main>
+  </div>
+
+  <main id="guide" class="panel guide" hidden></main>
+  <main id="record" hidden></main>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+
+  <dialog id="editor" class="editor" aria-label="Editor">
+    <div class="edbar"><span class="edname"></span><button type="button" class="edclose" aria-label="Close the editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <textarea spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="Text of the file"></textarea>
+    <div class="edfoot"><span class="edstate" role="status"></span><button type="button" class="edsave">Save</button></div>
+  </dialog>
+
+  <dialog id="progdlg" class="dlg" aria-labelledby="pdh">
+    <h2 id="pdh">Your progress</h2>
+    <p>It is kept in this browser, on this device. To continue somewhere else, copy the code below and paste it there.</p>
+    <label for="code">Progress code</label>
+    <textarea id="code" rows="4" spellcheck="false"></textarea>
+    <p id="codemsg" role="status"></p>
+    <div class="dlgrow"><button type="button" id="codecopy">Copy the code</button><button type="button" id="codeload">Load a pasted code</button></div>
+    <details><summary>Start over</summary><p>This removes all check marks and results in this browser. The code above is the only way back.</p><button type="button" id="wipe" class="danger">Delete my progress</button></details>
+    <div class="dlgrow end"><button type="button" id="progclose" class="primary">Close</button></div>
+  </dialog>
+  <noscript><p style="padding:24px;font:16px system-ui">Windows Lab runs entirely in the browser and needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
