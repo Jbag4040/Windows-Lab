@@ -305,5 +305,44 @@ dialog::backdrop{background:rgb(8 12 28/.55)}
   .pager .btn{padding:11px 15px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- practice scenarios ---- */
+.course.wide{grid-column:1/-1}
+.ticket{margin:0 0 20px;padding:14px 20px 4px;border:1px solid var(--line2);border-radius:var(--r);background:var(--tint)}
+.tfrom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;margin:0 0 .7em;padding-bottom:.55em;border-bottom:1px solid var(--line2)}
+.tfrom span{color:var(--muted)}
+#lesson .expect ul{margin:.3em 0 0;padding:0;list-style:none}
+#lesson .expect li{position:relative;padding-left:28px}
+.expect li::before{content:"";position:absolute;left:5px;top:.62em;width:9px;height:9px;border:2px solid var(--hot);transform:rotate(45deg)}
+.expect li.ok::before{left:8px;top:.32em;width:6px;height:12px;border:solid var(--ok);border-width:0 3px 3px 0}
+.expect li.no::before,.expect li.no::after{content:"";position:absolute;left:3px;top:.72em;width:15px;height:0;border:0;border-top:3px solid var(--danger);transform:rotate(45deg)}
+.expect li.no::after{transform:rotate(-45deg)}
+.miss{display:block;margin-top:.15em;color:var(--danger);font-weight:600}
+.handrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;color:var(--muted)}
+.handrow span{flex:1 1 220px}
+.verdict{margin:0 0 20px;padding:14px 20px;border-radius:var(--r);border:2px solid var(--danger);background:color-mix(in srgb,var(--danger) 7%,var(--panel));outline:0;scroll-margin:80px}
+.verdict.pass{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--panel))}
+#lesson .verdict h2{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--danger)}
+#lesson .verdict.pass h2{color:var(--ok)}
+.verdict p{margin:.2em 0 0}
+.way{margin:18px 0}.way summary{cursor:pointer;font-weight:650;margin-bottom:8px}
+.source{color:var(--muted)}
+.spoil{padding:10px 14px;border-left:3px solid var(--hot);background:color-mix(in srgb,var(--hot) 9%,var(--panel))}
+.handbar{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex:none;padding:8px 12px;border-top:1px solid rgb(255 255 255/.09);background:rgb(255 255 255/.045);color:#B7C2DB;font-family:var(--font)}
+.handbar button{padding:8px 16px;border:0;border-radius:var(--r);background:#E9B44C;color:#0D1426;font:700 1em var(--font)}
+.handbar button:hover{background:#F3C76D}
+
+/* ---- the work record ---- */
+.work{width:min(900px,100%);padding:clamp(24px,5vw,60px) clamp(20px,6vw,72px);border-top:6px solid var(--hot);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow)}
+.work h1{margin:.1em 0 .2em;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.work h2{margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:2px solid var(--fg);font-size:1.25rem;font-weight:780}
+.work h3{font-size:1.06rem;font-weight:720}
+.work p{max-width:72ch}.work .rlab{margin:0;color:var(--muted)}.wsum{font-size:1.2rem}
+.areas .bar{width:100%}.areas{margin:0;padding:0;list-style:none}.areas li{display:grid;grid-template-columns:11em 1fr 5em;align-items:center;gap:14px;padding:5px 0}.areas li>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.jobs{margin:0;padding:0;list-style:none}.jobs li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}.jobs p{margin:.1em 0 0}.jd{color:var(--muted);white-space:nowrap}
+.jobs summary{cursor:pointer;color:var(--accent);font-size:.95rem}.jobs .file{margin-top:8px;max-height:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+.wbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0}
+@media (max-width:560px){.areas li{grid-template-columns:1fr auto}.areas .bar{display:none}}
+@media print{body{padding:0;background:#fff;max-width:none}.top,#scene,.wbtn,#wmsg,.backto{display:none!important}#record{display:block;padding:0}.work,.paper{width:100%;box-shadow:none}.work{padding:0;border-top:0}.jobs details:not([open]){display:none}.work h2{break-after:avoid}}
+
 /* very small phones: the icon alone stands for the name */
 @media (max-width:359px){.wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mtabs{gap:5px}.mtab{padding:0 8px}}

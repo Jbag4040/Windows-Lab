@@ -4,6 +4,7 @@
 export const INK_OF = {
   t1: 'navy', t2: 'indigo', t3: 'wine', t4: 'graphite', tm: 'chart', t5: 'sea', t6: 'pine', t7: 'chart', tf: 'navy',
   s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart',
+  p1: 'sea', p2: 'indigo', p3: 'graphite', p4: 'wine',
 };
 export const PLATE_OF = {
   // First Contact
@@ -43,6 +44,11 @@ export const PLATE_OF = {
   's9-inside': 'treemap', 's9-vms': ['stacks', { tall: 12 }], 's9-new': 'rack', 's9-checkpoint': ['branches', { back: true }], 's9-ghana': ['globe', { big: true, hops: 3 }], 's9-backup': 'vault', 's9-restore': 'flow', 's9-cloud': 'contours', 's9-sc-update': 'orbits', 's9-sc-deleted': 'treemap', 's9-check': 'decide',
   // Professional Practice
   's10-change': 'curves', 's10-plan': 'passage', 's10-doc': 'text', 's10-message': 'waves', 's10-oncall': 'beacon', 's10-night': ['dial', { jobs: 1 }], 's10-project': 'quay', 's10-career': 'chart', 's10-exam': 'decide',
+  // Practice Scenarios
+  'p-holiday': 'tumbler', 'p-forgot': 'passage', 'p-printall': 'schedule', 'p-locked': 'chords', 'p-dns': 'forest', 'p-full': 'platter', 'p-uptime': 'dial', 'p-rdp': 'sessions', 'p-drive': 'table', 'p-excel': 'traces', 'p-vpn': 'guilloche', 'p-clock': 'orbits',
+  'p-oldsecret': 'vault', 'p-trust': 'passage', 'p-ou': 'registry', 'p-newprinter': 'switchport', 'p-contractor': 'consoles', 'p-temporary': 'bits', 'p-suspended': 'tumbler', 'p-exclusion': 'hexes', 'p-phish': 'waves', 'p-startup': 'gears', 'p-moved': 'treemap', 'p-twochairs': 'stacks', 'p-stolen': 'globe',
+  'p-expired': 'guilloche', 'p-twoaddresses': 'branches', 'p-forwarder': 'beacon', 'p-rogue': 'sorting', 'p-iislogs': 'text', 'p-svcpass': 'gears', 'p-backup': 'flow', 'p-public': 'barrier', 'p-diskoffline': 'platter', 'p-checkpoints': 'stacks', 'p-gpo': 'forest', 'p-taskpath': 'dial', 'p-doublelock': 'treemap',
+  'p-ransom': 'fault', 'p-nonames': 'graph', 'p-timeroot': 'curves', 'p-replication': 'strands', 'p-massdisable': 'table', 'p-nightadmin': 'print', 'p-shares': 'treemap', 'p-switch': 'switchport', 'p-lockout': 'barrier', 'p-growing': 'traces', 'p-hostpatch': 'rack', 'p-friday': 'chart',
 };
 // Everything paint() needs for one lesson
 export function plateOf(chapterId, itemId) { const v = PLATE_OF[itemId] ?? 'contours', [plate, opt = {}] = Array.isArray(v) ? v : [v]; return { id: itemId, plate, opt, ink: INK_OF[chapterId] ?? 'navy' }; }

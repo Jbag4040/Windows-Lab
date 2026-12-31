@@ -7,7 +7,7 @@ import { plateOf } from './art-map.js';
 const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme:dark)') : { matches: false, addEventListener() {} };
 // A page that shows this one may choose the theme with data-theme on the root element; otherwise the system decides.
 export const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && media.matches); };
-const COURSES = { basics: { id: 'course-basics', plate: 'consoles', ink: 'navy' }, remote: { id: 'course-remote', plate: 'sessions', ink: 'indigo', opt: { n: 9, x: .1 } } };
+const COURSES = { basics: { id: 'course-basics', plate: 'consoles', ink: 'navy' }, remote: { id: 'course-remote', plate: 'sessions', ink: 'indigo', opt: { n: 9, x: .1 } }, practice: { id: 'course-practice', plate: 'fault', ink: 'wine' } };
 const HOME = { id: 'harborpine-6', plate: 'chart', ink: 'navy', opt: { x: .86, y: .64 } }, GUIDE = { id: 'guide', plate: 'chart', ink: 'navy', opt: { x: .5, y: .5 } };
 
 export function createScenery({ backdrop, plate }) {

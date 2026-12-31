@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Windows Lab</title>
-  <meta name="claude:search" content="A two-part course in the Windows command line, cmd and PowerShell, taught in a simulated company network inside the browser. Part 1 covers files, objects, users, services, networking, scripting and troubleshooting. Part 2 covers remote administration and support: PowerShell remoting, Active Directory, DNS and DHCP, servers, security, monitoring, automation, virtual machines and recovery.">
+  <meta name="claude:search" content="A two-part course in the Windows command line, cmd and PowerShell, taught in a simulated company network inside the browser. Part 1 covers files, objects, users, services, networking, scripting and troubleshooting. Part 2 covers remote administration and support: PowerShell remoting, Active Directory, DNS and DHCP, servers, security, monitoring, automation, virtual machines and recovery. Fifty practice tickets, judged pass or fail, lead to a work record.">
   <!-- Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -36,7 +36,7 @@
       <h1>The Windows command line, on a network you are allowed to break</h1>
       <p class="herolead">You are the new technician at Harborpine, a shipping company with two sites, seven servers and a great many opinions about printers. Everything you type runs in a simulation, here in your browser.</p>
       <form class="who" id="who" autocomplete="off">
-        <label for="name">Your first name</label>
+        <label for="name">Your name</label>
         <span class="whorow"><input id="name" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Alex"><output id="account" for="name"></output></span>
       </form>
     </div>
@@ -64,6 +64,7 @@
         <div id="out" role="log" tabindex="-1"></div>
         <label class="line"><span id="prompt"></span><input id="in" aria-label="Command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
         <div id="keys" class="keys"></div>
+        <div id="handbar" class="handbar" hidden><span>Finished?</span><button type="button">Hand in my work</button></div>
       </section>
     </main>
   </div>

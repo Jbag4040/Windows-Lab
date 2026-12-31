@@ -19,6 +19,8 @@ import * as s9 from './s9.js';
 import * as s10 from './s10.js';
 import { level1, level2 } from './p1.js';
 import { level3, level4 } from './p2.js';
+import { lessons1, scenarios1, questions1 } from './x1.js';
+import { lessons2, scenarios2, questions2 } from './x2.js';
 export const courses = [
   { id: 'basics', title: 'Command Line Foundations', chapters: [
     { id: 't1', title: 'First Contact', items: [t1.welcome, t1.company, ...t1.items] },
@@ -50,5 +52,11 @@ export const courses = [
     { id: 'p4', title: 'Major Incidents', items: level4 },
   ] },
 ];
+// The second edition: more lessons before the first scenario of a chapter, more scenarios before its knowledge check
+const more = { ...lessons1, ...lessons2 }, cases = { ...scenarios1, ...scenarios2 }, asks = { ...questions1, ...questions2 };
+for (const c of courses) for (const k of c.chapters) {
+  const l = [...k.items], cut = (i, d) => i < 0 ? d : i, first = cut(l.findIndex(x => x.kind === 'scenario'), cut(l.findIndex(x => x.kind === 'quiz'), l.length)); l.splice(first, 0, ...(more[k.id] ?? []));
+  const quiz = cut(l.findIndex(x => x.kind === 'quiz'), l.length); l.splice(quiz, 0, ...(cases[k.id] ?? [])); k.items = l; for (const x of l) if (asks[x.id]) x.questions = [...x.questions, ...asks[x.id]];
+}
 // The chapters are numbered inside of their course; the midterm and the final part have no number
 for (const c of courses) { let n = 0; for (const k of c.chapters) k.n = /^t[mf]$/.test(k.id) ? '' : ++n; }
