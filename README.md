@@ -32,7 +32,7 @@ A lesson is an object with a text, a task, a reference solution and a check. The
 
 ## Tests
 
-`npm test` replays the reference solution of every lesson and scenario (each must start unsolved and must be solved by its own solution), checks that every lesson has its own artwork and that the colors are readable, and types thousands of random lines to find crashes. `node tests/run.mjs s4-vlan` shows the full session of one lesson.
+`npm test` replays the reference solution of every lesson and scenario (each must start unsolved and must be solved by its own solution), tries about 100 other correct answers and 20 wrong ones, compares the simulation with about 130 facts about PowerShell and cmd, checks that every lesson has its own artwork and that the colors are readable, and types thousands of random lines to find crashes. `node tests/run.mjs s4-vlan` shows the full session of one lesson.
 
 ## Progress
 

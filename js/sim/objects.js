@@ -50,7 +50,8 @@ export const cmp = (a, b) => { // -1, 0, 1 in the way of the left operand
   const x = str(a).toLowerCase(), y = str(b).toLowerCase(); return x < y ? -1 : x > y ? 1 : 0;
 };
 export const sortCmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.sign(a - b) : a instanceof Date && b instanceof Date ? Math.sign(a - b) : a instanceof Span && b instanceof Span ? Math.sign(a.ms - b.ms) : cmp(a, b);
-export const like = (s, pat, cs = false) => new RegExp('^' + str(pat).replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '[\\s\\S]*').replace(/\?/g, '.') + '$', cs ? '' : 'i').test(str(s));
+const likeRx = (p, cs) => { const q = x => '^' + x.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '[\\s\\S]*').replace(/\?/g, '.') + '$', f = cs ? '' : 'i'; try { return new RegExp(q(p), f); } catch { return new RegExp(q(p).replace(/[[\]]/g, '\\$&'), f); } };
+export const like = (s, pat, cs = false) => likeRx(str(pat), cs).test(str(s));
 export const wild = p => /[*?]/.test(p);
 export const rx = (p, f = 'i') => new RegExp(str(p).replace(/\(\?<(\w+)>/g, '(?<$1>').replace(/\(\?i\)/g, '').replace(/\\A/g, '^').replace(/\\z/gi, '$'), f);
 

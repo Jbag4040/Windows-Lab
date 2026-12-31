@@ -56,7 +56,7 @@ export function parse(src) {
         case 'filter': case 'function': { ws(); const m = src.slice(i).match(/^[\w-]+/); if (!m) bad('Missing name after function keyword.'); i += m[0].length; ws(); if (src[i] === '(') { i++; const p = params(')'); const b = braces(); return { t: 'function', name: m[0], params: p, body: b }; } const a = i; const body = braces(); return { t: 'function', name: m[0], params: null, body, text: src.slice(a, i) }; }
         case 'param': { nlws(); if (src[i] !== '(') bad("Missing '(' after param."); i++; return { t: 'param', params: params(')') }; }
         case 'try': { const body = braces(); const b0 = i; let c = null, f = null; nlws(); if (ci('catch')) { i += 5; nlws(); while (src[i] === '[') { while (i < n && src[i] !== ']') i++; i++; nlws(); } c = braces(); const b = i; nlws(); if (ci('finally')) { i += 7; f = braces(); } else i = b; } else if (ci('finally')) { i += 7; f = braces(); } else { if (i >= n) more('The Try statement is missing its Catch or Finally block.'); i = b0; bad('The Try statement is missing its Catch or Finally block.'); } return { t: 'try', body, c, f }; }
-        case 'switch': { const e = parens(); nlws(); if (src[i] !== '{') more("Missing '{' in switch."); i++; const arms = []; ws(true); while (i < n && src[i] !== '}') { const d = src.slice(i).match(/^default\b/i); let m = null; if (d) i += 7; else if (src[i] === '{') m = primary(); else if (/['"$\d(-]/.test(src[i])) m = unary(); else { const w = src.slice(i).match(/^[^\s{]+/); i += w[0].length; m = { t: 'str', v: w[0] }; } arms.push([m, braces()]); ws(true); } if (i >= n) more("Missing closing '}' in switch."); i++; return { t: 'switch', e, arms }; }
+        case 'switch': { let mode = ''; for (;;) { nlws(); const f = src.slice(i).match(/^-(wildcard|regex|exact|casesensitive)\b/i); if (!f) break; mode += ' ' + f[1].toLowerCase(); i += f[0].length; } const e = parens(); nlws(); if (src[i] !== '{') more("Missing '{' in switch."); i++; const arms = []; ws(true); while (i < n && src[i] !== '}') { const d = src.slice(i).match(/^default\b/i); let m = null; if (d) i += 7; else if (src[i] === '{') m = primary(); else if (/['"$\d(-]/.test(src[i])) m = unary(); else { const w = src.slice(i).match(/^[^\s{]+/); i += w[0].length; m = { t: 'str', v: w[0] }; } arms.push([m, braces()]); ws(true); } if (i >= n) more("Missing closing '}' in switch."); i++; return { t: 'switch', e, arms, mode }; }
         case 'return': case 'throw': { ws(); const e = i >= n || /[\n;})]/.test(src[i]) ? null : pipelineStmt(); return { t: k, e }; }
         default: return { t: k };
       }
@@ -101,7 +101,7 @@ export function parse(src) {
     const to = argument(); return { from: m[1] || '1', append: m[2] === '>', to: to.t === 'num' ? { t: 'str', v: to.raw } : to };
   }
 
-  const exprStart = () => { const c = src[i]; return c === '$' || c === '(' || c === '{' && true || c === '[' || c === '"' || c === "'" || c === '!' || at('@(') || at('@{') || at("@'") || at('@"') || /^-?(\d|\.\d)/.test(src.slice(i, i + 3)) && /^-?[\d.]+([kmgt]b)?(?=$|[\s;|)},.*\/+%-])/i.test(src.slice(i)) || /^-(not|join|split)\b/i.test(src.slice(i)) || at('++') || at('--'); };
+  const exprStart = () => { const c = src[i]; return c === '$' || c === '(' || c === '{' && true || c === '[' || c === '"' || c === "'" || c === '!' || at('@(') || at('@{') || at("@'") || at('@"') || /^-?(\d|\.\d)/.test(src.slice(i, i + 3)) && /^-?(0x[\da-f]+|[\d.]+(e[+-]?\d+)?)([kmgt]b)?(?=$|[\s;|)},.*\/+%-])/i.test(src.slice(i)) || /^-(not|join|split)\b/i.test(src.slice(i)) || at('++') || at('--'); };
 
   function element() {
     ws(); if (i >= n) more('An empty pipe element is not allowed.');
@@ -190,10 +190,15 @@ export function parse(src) {
     () => op(['-f']),
     () => { ws(); return at('..') ? '..' : null; },
   ];
+  // a ? b : c   and   a ?? b, the two weakest operators (PowerShell 7)
   function expr(level = 0) {
+    if (level) return expr1(level); let l = expr1(0);
+    for (;;) { ws(); if (at('??') && src[i + 2] !== '=') { i += 2; nlws(); if (i >= n) more('You must provide a value expression following the ?? operator.'); l = { t: 'coal', l, r: expr1(0) }; } else if (src[i] === '?' && /[\s("'$\d]/.test(src[i + 1] ?? ' ')) { i++; nlws(); if (i >= n) more('You must provide a value expression following the ? operator.'); const a = expr(0); nlws(); if (src[i] !== ':') { if (i >= n) more("Missing ':' in the ternary expression."); bad("Missing ':' in the ternary expression."); } i++; nlws(); l = { t: 'tern', c: l, a, b: expr(0) }; } else return l; }
+  }
+  function expr1(level) {
     if (level === LEVELS.length) return comma();
-    let l = expr(level + 1);
-    for (;;) { const o = LEVELS[level](); if (!o) return l; i += o.length; nlws(); if (i >= n) more(`You must provide a value expression following the '${o}' operator.`); l = { t: 'bin', op: o, l, r: expr(level + 1) }; }
+    let l = expr1(level + 1);
+    for (;;) { const o = LEVELS[level](); if (!o) return l; i += o.length; nlws(); if (i >= n) more(`You must provide a value expression following the '${o}' operator.`); l = { t: 'bin', op: o, l, r: expr1(level + 1) }; }
   }
   function comma() {
     ws(); if (src[i] === ',') { i++; return { t: 'array', items: [unary()] }; }
@@ -235,7 +240,7 @@ export function parse(src) {
     if (c === '(') { i++; const s = block(')'); if (!s.length) bad("An expression was expected after '('."); return { t: 'paren', body: s }; }
     if (c === '{') { const s = i; i++; const body = block('}'); return { t: 'sb', body, text: src.slice(s + 1, i - 1) }; }
     if (c === '[') { const t = typeName(); return { t: 'type', v: t }; }
-    const m = src.slice(i).match(/^(-?(?:0x[\da-f]+|\d+(?:\.\d+(?!\.))?|\.\d+))([kmgt]b)?/i); if (m) { i += m[0].length; return { t: 'num', v: Number(m[1]) * (UNIT[m[2]?.toLowerCase()] ?? 1), raw: m[0] }; }
+    const m = src.slice(i).match(/^(-?(?:0x[\da-f]+|\d+(?:\.\d+(?!\.\d))?(?:e[+-]?\d+(?!\w))?|\.\d+))([kmgt]b)?/i); if (m) { i += m[0].length; return { t: 'num', v: Number(m[1]) * (UNIT[m[2]?.toLowerCase()] ?? 1), raw: m[0] }; }
     bad(`Unexpected token '${word()}' in expression or statement.`);
   }
   function parseExpandable(text) { return parse('"' + text.replace(/`/g, '``').replace(/"/g, '""').replace(/``\$/g, '`$') + '"')[0]; }

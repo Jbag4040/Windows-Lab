@@ -7,7 +7,8 @@ import { stopSvc, findSvc } from '../sim/ops.js';
 import { regGet } from '../sim/exes2.js';
 export const ADM = { on: 'ADM01', admin: true, elevated: true }; const WS = { on: 'WS-014' };
 export const csv = (v, p) => { const t = v.file(p); return t ? parseCsv(t) : []; };
-export const onM = (v, names, m, re) => v.did(names, x => same(x.on, m) && (!re || re.test(x.s)));
+// Was it run on this machine? It counts as well when the machine was named: -ComputerName WEB01, /s WEB01, \\WEB01
+export const onM = (v, names, m, re) => v.did(names, x => (same(x.on, m) || new RegExp(`(-(ComputerName|CimSession|VMHost) [^-]*|/s:? ?|/server:|\\\\\\\\)${m}\\b`, 'i').test(x.s)) && (!re || re.test(x.s)));
 const SRV = ['DC01', 'DC02', 'FS01', 'WEB01', 'PRN01', 'HV01'];
 export const items = [
   R('s-welcome', 'The chair is gone',
@@ -40,7 +41,7 @@ export const items = [
     key: 'Remoting needs three things: the service, its start type, and the firewall rule.',
     task: 'Test whether this workstation answers (`Test-WSMan localhost`). Enable remoting. Test it again, and check with `Get-Service` that `WinRM` starts automatically.',
     sol: ['Test-WSMan localhost', 'Enable-PSRemoting -Force', 'Test-WSMan localhost', 'Get-Service WinRM | Select-Object Name, Status, StartType'], expectErrors: true,
-    check: v => connect(v.W, v.m('ADM01'), 'WS-014', 5985).ok && v.svc('WinRM').StartType === 'Automatic' && v.log.filter(x => x.cmd === 'test-wsman' && x.ok).length >= 1 && v.did('get-service|sc', /winrm/i) }),
+    check: v => connect(v.W, v.m('ADM01'), 'WS-014', 5985).ok && v.svc('WinRM').StartType === 'Automatic' && v.log.filter(x => x.cmd === 'test-wsman' && x.ok).length >= 1 && v.did('get-service|sc|get-ciminstance|winrm', /winrm|service|config/i) }),
   L('s1-enter', 'Step into the machine', { on: ADM,
     body: ["`Enter-PSSession WEB01` opens a session on the server, and from then on everything that you type runs **there**. The prompt changes to `[WEB01]: PS C:\\...>`. The word in square brackets is the most important word on your screen. More servers have been restarted by accident in the wrong window than by any virus.",
       "Inside the session you have the disk, the services and the logs of the server, but no desktop. `notepad` would open a window that nobody sees, so it does not work. Look around, do what you came for, and leave with `exit` or `Exit-PSSession`. An interactive session is for exploring. For everything that you already know how to do, there is a better tool in the next lesson."],
@@ -93,7 +94,7 @@ export const items = [
     key: 'fDeny = 0 means allowed. And who opens a door also closes it.',
     task: 'Allow Remote Desktop on `WEB01` (registry and firewall) and prove it with `Test-NetConnection WEB01 -Port 3389`. Then close it again: value `1`, firewall group disabled.',
     sol: ["Invoke-Command WEB01 { Set-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server' -Name fDenyTSConnections -Value 0; Enable-NetFirewallRule -DisplayGroup 'Remote Desktop' }", 'Test-NetConnection WEB01 -Port 3389', "Invoke-Command WEB01 { Set-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server' -Name fDenyTSConnections -Value 1; Disable-NetFirewallRule -DisplayGroup 'Remote Desktop' }", 'Test-NetConnection WEB01 -Port 3389'],
-    check: v => { const m = v.m('WEB01'); return v.did('test-netconnection|mstsc|test-connection', x => /web01/i.test(x.s) && /3389|rdp|v:/i.test(x.s)) && v.did('enable-netfirewallrule|set-netfirewallrule', x => x.on === 'WEB01') && regGet(m, 'HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server').v.fDenyTSConnections === 1 && !m.fw.rules.find(r => r.DisplayGroup === 'Remote Desktop').Enabled; } }),
+    check: v => { const m = v.m('WEB01'); return v.did('test-netconnection|mstsc|test-connection', x => /web01/i.test(x.s) && /3389|rdp|v:/i.test(x.s)) && v.did('enable-netfirewallrule|set-netfirewallrule|netsh', x => x.on === 'WEB01') && regGet(m, 'HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server').v.fDenyTSConnections === 1 && !m.fw.rules.find(r => r.DisplayGroup === 'Remote Desktop').Enabled; } }),
   S('s1-sc-silent', 'Scenario: The server that does not let you in', { on: ADM, setup: ({ m, W }) => { const s = findSvc(m('PRN01'), 'WinRM'); stopSvc(W, m('PRN01'), s, true); s.StartType = 'Disabled'; },
     body: ["`Invoke-Command PRN01 { hostname }` worked yesterday. Today the print server refuses. People can still print, so it is alive. Somebody has \"improved security\" on it last night, and that somebody is on a plane.", "The main entrance is locked from inside. But Windows had remote tools long before PowerShell, and they use another door. Think of the old command that accepts a name with two backslashes in front of it."],
     goals: [['Show that the server is alive, but port 5985 does not answer.', v => v.did('test-netconnection|test-wsman|test-connection', /prn01/i)], ['Find the cause with a tool that does not need WinRM.', v => v.did('sc', x => x.on === 'ADM01' && /prn01.*(winrm|query)/i.test(x.line))], ['Repair the service so that it runs now and after a restart.', v => { const s = findSvc(v.m('PRN01'), 'WinRM'); return s.Status === 'Running' && s.StartType === 'Automatic'; }], ['Prove it: run `hostname` on `PRN01` through PowerShell remoting.', v => onM(v, 'hostname', 'PRN01')]],

@@ -131,14 +131,14 @@ details.chap{margin-bottom:3px}
 #lesson{padding:22px 28px 26px}
 .solo #lesson{padding:26px clamp(20px,6vw,64px) 34px;font-size:1.11rem}
 #lesson h1{margin-bottom:.55em;font-size:1.95rem;font-weight:800;letter-spacing:-.02em;line-height:1.14}
-#lesson h3{margin:1.4em 0 .4em;font-size:1.12rem;font-weight:750}
+#lesson h2{margin:1.4em 0 .4em;font-size:1.12rem;font-weight:750}
 #lesson p,#lesson li{max-width:68ch}
 #lesson ul{margin:.2em 0 1em;padding-left:1.15em}
 #lesson li{margin:.35em 0}
 .pmeta{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:8px;color:var(--muted);font-size:.94rem}
 .isdone{color:var(--ok);font-weight:650}
 .anatomy{margin:20px 0}
-#lesson .anatomy h3{margin:0 0 .5em}
+#lesson .anatomy h2{margin:0 0 .5em}
 .anatomy dl{margin:0;border-top:1px solid var(--line)}
 .anatomy dl>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--line)}
 .anatomy dt{color:var(--accent);font:600 .9rem/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
@@ -146,7 +146,7 @@ details.chap{margin-bottom:3px}
 .linux{color:var(--muted)}
 .linux b{color:var(--fg);font-weight:650}
 .task{margin:22px 0;padding:14px 20px 15px;border-radius:0 var(--r) var(--r) 0;border-left:4px solid var(--hot);background:color-mix(in srgb,var(--hot) 9%,var(--panel))}
-#lesson .task h3{margin:0 0 .3em}
+#lesson .task h2{margin:0 0 .3em}
 .task p:last-child{margin-bottom:0}
 .goals ol{margin:.3em 0 0;padding:0;list-style:none}
 .goals li{position:relative;padding-left:30px}
@@ -154,12 +154,12 @@ details.chap{margin-bottom:3px}
 .goals li.ok::before{border-color:var(--ok);background:var(--ok)}
 .goals li.ok::after{content:"";position:absolute;left:8px;top:.5em;width:4px;height:8px;border:solid var(--panel);border-width:0 2px 2px 0;transform:rotate(42deg)}
 .solved{margin:22px 0;padding:14px 20px;border-radius:0 var(--r) var(--r) 0;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--panel));font-size:1.08em}
-#lesson .solved h3{margin:0 0 .2em;color:var(--ok)}
+#lesson .solved h2{margin:0 0 .2em;color:var(--ok)}
 .solved p{margin:0}
 .keep{margin-top:18px}
 .hints{margin:18px 0}
 .hint{margin-bottom:14px}
-#lesson .hint h3{margin:0 0 .3em}
+#lesson .hint h2{margin:0 0 .3em}
 .tools code{display:inline-block;margin:0 6px 6px 0;padding:.25em .6em}
 .cmdline,.file{margin:0 0 7px;padding:10px 14px;border-radius:var(--r);background:var(--term);color:var(--termfg);font:.86rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .file{max-height:420px;overflow:auto;white-space:pre;overflow-wrap:normal}
@@ -305,3 +305,5 @@ dialog::backdrop{background:rgb(8 12 28/.55)}
   .pager .btn{padding:11px 15px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* very small phones: the icon alone stands for the name */
+@media (max-width:359px){.wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mtabs{gap:5px}.mtab{padding:0 8px}}
