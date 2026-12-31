@@ -168,7 +168,7 @@ const T = [
   ['p-defaced', 3, ['Invoke-Command WEB01 { Remove-Item C:\\inetpub\\portal\\uploads\\thumb.aspx; Copy-Item C:\\Backup\\portal-2026-11-13\\* C:\\inetpub\\portal -Force; icacls C:\\inetpub\\portal /remove Everyone }']],
   ['p-defaced', 2, ['Invoke-Command WEB01 { Copy-Item C:\\Backup\\portal-2026-11-13\\* C:\\inetpub\\portal -Force }']],
   ['p-defaced', 'pass', ['Enter-PSSession WEB01', 'mkdir C:\\Evidence', 'robocopy C:\\inetpub\\portal C:\\Evidence\\portal /e', 'Remove-Item C:\\inetpub\\portal\\uploads -Recurse -Force', 'Copy-Item C:\\Backup\\portal-2026-11-13\\* C:\\inetpub\\portal -Force', 'icacls C:\\inetpub\\portal /remove Everyone', 'exit']],
-  ['p-powerout', 2, ['Get-VM -ComputerName HV01 | Start-VM']], ['p-powerout', 2, ['Start-VM WEB01, PRN01, FS01, DC01 -ComputerName HV01']],
+  ['p-powerout', 1, ['Get-VM -ComputerName HV01 | Start-VM']], ['p-powerout', 2, ['Start-VM WEB01, PRN01, FS01, DC01 -ComputerName HV01']],
   ['p-powerout', 'pass', ['Invoke-Command HV01 { Start-VM DC01; Start-VM FS01; Start-VM WEB01; Start-VM PRN01 }', 'Invoke-Command FS01 { net start ShipSync }']],
   ['p-exfil', 4, ['Invoke-Command FS01 { Stop-Process -Name odsync -Force; Remove-Item C:\\ProgramData\\OneDriveSync -Recurse -Force }']], ['p-exfil', 2, ['Invoke-Command FS01 { Stop-Process -Name odsync -Force }']],
   ['p-exfil', 'pass', ['Copy-Item \\\\FS01\\C$\\ProgramData\\OneDriveSync\\odsync.conf C:\\Reports\\exfil.txt', "Invoke-Command FS01 { taskkill /im odsync.exe /f; Unregister-ScheduledTask 'OneDrive Sync Helper' -Confirm:$false }", pw, 'Set-ADAccountPassword svc-backup -Reset -NewPassword $p']],

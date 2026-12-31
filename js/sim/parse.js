@@ -165,7 +165,7 @@ export function parse(src) {
   function simpleVar(inString = false) { // $name, ${name}, $env:X, $(...)
     if (at('$(')) { i += 2; return { t: 'sub', body: block(')') }; }
     if (at('${')) { const e = src.indexOf('}', i); if (e < 0) more('Missing }'); const v = src.slice(i + 2, e); i = e + 1; return { t: 'var', v }; }
-    const m = src.slice(i).match(inString ? /^\$((?:env|global|script|local|using):\w+|\w+|[?^$])/i : /^\$((?:env|global|script|local|using|function):[\w()]+|\w+|[?^$])/i); if (!m) { i++; return '$'; }
+    const m = src.slice(i).match(inString ? /^\$((?:env|global|script|local|using):\w+|\w+|[?^$])/i : /^\$((?:env|global|script|local|using|function):\w+(?:\(\w+\))?|\w+|[?^$])/i); if (!m) { i++; return '$'; }
     i += m[0].length; return { t: 'var', v: m[1] };
   }
 
