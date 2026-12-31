@@ -84,7 +84,10 @@ export function parse(src) {
   function pipeline() {
     ws(); const start = i;
     // an assignment?
-    if (src[i] === '$' || src[i] === '[' || src[i] === '(') {
+    const many = src.slice(i).match(/^\$[\w:]+(?:\s*,\s*\$[\w:]+)+\s*=(?!=)/); // $a, $b = 1, 2
+    if (many) { const items = many[0].match(/\$[\w:]+/g).map(x => ({ t: 'var', v: x.slice(1) })); i += many[0].length; nlws(); if (i >= n) more('Missing expression after assignment.'); return { t: 'assign', target: { t: 'array', items }, op: '=', e: statement() }; }
+    const closed = () => { let d = 0, k = i; for (; k < n; k++) { if (src[k] === '(') d++; else if (src[k] === ')' && !--d) break; } return /^\.\w[\w.]*\s*[-+*/]?=(?!=)/.test(src.slice(k + 1, k + 200)); }; // (Get-Item x).IsReadOnly = $true
+    if (src[i] === '$' || src[i] === '[' || (src[i] === '(' && closed())) {
       const save = i; try { const target = unary(); ws(); const m = src.slice(i).match(/^(\+=|-=|\*=|\/=|=(?!=))/); if (m && ['var', 'member', 'index', 'cast'].includes(target.t) && !(src[save] === '(' && target.t !== 'member')) { i += m[0].length; nlws(); if (i >= n) more('Missing expression after assignment.'); return { t: 'assign', target, op: m[0], e: statement() }; } } catch (e) { if (e.more) { /* read it again as an expression */ } }
       i = save;
     }
@@ -108,7 +111,7 @@ export function parse(src) {
     if (src[i] === '&' && src[i + 1] !== '&') { i++; ws(); return command(true); }
     if (src[i] === '.' && /\s/.test(src[i + 1] ?? '')) { i++; ws(); return { ...command(true), dot: true }; }
     if (src[i] === '|') bad('An empty pipe element is not allowed.');
-    if (exprStart()) return expr(0);
+    if (exprStart() || (src[i] === ',' && /[\w$@('"[]/.test(src[i + 1] ?? ''))) return expr(0);
     if (/[)}\]=,]/.test(src[i])) bad(`Unexpected token '${src[i]}' in expression or statement.`);
     return command(false);
   }
