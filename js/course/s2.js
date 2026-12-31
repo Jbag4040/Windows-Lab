@@ -4,6 +4,7 @@ import { L, S, R, Q, K, has, same, labels } from './lib.js';
 import { ADM, csv, onM } from './s1.js';
 import { mkProc, D, F, GB, MB, NOW, connect } from '../sim/world.js';
 import { findSvc } from '../sim/ops.js';
+import { portHost } from '../sim/cmdlets-system.js';
 const T0 = NOW;
 export const items = [
   R('s2-person', 'There is a person at the other end',
@@ -63,7 +64,7 @@ export const items = [
     hint: 'End the program first. A file that is still being written comes back faster than you can delete it.', key: 'First stop what fills the disk, then empty the disk.' }),
   S('s2-sc-label', 'Scenario: The label printer', { on: ADM, setup: ({ m }) => { const p = m('PRN01'); p.printers[1].port = '10.22.10.61'; p.printers[1].status = 'Offline'; p.jobs = [1, 2, 3, 4].map(i => ({ id: 80 + i, printer: 'BR2-Labels', doc: `label-88${10 + i}`, user: 'l.santos', at: T0 - (30 - i) * 6e4, st: 'Normal' })); },
     body: ["Lucia in the warehouse has a truck in front of the gate and no labels. \"I press print and nothing happens. The printer is on, it even has a green light.\"", "Yesterday evening the printer was replaced under warranty, and a colleague set up the queue on `PRN01` again, from memory. According to DNS, `PRT-BR2` is the name of the device."],
-    goals: [['Show that the device answers on port 9100.', v => v.did('test-netconnection|test-connection', x => /prt-br2|10\.22\.10\.60/i.test(x.s) && /9100/.test(x.s) && x.ok)], ['Find out to which address the queue `BR2-Labels` on `PRN01` sends its data.', v => v.did('get-printer|get-printerport', x => x.on === 'PRN01')], ['Correct the port of the printer. The waiting jobs must not be lost.', v => v.m('PRN01').printers[1].port === '10.22.10.60' && v.m('PRN01').jobs.length === 4]],
+    goals: [['Show that the device answers on port 9100.', v => v.did('test-netconnection|test-connection', x => /prt-br2|10\.22\.10\.60/i.test(x.s) && /9100/.test(x.s) && x.ok)], ['Find out to which address the queue `BR2-Labels` on `PRN01` sends its data.', v => v.did('get-printer|get-printerport', x => x.on === 'PRN01')], ['Correct the port of the printer. The waiting jobs must not be lost.', v => portHost(v.m('PRN01'), v.m('PRN01').printers[1]) === '10.22.10.60' && v.m('PRN01').jobs.length === 4]],
     sol: ['Resolve-DnsName PRT-BR2', 'Test-NetConnection PRT-BR2 -Port 9100', 'Get-Printer -ComputerName PRN01', 'Test-NetConnection 10.22.10.61 -Port 9100', "Add-PrinterPort -ComputerName PRN01 -Name '10.22.10.60' -PrinterHostAddress 10.22.10.60", 'Set-Printer -ComputerName PRN01 -Name BR2-Labels -PortName 10.22.10.60', 'Get-Printer -ComputerName PRN01'],
     hint: 'Compare two addresses: the one that DNS knows, and the one that the queue uses.', key: 'The device works and the queue works. Then look at the line between them.' }),
   K('s2-check', 'Knowledge check: Remote help desk', [

@@ -18,7 +18,7 @@ export const items = [
     key: 'Deny only means: you own the key, but it is in the drawer.',
     task: 'Print your account name, then the groups on your badge, then your privileges.',
     sol: ['whoami', 'whoami /groups', 'whoami /priv'],
-    check: v => v.did('whoami', x => !x.s) && v.did('whoami', /groups|all/i) && v.did('whoami', /priv|all/i) }),
+    check: v => v.did('whoami', x => !x.s || /user|all/i.test(x.s)) && v.did('whoami', /groups|all/i) && v.did('whoami', /priv|all/i) }),
   L('t3-elevate', 'Run as administrator', { on: P,
     body: ["Changing the system needs the strong badge, and you cannot upgrade a window that is already open. You open a **new, elevated window** instead. From PowerShell the command is `Start-Process pwsh -Verb RunAs`. Windows asks for confirmation (this is User Account Control, UAC), and the title of the new window starts with the word **Administrator**.",
       "Work elevated only while you need it, and close the window afterwards with `exit`. The reason is not politeness. Everything that you start from an elevated window is elevated as well, including the thing you did not mean to start. In this lesson, first watch the command fail. An error that you have caused on purpose is easy to recognize later."],

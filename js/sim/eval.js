@@ -10,7 +10,7 @@ const COMMON = 'ErrorAction|ea ErrorVariable|ev WarningAction|wa InformationActi
 const spec = s => s.split(/\s+/).filter(Boolean).map(t => { const m = t.match(/^(\w+)((?:\|\w+)*)(\?)?(?::(\d+))?([<~]*)$/); if (!m) throw new Error('bad parameter spec ' + t); return { name: m[1], al: m[2].split('|').filter(Boolean), sw: !!m[3], pos: m[4] === undefined ? null : +m[4], pipe: m[5].includes('<'), byProp: m[5].includes('~') }; });
 const COMMON_P = spec(COMMON);
 // cmdlet('Get-Service', 'what it does', 'Name:0<~ DisplayName', run, {ex: [...], mod: '...'})
-export const cmdlet = (name, syn, params, run, o = {}) => { if (o.cim) params += ' CimSession|ComputerName'; CMDS.set(name.toLowerCase(), { name, syn, P: [...spec(params), ...COMMON_P], own: spec(params), run, mod: o.mod ?? 'Microsoft.PowerShell.Management', ex: o.ex ?? [], should: !!o.should, admin: !!o.admin, cim: !!o.cim }); for (const a of (o.alias ?? '').split(' ').filter(Boolean)) ALIAS.set(a, name); };
+export const cmdlet = (name, syn, params, run, o = {}) => { if (o.cim) params += ' CimSession|ComputerName'; CMDS.set(name.toLowerCase(), { name, syn, P: [...spec(params), ...COMMON_P], own: spec(params), run, mod: o.mod ?? 'Microsoft.PowerShell.Management', ex: o.ex ?? [], should: !!o.should, admin: !!o.admin, cim: !!o.cim }); for (const a of (o.alias ?? '').split(' ').filter(Boolean)) ALIAS.set(a.toLowerCase(), name); };
 export const exe = (name, syn, run, o = {}) => EXES.set(name, { name, syn, run, usage: o.usage ?? '', path: o.path ?? `C:\\Windows\\System32\\${name}.exe`, both: o.both });
 
 export class PSError extends Error { constructor(msg, o = {}) { super(msg); this.cmd = o.cmd; this.id = o.id; this.target = o.target; this.cat = o.cat; this.term = true; this.exc = o.exc; } }
@@ -51,6 +51,7 @@ export function ev(n, cx) {
     case 'call': return method(ev(n.e, cx), typeof n.name === 'string' ? n.name : str(ev(n.name, cx)), n.args.map(a => ev(a, cx)), cx);
     case 'static': return statics(n.type, n.name, n.args?.map(a => ev(a, cx)), cx);
     case 'inc': { const v = toNum(ev(n.e, cx)), w = n.op === '++' ? v + 1 : v - 1; assign(n.e, w, cx); return n.pre ? w : v; }
+    case 'tern': return truthy(ev(n.c, cx)) ? ev(n.a, cx) : ev(n.b, cx); case 'coal': { const v = ev(n.l, cx); return v === null || v === undefined ? ev(n.r, cx) : v; }
     case 'bin': return binary(n, cx); case 'pipeline': case 'command': case 'chain': case 'assign': return unwrap(runCollect([n], cx));
   } throw new PSError('Cannot evaluate this expression.');
 }
@@ -130,7 +131,7 @@ export function exec(body, cx, out) {
       case 'while': while (truthy(ev(n.c, cx))) if (loop(n.body, cx, out)) break; break; case 'do': do { if (loop(n.body, cx, out)) break; } while (truthy(ev(n.c, cx)) !== n.u); break;
       case 'for': if (n.a) exec([n.a], cx, collect()); while (!n.c || truthy(ev(n.c, cx))) { if (loop(n.body, cx, out)) break; if (n.b) exec([n.b], cx, collect()); } break;
       case 'function': cx.scope.fn.set(n.name.toLowerCase(), n); break; case 'param': break;
-      case 'switch': { for (const v of list(ev(n.e, cx))) { let hit = false; for (const [m, b] of n.arms) { if (m === null) { if (!hit) exec(b, cx, out); continue; } const q = ev(m, cx), old = cx.scope.get('_'); cx.scope.set('_', v); if (q instanceof Block ? truthy(unwrap(callBlock(q, cx, { item: v }))) : cmp(v, q) === 0) { hit = true; if (loop(b, cx, out)) { cx.scope.set('_', old); break; } } cx.scope.set('_', old); } } break; }
+      case 'switch': { for (const v of list(ev(n.e, cx))) { let hit = false; for (const [m, b] of n.arms) { if (m === null) { if (!hit) exec(b, cx, out); continue; } const q = ev(m, cx), old = cx.scope.get('_'); cx.scope.set('_', v); if (q instanceof Block ? truthy(unwrap(callBlock(q, cx, { item: v }))) : /wildcard/.test(n.mode) ? like(v, q) : /regex/.test(n.mode) ? rx(str(q)).test(str(v)) : cmp(v, q) === 0) { hit = true; if (loop(b, cx, out)) { cx.scope.set('_', old); break; } } cx.scope.set('_', old); } } break; }
       case 'try': try { exec(n.body, cx, out); } catch (e) { if (e instanceof Signal || !n.c) throw e; const r = record(e, cx), old = cx.scope.get('_'); if (!e.done) { const er = cx.scope.root().get('error') ?? []; er.unshift(r); cx.scope.root().set('error', er); } cx.scope.set('_', r); try { exec(n.c, cx, out); } finally { cx.scope.set('_', old); } } finally { if (n.f) exec(n.f, cx, out); } break;
       case 'return': if (n.e) spread(out, ev(n.e, cx)); throw new Signal('return'); case 'throw': { const v = n.e ? ev(n.e, cx) : cx.scope.get('_'); throw new PSError(v?.[TYPE] === 'ErrorRecord' ? v.Exception.Message : str(v ?? 'ScriptHalted'), { id: str(v) }); } case 'break': case 'continue': throw new Signal(n.t);
       case 'assign': { let v = n.e.stmt ? ev(n.e, cx) : unwrap(runCollect([n.e], cx)); if (n.op !== '=') { const old = ev(n.target, cx); v = binary({ op: n.op[0], l: { t: 'str', v: old !== null && isObj(old) ? [old] : old }, r: { t: 'str', v } }, cx); } assign(n.target, v, cx); break; }
