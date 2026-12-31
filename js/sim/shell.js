@@ -78,7 +78,7 @@ export function createShell(user = 'alex') {
 
   // ---- a fresh network. `o`: {on: machine, kind, elevated, admin, setup}
   function reset(o = {}) {
-    W = createWorld(user); base = o.on ?? 'WS-014'; log = []; history = []; unknown = []; buffer = ''; rec = null; const m = W.m[base], who = NB + '\\' + (o.admin ? 'adm-' : '') + user;
+    W = createWorld(user); base = o.on ?? 'WS-014'; log = []; history = []; unknown = []; buffer = ''; rec = null; const m = W.m[base], who = o.as ? (o.as.includes('\\') ? o.as : NB + '\\' + o.as) : NB + '\\' + (o.admin ? 'adm-' : '') + user;
     stack = [session(m, who, o.kind ?? 'ps', { elevated: !!o.elevated })]; if (o.setup) { const quiet = (...ls) => { for (const l of ls) { const r = run(l); if (r !== CLEAR && r.some(x => x.cls === 'err')) throw new Error(`setup: ${l}: ${r.map(x => x.t).join(' ')}`); } }; const el = stack[0].elevated; stack[0].elevated = true; o.setup({ W, m: n => W.m[n ?? base], sh: quiet, write: (p, t, n) => { const l = locate(root(n), p); if (l.node) l.node.d = t; else if (l.parent) l.parent.c[l.name] = { t: 'f', d: t, mt: W.clock - 36e5 }; else throw new Error('setup: no folder for ' + p); }, node: (p, n) => locate(root(n), p).node, user, s: stack[0] }); stack[0].elevated = el; stack = [stack[0]]; stack[0].scope = new Scope(); stack[0].cwd = o.cwd ? norm(stack[0], o.cwd).full : stack[0].home; }
     if (!o.setup && o.cwd) stack[0].cwd = norm(stack[0], o.cwd).full; log = []; history = []; unknown = []; W.notes = []; return sh;
   }

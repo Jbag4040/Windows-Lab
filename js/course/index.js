@@ -17,6 +17,8 @@ import * as s7 from './s7.js';
 import * as s8 from './s8.js';
 import * as s9 from './s9.js';
 import * as s10 from './s10.js';
+import { level1, level2 } from './p1.js';
+import { level3, level4 } from './p2.js';
 export const courses = [
   { id: 'basics', title: 'Command Line Foundations', chapters: [
     { id: 't1', title: 'First Contact', items: [t1.welcome, t1.company, ...t1.items] },
@@ -40,6 +42,12 @@ export const courses = [
     { id: 's8', title: 'Automation', items: s8.items },
     { id: 's9', title: 'Virtual Machines and Recovery', items: s9.items },
     { id: 's10', title: 'Professional Practice', items: s10.items },
+  ] },
+  { id: 'practice', title: 'Practice Scenarios', chapters: [
+    { id: 'p1', title: 'The Help Desk', items: level1 },
+    { id: 'p2', title: 'The Remote Desk', items: level2 },
+    { id: 'p3', title: 'Servers and the Network', items: level3 },
+    { id: 'p4', title: 'Major Incidents', items: level4 },
   ] },
 ];
 // The chapters are numbered inside of their course; the midterm and the final part have no number
