@@ -141,7 +141,7 @@ export function render(items, width = 120) { // what the end of a pipeline looks
     if (simple(v)) { out.push(v instanceof Date ? '\n' + dateFmt(v, 'dddd, MMMM d, yyyy h:mm:ss tt') + '\n' : str(v)); k++; continue; }
     if (Array.isArray(v)) { out.push(render(v, width)); k++; continue; }
     if (v instanceof Block) { out.push(v.text); k++; continue; } if (v instanceof Secure) { out.push('System.Security.SecureString'); k++; continue; }
-    if (v[TYPE] === FORMAT) { out.push(v.text); k++; continue; }
+    if (v[TYPE] === FORMAT) { out.push(v.at ? v.at(width > 200 ? 120 : width) : v.text); k++; continue; }
     if (v instanceof Span) { const n = v.ms; out.push(['', ...listView([{ Days: prop(v, 'Days'), Hours: prop(v, 'Hours'), Minutes: prop(v, 'Minutes'), Seconds: prop(v, 'Seconds'), Milliseconds: n % 1e3, TotalDays: +(n / 864e5).toFixed(4), TotalHours: +(n / 36e5).toFixed(4), TotalMinutes: +(n / 6e4).toFixed(2), TotalSeconds: n / 1e3 }])].join('\n')); k++; continue; }
     if (v[TYPE] === 'MatchInfo') { const run = []; while (items[k]?.[TYPE] === 'MatchInfo') run.push(items[k++]); out.push('\n' + run.map(o => { const pre = o.Path ? `${o.Path.replace(/^.*\\/, '')}:${o.LineNumber}:` : ''; return o.Ctx ? [...o.Ctx[0].map(l => '  ' + pre + l), '> ' + pre + o.Line, ...o.Ctx[1].map(l => '  ' + pre + l)].join('\n') : pre + o.Line; }).join('\n') + '\n'); continue; }
     if (v instanceof Hash) { const run = []; while (items[k] instanceof Hash) run.push(...items[k++].entries().map(([Name, Value]) => ({ Name, Value }))); out.push(['', ...table(run, VIEWS.Hashtable.cols, width), ''].join('\n')); continue; }

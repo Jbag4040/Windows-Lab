@@ -353,6 +353,10 @@ dialog::backdrop{background:rgb(8 12 28/.55)}
 .areas .bar{width:100%}.areas{margin:0;padding:0;list-style:none}.areas li{display:grid;grid-template-columns:11em 1fr 5em;align-items:center;gap:14px;padding:5px 0}.areas li>:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .jobs{margin:0;padding:0;list-style:none}.jobs li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}.jobs p{margin:.1em 0 0}.jd{color:var(--muted);white-space:nowrap}
 .jobs summary{cursor:pointer;color:var(--accent);font-size:.95rem}.jobs .file{margin-top:8px;max-height:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+#record{grid-template-columns:minmax(0,1fr)}.emp .tw+p,.cgroup+p{margin-top:1.2em}
+.wnote{width:min(900px,100%);margin:0;padding:14px 20px;border-left:5px solid var(--hot);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow)}
+.emp ul,.emp ol{max-width:72ch;padding-left:1.3em}.emp li{margin:.55em 0}.emp table{width:100%;border-collapse:collapse}.emp th,.emp td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.emp thead th{color:var(--muted);font-weight:600}.ebtn{display:flex;flex-wrap:wrap;gap:10px}
+.say3 td:nth-child(2){font-weight:600}.notso{color:var(--muted)}.say3 th[scope=row]{width:26%}.say3 td{width:37%}
 .wbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0}
 @media (max-width:560px){.areas li{grid-template-columns:1fr auto}.areas .bar{display:none}}
 @media print{body{padding:0;background:#fff;max-width:none}.top,#scene,.wbtn,#wmsg,.backto{display:none!important}#record{display:block;padding:0}.work,.paper{width:100%;box-shadow:none}.work{padding:0;border-top:0}.jobs details:not([open]){display:none}.work h2{break-after:avoid}}

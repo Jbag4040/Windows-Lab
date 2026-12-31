@@ -7,8 +7,11 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/run.mjs && node tests/run.mjs user=maria && node tests/practice.mjs && node tests/answers.mjs && node tests/language.mjs && node tests/art.test.mjs && node tests/fuzz.mjs 8000 21",
-    "bump-version": "node scripts/bump-cache.mjs"
+    "test": "node tests/run.mjs && node tests/run.mjs user=maria narrow && node tests/practice.mjs && node tests/practice.mjs narrow && node tests/answers.mjs && node tests/language.mjs && node tests/art.test.mjs && node tests/fuzz.mjs 8000 21 && node tests/record.test.mjs",
+    "bump-version": "node scripts/bump-cache.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

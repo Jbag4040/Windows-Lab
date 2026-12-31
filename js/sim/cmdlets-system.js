@@ -1,13 +1,13 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Processes, services, events, tasks, local accounts, storage, printers, Defender, and everything about remoting.
-import { cmdlet, exe, CMDS, ALIAS, PSError, METHODS, Scope, callBody, callBlock, exec, parse, unwrap, report, resolveName, collect } from './eval.js?v=20261231071142';
-import { obj, TYPE, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, like, wild, dateFmt, VIEWS, cmp } from './objects.js?v=20261231071142';
-import { evObj, NB, DOMAIN, SYS, adUser, idsOf, isLocalAdmin, connect, findMachine, nic, GB, MB, listening, mkProc, attach, freePid, D } from './world.js?v=20261231071142';
-import { startSvc, stopSvc, findSvc, killProc, restart, log, rpc, cpuOf, memUsed } from './ops.js?v=20261231071142';
-import { locate, put, F, mkdirs } from './fs.js?v=20261231071142';
-import { enableWinRM, runTask, regGet, regSet, regKids, syncKeys, TZ, tzKey } from './exes2.js?v=20261231071142';
-import { credential, fileObj } from './cmdlets-core.js?v=20261231071142';
-import { idName } from './exes.js?v=20261231071142';
+import { cmdlet, exe, CMDS, ALIAS, PSError, METHODS, Scope, callBody, callBlock, exec, parse, unwrap, report, resolveName, collect } from './eval.js?v=20261231094354';
+import { obj, TYPE, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, like, wild, dateFmt, VIEWS, cmp } from './objects.js?v=20261231094354';
+import { evObj, NB, DOMAIN, SYS, adUser, idsOf, isLocalAdmin, connect, findMachine, nic, GB, MB, listening, mkProc, attach, freePid, D } from './world.js?v=20261231094354';
+import { startSvc, stopSvc, findSvc, killProc, restart, log, rpc, cpuOf, memUsed } from './ops.js?v=20261231094354';
+import { locate, put, F, mkdirs } from './fs.js?v=20261231094354';
+import { enableWinRM, runTask, regGet, regSet, regKids, syncKeys, TZ, tzKey } from './exes2.js?v=20261231094354';
+import { credential, fileObj } from './cmdlets-core.js?v=20261231094354';
+import { idName } from './exes.js?v=20261231094354';
 const M = { mod: 'Microsoft.PowerShell.Management' }, C = { mod: 'Microsoft.PowerShell.Core' };
 
 // ---------------------------------------------------------------- services

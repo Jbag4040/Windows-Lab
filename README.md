@@ -8,6 +8,8 @@ A course in the Windows command line, taught in a simulated company network that
 
 **Practice Scenarios** are 100 tickets in five levels: the help desk (20), the remote desk (20), difficult customers (15), servers and the network (25) and major incidents (20). A ticket contains the words of a user and a network in which something is wrong. There are no grades and no commands to copy: the learner hands in the work, and it is a pass or a fail, with the reason for each expectation that is not met. In the tickets with difficult customers, a conversation counts as well. Opening the solution ends the attempt, so a pass is always the learner's own work. The passes lead to a printable **work record**: fields of work, tickets resolved, and the commands that were used.
 
+**For employers** there is a page of its own (`#/employers`): what a work record shows and what it does not, a sample record of an invented person, a ticket to try, and how to check a record in ten minutes. A learner can share a record as a link. The link carries the name, the tickets and the dates, and nothing is stored on a server.
+
 Together: 167 lessons, 53 scenarios, 7 conversations, 47 readings, 100 tickets, 17 knowledge checks, a midterm and two long exams. Every item has its own technical plate as artwork.
 
 ## Run it
@@ -27,6 +29,7 @@ Opening `index.html` directly from the disk does not work, because browsers do n
 | `js/course/` | The lessons, one file for each chapter, and the second edition in `x1.js` and `x2.js`. `p1.js` to `p5.js` are the practice tickets, `tp.js` is the chapter on difficult customers. `lib.js` explains the format |
 | `js/art.js`, `js/art-map.js` | The artwork, drawn on a canvas, and which plate belongs to which lesson |
 | `js/app.js` | The pages: start, lesson, knowledge checks, conversations, tickets, Field Guide, course record and work record |
+| `js/work.js` | The work record, the page for employers, the sample, and the link that carries a record |
 | `js/guide-data.js` | The tables of the Field Guide |
 | `tests/` | See below |
 
@@ -36,6 +39,8 @@ A lesson is an object with a text, a task, a reference solution and a check. The
 
 `npm test` replays the reference solution of every lesson and scenario (each must start unsolved and must be solved by its own solution), tries about 130 other correct answers and 20 wrong ones, works on the tickets in 80 other good ways (which must pass) and in 114 tempting wrong ways (which must fail), compares the simulation with about 130 facts about PowerShell and cmd, checks that every lesson has its own artwork and that the colors are readable, and types thousands of random lines to find crashes. `node tests/run.mjs s4-vlan` shows the full session of one lesson.
 
+`npm run test:browser -- firefox` opens every page in a real browser, solves every lesson and ticket through the page itself, and looks for errors, dead links and text that does not fit. It knows `chromium`, `firefox`, `webkit` (the engine of Safari) and `phone` (WebKit in the size of an iPhone), and it needs [Playwright](https://playwright.dev). GitHub runs all of these for every pull request and after every change on `main` (`.github/workflows/tests.yml`).
+
 ## Progress
 
 Progress is stored in the browser of the learner, and nothing is sent anywhere. The button "Progress" shows a code that carries it to another device.
@@ -43,6 +48,8 @@ Progress is stored in the browser of the learner, and nothing is sent anywhere. 
 ## Before you publish a new version
 
 `npm run bump-version` writes a new version number behind every script, so that browsers do not mix old and new files.
+
+If the source of the website (Settings, Pages) is **GitHub Actions**, a change on `main` is published only after all tests have passed. If it is **Deploy from a branch**, it is published at once, and the tests only report.
 
 ## License
 

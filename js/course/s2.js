@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 2: the remote help desk
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231071142';
-import { ADM, csv, onM } from './s1.js?v=20261231071142';
-import { mkProc, D, F, GB, MB, NOW, connect } from '../sim/world.js?v=20261231071142';
-import { findSvc } from '../sim/ops.js?v=20261231071142';
-import { portHost } from '../sim/cmdlets-system.js?v=20261231071142';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231094354';
+import { ADM, csv, onM } from './s1.js?v=20261231094354';
+import { mkProc, D, F, GB, MB, NOW, connect } from '../sim/world.js?v=20261231094354';
+import { findSvc } from '../sim/ops.js?v=20261231094354';
+import { portHost } from '../sim/cmdlets-system.js?v=20261231094354';
 const T0 = NOW;
 export const items = [
   R('s2-person', 'There is a person at the other end',
