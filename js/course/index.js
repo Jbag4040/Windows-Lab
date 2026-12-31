@@ -20,6 +20,7 @@ import * as s9 from './s9.js';
 import * as s10 from './s10.js';
 import { level1, level2 } from './p1.js';
 import { level3, level4 } from './p2.js';
+import { level1b, level2b } from './p3.js';
 import { lessons1, scenarios1, questions1 } from './x1.js';
 import { lessons2, scenarios2, questions2 } from './x2.js';
 export const courses = [
@@ -48,8 +49,8 @@ export const courses = [
     { id: 's10', title: 'Professional Practice', items: s10.items },
   ] },
   { id: 'practice', title: 'Practice Scenarios', chapters: [
-    { id: 'p1', title: 'The Help Desk', items: level1 },
-    { id: 'p2', title: 'The Remote Desk', items: level2 },
+    { id: 'p1', title: 'The Help Desk', items: [...level1, ...level1b] },
+    { id: 'p2', title: 'The Remote Desk', items: [...level2, ...level2b] },
     { id: 'p3', title: 'Servers and the Network', items: level3 },
     { id: 'p4', title: 'Major Incidents', items: level4 },
   ] },
