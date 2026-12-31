@@ -7,6 +7,7 @@ import * as t4 from './t4.js';
 import * as t5 from './t5.js';
 import * as t6 from './t6.js';
 import * as t7 from './t7.js';
+import * as tp from './tp.js';
 import * as s1 from './s1.js';
 import * as s2 from './s2.js';
 import * as s3 from './s3.js';
@@ -31,6 +32,7 @@ export const courses = [
     { id: 't5', title: 'Networking', items: t5.items },
     { id: 't6', title: 'Scripting', items: t6.items },
     { id: 't7', title: 'Troubleshooting', items: t7.items },
+    { id: 'tp', title: 'Difficult Customers', items: tp.items },
     { id: 'tf', title: 'Final Exam and Capstone', items: t7.final },
   ] },
   { id: 'remote', title: 'Remote Administration and Support', chapters: [

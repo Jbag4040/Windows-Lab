@@ -13,11 +13,11 @@ import { COMMANDS, EVENTS, PORTS, WORDS } from './guide-data.js';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
-const SUB = { basics: 'Part 1. Files, objects, users, services, networking and scripts, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, automation, and one night on call.', practice: 'Fifty tickets, as administrators report them from real life, from a locked account to a company without names. Nobody tells you the commands. You hand in your work, and it is a pass or a fail.' };
-const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
+const SUB = { basics: 'Part 1. Files, objects, users, services, networking and scripts and the people behind the tickets, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, automation, and one night on call.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, and it is a pass or a fail.' };
+const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
 const LETTER = { deny: 'Access is denied.', denied: 'Access is denied. An elevated window could save here.', path: 'The folder does not exist.', isdir: 'This is a folder.' };
 
-let shell = null, open = null, solved = false, hint = 0, quiz = null, verdict = null, spoiled = false;
+let shell = null, open = null, solved = false, hint = 0, quiz = null, verdict = null, spoiled = false, chat = null;
 const me = () => store.user, own = t => String(t ?? '').replaceAll('{user}', me()), live = t => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 60); };
 const scenery = createScenery({ backdrop: $('scene'), plate: $('plate') }), mobile = initMobile();
 const edit = createEditor({ root: $('editor'), onSave: () => check(), onClose: () => { term.prompt(); if (!mobile.phone()) term.focus(); } });
@@ -35,7 +35,7 @@ function home() {
   $('name').value = store.name; const acc = () => { $('account').textContent = `Your account in the lab: HARBORPINE\\${me()}`; }; acc(); $('name').oninput = () => { store.name = $('name').value; open = null; acc(); }; $('who').onsubmit = e => { e.preventDefault(); $('name').blur(); };
   $('courses').replaceChildren(...courses.map(c => {
     const n = count(c.id), at = store.last(c.id), next = index.get(at)?.item.id ?? flat[c.id][0].item.id, a = document.createElement('article'); a.className = c.id === 'practice' ? 'course wide' : 'course';
-    a.innerHTML = `<a class="cardlink" href="#/${next}"><span class="art"></span><span class="ctext"><span class="cname">${esc(c.title)}</span><span class="csub">${esc(SUB[c.id])}</span><span class="cstate">${n ? `<span class="bar"><i style="width:${100 * n / total(c.id)}%"></i></span><span>${n} of ${total(c.id)} ${c.id === 'practice' ? 'passed' : 'done'}</span>` : `<span>${c.id === 'practice' ? `${total(c.id)} tickets in four levels` : `${flat[c.id].filter(x => x.item.kind === 'lesson').length} lessons, ${flat[c.id].filter(x => x.item.kind === 'scenario').length} scenarios, ${flat[c.id].filter(x => x.item.kind === 'reading').length} readings`}</span>`}</span><span class="cgo">${n ? `Continue: ${esc(index.get(next).item.title)}` : 'Start'}</span></span></a>${c.id === 'practice' ? n ? '<a class="recordlink" href="#/record/work">Your work record, to show to an employer</a>' : '' : full(c.id) ? `<a class="recordlink" href="#/record/${c.id}">Your completion record</a>` : ''}`;
+    a.innerHTML = `<a class="cardlink" href="#/${next}"><span class="art"></span><span class="ctext"><span class="cname">${esc(c.title)}</span><span class="csub">${esc(SUB[c.id])}</span><span class="cstate">${n ? `<span class="bar"><i style="width:${100 * n / total(c.id)}%"></i></span><span>${n} of ${total(c.id)} ${c.id === 'practice' ? 'passed' : 'done'}</span>` : `<span>${c.id === 'practice' ? `${total(c.id)} tickets in five levels` : `${flat[c.id].filter(x => x.item.kind === 'lesson').length} lessons, ${flat[c.id].filter(x => x.item.kind === 'scenario').length} scenarios, ${flat[c.id].filter(x => x.item.kind === 'reading').length} readings`}</span>`}</span><span class="cgo">${n ? `Continue: ${esc(index.get(next).item.title)}` : 'Start'}</span></span></a>${c.id === 'practice' ? n ? '<a class="recordlink" href="#/record/work">Your work record, to show to an employer</a>' : '' : full(c.id) ? `<a class="recordlink" href="#/record/${c.id}">Your completion record</a>` : ''}`;
     a.querySelector('.art').append(scenery.courseThumb(c.id)); return a;
   }));
 }
@@ -46,7 +46,7 @@ function outline() {
   $('nav').replaceChildren(...c.chapters.map(k => {
     const d = document.createElement('details'), n = k.items.filter(i => store.done(i.id)).length, cur = k === open.chapter; d.className = 'chap' + (cur ? ' cur' : ''); d.dataset.id = k.id; d.open = cur || (shut.get(k.id) ?? false);
     const s = document.createElement('summary'); s.append(scenery.chapterThumb(k)); s.insertAdjacentHTML('beforeend', `<span class="chtext">${k.n ? `<span class="chn">${lv ? 'Level ' : ''}${k.n}</span> ` : ''}${esc(k.title)}</span><span class="chcount">${n}/${k.items.length}</span><span class="bar chbar" aria-hidden="true"><i style="width:${100 * n / k.items.length}%"></i></span>`); d.append(s);
-    d.insertAdjacentHTML('beforeend', k.items.map(i => `<a href="#/${i.id}" class="${{ reading: 'rd', scenario: 'sc', quiz: 'ex', lesson: 'ls', practice: 'pt' }[i.kind]}${store.done(i.id) ? ' done' : ''}"${i === open.item ? ' aria-current="page"' : ''}>${esc(i.title)}${store.done(i.id) ? `<span class="sr">, ${lv ? 'passed' : 'done'}</span>` : ''}</a>`).join('')); return d;
+    d.insertAdjacentHTML('beforeend', k.items.map(i => `<a href="#/${i.id}" class="${{ reading: 'rd', scenario: 'sc', quiz: 'ex', lesson: 'ls', practice: 'pt', talk: 'tk2' }[i.kind]}${store.done(i.id) ? ' done' : ''}"${i === open.item ? ' aria-current="page"' : ''}>${esc(i.title)}${store.done(i.id) ? `<span class="sr">, ${lv ? 'passed' : 'done'}</span>` : ''}</a>`).join('')); return d;
   }));
 }
 
@@ -54,15 +54,15 @@ function outline() {
 function lesson(x) {
   const same = open?.item === x.item && shell; const fresh = !same; open = x; store.visit(x.course.id, x.item.id); show('app'); scenery.lesson(x.chapter, x.item); bar(x.course.id); outline(); document.title = `${x.item.title} · Windows Lab`;
   $('main').classList.toggle('solo', !lab(x.item)); $('mtabs').classList.toggle('solo', !lab(x.item));
-  if (fresh) { solved = false; hint = 0; quiz = null; verdict = null; spoiled = false; if (lab(x.item)) start(); if (x.item.kind === 'quiz') quiz = draw(x.item); }
+  if (fresh) { chat = null; solved = false; hint = 0; quiz = null; verdict = null; spoiled = false; if (lab(x.item)) start(); if (x.item.kind === 'talk') chat = newChat(x.item); if (x.item.kind === 'quiz') quiz = draw(x.item); }
   paint(); mobile.lesson(); scrollTo({ top: 0 }); $('side').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); if (lab(x.item) && !mobile.phone()) term.focus();
 }
 function start() {
-  shell = createShell(me()); shell.editor = f => edit({ ...f, save: t => { const e = f.save(t); return e ? LETTER[e] ?? 'The file could not be saved.' : null; } }); shell.reset(open.item.start); term.open(shell);
+  shell = createShell(me()); shell.editor = f => edit({ ...f, save: t => { const e = f.save(t); return e ? LETTER[e] ?? 'The file could not be saved.' : null; } }); shell.reset(open.item.start); chat = open.item.talk ? newChat(open.item) : null; shell.view.talk = chat; term.open(shell);
   const s = shell.view.s; term.print(`${s.m.name}, ${s.m.role || s.m.os.replace('Microsoft ', '')}, signed in as ${s.who}${s.elevated ? ', elevated' : ''}`, 'info');
 }
 const meta = () => { const { chapter, item, course } = open, i = chapter.items.indexOf(item); return `<p class="pmeta"><span>${chapter.n ? `${course.id === 'practice' ? 'Level' : 'Chapter'} ${chapter.n}: ` : ''}${esc(chapter.title)}</span><span>${kindOf(item)} ${chapter.items.length > 1 ? `, ${i + 1} of ${chapter.items.length}` : ''}</span>${store.done(item.id) ? `<span class="isdone">${item.kind === 'practice' ? 'Passed' : 'Done'}</span>` : ''}</p>`.replace(' ,', ','); };
-const stepText = s => typeof s === 'string' ? `<pre class="cmdline">${words(own(s))}</pre>` : `<p class="stepnote">Open the editor and write this file:</p><pre class="cmdline">notepad ${esc(own(s.edit))}</pre><pre class="file">${esc(own(s.text))}</pre>`;
+const stepText = s => typeof s === 'object' && 'say' in s ? chat ? `<p class="stepnote">Say: ${line(own(chat.steps[s.say[0]].opts[s.say[1]].t))}</p>` : '' : typeof s === 'string' ? `<pre class="cmdline">${words(own(s))}</pre>` : `<p class="stepnote">Open the editor and write this file:</p><pre class="cmdline">notepad ${esc(own(s.edit))}</pre><pre class="file">${esc(own(s.text))}</pre>`;
 function hints(it) {
   const L = [it.hint1 ? `<p>${line(own(it.hint1))}</p>` : `<p>You need ${it.tools.length === 1 ? 'one command' : `${it.tools.length} different commands`}. ${it.anatomy ? 'The line under “Anatomy” has the shape that you need.' : 'All of them are in the text above.'} <code>Get-Help NAME -Examples</code> shows how a command is used.</p>`, `<p>Your tools, in this order:</p><p class="tools">${it.tools.map(t => `<code>${esc(own(t))}</code>`).join(' ')}</p>`, `<p>The complete solution. Type it yourself, even now, because your fingers learn too.</p><div class="steps">${it.sol.map(stepText).join('')}</div>`], names = ['Give me a direction', 'Show me the tools', 'Show me the solution'];
   return `<div class="hints">${L.slice(0, hint).map((h, i) => `<div class="hint"><h2>${['Direction', 'Tools', 'Solution'][i]}</h2>${h}</div>`).join('')}${hint < 3 ? `<button type="button" id="hint">${names[hint]}</button>` : ''}</div>`;
@@ -70,7 +70,7 @@ function hints(it) {
 const pager = () => { const L = flat[open.course.id], p = L[open.i - 1], n = L[open.i + 1]; return `<div class="pager">${p ? `<a class="btn" href="#/${p.item.id}" rel="prev">Back</a>` : '<span></span>'}${n ? `<a class="btn primary" id="next" href="#/${n.item.id}" rel="next">Next: ${esc(n.item.title)}</a>` : `<a class="btn primary" id="next" href="${full(open.course.id) ? `#/record/${open.course.id}` : '#/'}">${full(open.course.id) ? 'See your record' : 'To the start page'}</a>`}</div>`; };
 function paint() {
   const it = open.item, was = store.done(it.id); if (it.kind === 'practice') { $('lesson').innerHTML = meta() + `<h1>${esc(it.title)}</h1>` + practice(it) + pager(); tiePractice(); mini(); return; } let h = meta() + `<h1>${esc(it.title)}</h1>`;
-  if (it.body) h += html(own(it.body));
+  if (it.body) h += html(own(it.body)); if (chat) h += chatHtml(it.kind === 'talk'); if (it.kind === 'talk') h += (solved ? `<div class="solved" id="solved"><h2>Well said</h2><p>${line(own(it.key))}</p></div>${html(own(it.after))}` : '') + (chat.picks.length ? '<p class="again"><button type="button" id="retalk">Begin the conversation again</button></p>' : '');
   if (it.kind === 'quiz') h += quizHtml();
   if (it.anatomy) h += `<div class="anatomy"><h2>Anatomy</h2><dl>${it.anatomy.map(([a, b]) => `<div><dt>${words(own(a))}</dt><dd>${line(own(b))}</dd></div>`).join('')}</dl></div>`;
   if (it.linux) h += `<p class="linux"><b>Coming from Linux?</b> ${line(own(it.linux))}</p>`;
@@ -79,19 +79,34 @@ function paint() {
   if (lab(it)) h += `<div class="solved" id="solved"${solved ? '' : ' hidden'}><h2>${it.kind === 'scenario' ? 'Case closed' : 'Done'}</h2><p>${line(own(it.key))}</p></div>` + (solved ? '' : hints(it)) + (was && !solved ? `<p class="keep"><b>Remember:</b> ${line(own(it.key))}</p>` : '') + `<p class="again"><button type="button" id="restart">Reset the network</button><span>The machines go back to the start of this ${it.kind === 'scenario' ? 'scenario' : 'lesson'}.</span></p>`;
   $('lesson').innerHTML = h + pager(); if (it.goals) goals(); tie(); mini();
 }
+// ---------------------------------------------------------------- conversations
+const newChat = it => ({ ...it.talk, picks: [], order: it.talk.steps.map(s => mix(s.opts.map((_, i) => i))) }), talkBad = () => chat.picks.some((p, i) => !chat.steps[i].opts[p].v);
+function chatHtml(teach) {
+  const n = chat.picks.length, end = n === chat.steps.length, judge = teach || verdict || solved, bub = (cls, who, t) => `<div class="bub ${cls}"><span class="bwho">${esc(own(who))}</span><p>${line(own(t))}</p></div>`;
+  let h = ''; chat.steps.slice(0, n + 1).forEach((s, i) => { h += s.say ? bub('them', chat.who, s.say) : ''; if (i >= n) return; const o = s.opts[chat.picks[i]]; h += bub('me', 'You', o.t) + (judge && o.note ? `<p class="bnote v${o.v}">${line(own(o.note))}</p>` : '') + (o.re ? bub('them', chat.who, o.re) : ''); });
+  const stuck = teach && n && !chat.steps[n - 1].opts[chat.picks[n - 1]].v;
+  return `<section class="chat" aria-label="Conversation"><div class="log" role="log">${h}</div>${stuck ? '<p class="bask"><button type="button" class="btn primary" id="rephrase">Say it differently</button></p>' : end ? '<p class="bask bend">The conversation has ended.</p>' : `<div class="bask"><p>What do you say?</p>${chat.order[n].map(j => `<button type="button" class="say" data-j="${j}">${line(own(chat.steps[n].opts[j].t))}</button>`).join('')}</div>`}</section>`;
+}
+function tieChat() {
+  if (!chat) return; const it = open.item, again = () => { const y = scrollY; paint(); scrollTo({ top: y }); const q = document.querySelector('.chat .bask'); if (q) { const r = q.getBoundingClientRect(); if (r.bottom > innerHeight) q.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); q.querySelector('button')?.focus({ preventScroll: true }); } };
+  for (const b of document.querySelectorAll('.say')) b.onclick = () => { chat.picks.push(+b.dataset.j); if (it.kind === 'talk') { if (chat.picks.length === chat.steps.length && !talkBad()) { solved = true; complete(it.id); live(`${it.title}: done.`); } } else check(); if (it.kind === 'talk' || !solved) again(); };
+  if ($('rephrase')) $('rephrase').onclick = () => { chat.picks.pop(); again(); };
+}
+
 // ---------------------------------------------------------------- practice scenarios: a ticket, the work, pass or fail
 function practice(it) {
   const pass = verdict?.every(Boolean), E = it.expect.map((e, i) => `<li${verdict ? ` class="${verdict[i] ? 'ok' : 'no'}"` : ''}>${line(own(e.text))}${verdict ? verdict[i] ? '<span class="sr"> (met)</span>' : `<span class="miss">${line(own(e.miss))}</span>` : ''}</li>`).join('');
   const way = `<h2>One way to do it</h2><div class="steps">${it.sol.map(stepText).join('')}</div>`, after = `<h2>What was behind it</h2>${html(own(it.debrief))}${it.source ? `<p class="source">From the field: <a href="${esc(it.source[1])}" target="_blank" rel="noopener noreferrer">${esc(it.source[0])}</a></p>` : ''}`;
   return `<div class="ticket"><p class="tfrom"><b>${esc(own(it.from[0]))}</b><span>${esc(own(it.from[1]))}</span></p>${html(own(it.body))}</div>
-  ${verdict ? `<div class="verdict ${pass ? 'pass' : 'fail'}" id="verdict" tabindex="-1"><h2>${pass ? 'Pass' : 'Fail'}</h2><p>${pass ? line(own(it.key)) : `${verdict.filter(Boolean).length ? 'Part of it is right.' : 'Not yet.'} Below you can see what is missing. The network is as you left it: go on, and hand in again.`}</p></div>` : ''}
+  ${chat ? chatHtml(false) : ''}
+  ${verdict ? `<div class="verdict ${pass ? 'pass' : 'fail'}" id="verdict" tabindex="-1"><h2>${pass ? 'Pass' : 'Fail'}</h2><p>${pass ? line(own(it.key)) : `${verdict.filter(Boolean).length ? 'Part of it is right.' : 'Not yet.'} Below you can see what is missing. The network is as you left it: go on, and hand in again.${chat && talkBad() ? ' What was said cannot be taken back, though: for another conversation, reset the network.' : ''}`}</p></div>` : ''}
   <div class="task expect" id="task"><h2>What is expected</h2><ul>${E}</ul></div>
   ${pass || spoiled ? '' : `<p class="handrow"><button type="button" class="btn primary handin">Hand in my work</button><span>Work in the terminal until you are satisfied. Nothing is checked before you hand it in.</span></p>`}
   ${pass ? after + `<details class="way"><summary>One way to do it</summary><div class="steps">${it.sol.map(stepText).join('')}</div></details>` : spoiled ? `<p class="spoil">This attempt is over, because you have opened the solution. Read it, reset the network, and then do it from your own head. A pass always stands for your own work.</p>${way}${after}` : `<div class="hints">${hint ? `<div class="hint"><h2>Where to begin</h2><p>${line(own(it.direction))}</p></div>` : '<button type="button" id="hint">Where do I begin?</button> '}<button type="button" id="spoil">Show me the solution</button></div>`}
   <p class="again"><button type="button" id="restart">Reset the network</button><span>The machines go back to the start of this ticket.</span></p>`;
 }
 function tiePractice() {
-  const it = open.item; for (const b of document.querySelectorAll('.handin')) b.onclick = handIn; $('handbar').hidden = spoiled || !!verdict?.every(Boolean); $('hint')?.addEventListener('click', () => { hint = 1; const y = scrollY; paint(); scrollTo({ top: y }); });
+  const it = open.item; tieChat(); for (const b of document.querySelectorAll('.handin')) b.onclick = handIn; $('handbar').hidden = spoiled || !!verdict?.every(Boolean); $('hint')?.addEventListener('click', () => { hint = 1; const y = scrollY; paint(); scrollTo({ top: y }); });
   $('spoil')?.addEventListener('click', () => { if ($('spoil').dataset.sure !== '1') { $('spoil').dataset.sure = '1'; $('spoil').textContent = 'End this attempt and show it'; return; } spoiled = true; verdict = null; const y = scrollY; paint(); scrollTo({ top: y }); });
   $('restart').addEventListener('click', () => { verdict = null; spoiled = false; start(); paint(); if (!mobile.phone()) term.focus(); live('The network is reset.'); });
 }
@@ -109,6 +124,7 @@ function check() {
 }
 function tie() {
   const it = open.item; $('hint')?.addEventListener('click', () => { hint++; const y = scrollY; paint(); scrollTo({ top: y }); }); $('restart')?.addEventListener('click', () => { solved = false; start(); paint(); if (!mobile.phone()) term.focus(); live('The network is reset.'); });
+  tieChat(); $('retalk')?.addEventListener('click', () => { solved = false; chat = newChat(it); paint(); });
   $('next')?.addEventListener('click', () => { if (it.kind === 'reading') complete(it.id); }); if (it.kind === 'quiz') tieQuiz();
 }
 
@@ -160,7 +176,7 @@ function workRecord() {
   const date = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), areas = [...new Set(flat.practice.map(x => x.item.area))].map(a => [a, flat.practice.filter(x => x.item.area === a).length, L.filter(x => x.item.area === a).length]).filter(a => a[2]).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])), times = L.map(x => store.when(x.item.id));
   const parts = courses.filter(c => c.id !== 'practice').map(c => { const d = flat[c.id].filter(x => store.done(x.item.id) && lab(x.item)).length, all = flat[c.id].filter(x => lab(x.item)).length, ex = flat[c.id].filter(x => kindOf(x.item) === 'Exam' && store.best(x.item.id)).map(x => `${x.item.title}: ${store.best(x.item.id)} percent`); return d ? `<li><b>${esc(c.title)}</b>: ${d} of ${all} hands-on exercises solved${ex.length ? `. ${esc(ex.join(', '))}` : ''}</li>` : ''; }).join('');
   $('record').innerHTML = `<article class="work"><header><p class="rlab">Windows Lab, work record</p><h1>${esc(store.name || 'Alex')}</h1><p class="wsum">${L.length} of ${flat.practice.length} support tickets and incidents resolved in a simulated company network, ${date(Math.min(...times)) === date(Math.max(...times)) ? date(times[0]) : `from ${date(Math.min(...times))} to ${date(Math.max(...times))}`}.</p></header>
-  <section><h2>What this stands for</h2><p>Every ticket starts with the words of a user and a network in which something is wrong. The commands are not given. The work is done on a command line, in PowerShell or the Command Prompt, on remote Windows servers and workstations, with Active Directory, DNS, DHCP, a firewall, IIS, Hyper-V and a switch. It is judged by the result: the problem is solved, the cause is removed, and nothing else was damaged. The answer is pass or fail, and opening the solution ends the attempt.</p></section>
+  <section><h2>What this stands for</h2><p>Every ticket starts with the words of a user and a network in which something is wrong. The commands are not given. Some of the callers are upset, and the conversation counts as much as the repair. The work is done on a command line, in PowerShell or the Command Prompt, on remote Windows servers and workstations, with Active Directory, DNS, DHCP, a firewall, IIS, Hyper-V and a switch. It is judged by the result: the problem is solved, the cause is removed, and nothing else was damaged. The answer is pass or fail, and opening the solution ends the attempt.</p></section>
   <section><h2>Fields of work</h2><ul class="areas">${areas.map(([a, all, d]) => `<li><span>${esc(a)}</span><span class="bar" aria-hidden="true"><i style="width:${100 * d / all}%"></i></span><span>${d} of ${all}</span></li>`).join('')}</ul></section>
   ${courses.find(c => c.id === 'practice').chapters.map(k => { const l = L.filter(x => x.chapter === k); return l.length ? `<section><h2>Level ${k.n}: ${esc(k.title)}</h2><ol class="jobs">${l.map(x => { const log = store.work(x.item.id); return `<li><h3>${esc(x.item.title)}</h3><p>${esc(x.item.resume)}. <span class="jd">${date(store.when(x.item.id))}</span></p>${log?.length ? `<details><summary>The commands that were used</summary><pre class="file">${esc(log.join('\n'))}</pre></details>` : ''}</li>`; }).join('')}</ol></section>` : ''; }).join('')}
   ${parts ? `<section><h2>Course work</h2><ul>${parts}</ul></section>` : ''}
