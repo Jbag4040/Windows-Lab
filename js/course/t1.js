@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 1: First Contact (the Command Prompt)
-import { L, S, R, Q, K, has } from './lib.js?v=20261231091932';
+import { L, S, R, Q, K, has } from './lib.js?v=20261231093644';
 const C = { kind: 'cmd' }, DIR = 'dir|get-childitem', CD = 'cd|set-location';
 
 export const welcome = R('r-welcome', 'Welcome: a different kind of conversation',
