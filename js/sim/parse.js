@@ -84,8 +84,8 @@ export function parse(src) {
   function pipeline() {
     ws(); const start = i;
     // an assignment?
-    if (src[i] === '$' || src[i] === '[') {
-      const save = i; try { const target = unary(); ws(); const m = src.slice(i).match(/^(\+=|-=|\*=|\/=|=(?!=))/); if (m && ['var', 'member', 'index', 'cast'].includes(target.t)) { i += m[0].length; nlws(); if (i >= n) more('Missing expression after assignment.'); return { t: 'assign', target, op: m[0], e: statement() }; } } catch (e) { if (e.more) { /* read it again as an expression */ } }
+    if (src[i] === '$' || src[i] === '[' || src[i] === '(') {
+      const save = i; try { const target = unary(); ws(); const m = src.slice(i).match(/^(\+=|-=|\*=|\/=|=(?!=))/); if (m && ['var', 'member', 'index', 'cast'].includes(target.t) && !(src[save] === '(' && target.t !== 'member')) { i += m[0].length; nlws(); if (i >= n) more('Missing expression after assignment.'); return { t: 'assign', target, op: m[0], e: statement() }; } } catch (e) { if (e.more) { /* read it again as an expression */ } }
       i = save;
     }
     const parts = [element()];
