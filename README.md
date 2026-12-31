@@ -26,7 +26,7 @@ Opening `index.html` directly from the disk does not work, because browsers do n
 | `js/sim/` | The simulation: a PowerShell parser and interpreter, `cmd.exe`, about 380 cmdlets, about 90 programs such as `ipconfig` and `robocopy`, 13 machines, Active Directory, DNS, DHCP, a firewall, IIS, Hyper-V and a switch |
 | `js/course/` | The lessons, one file for each chapter, and the second edition in `x1.js` and `x2.js`. `p1.js` to `p5.js` are the practice tickets, `tp.js` is the chapter on difficult customers. `lib.js` explains the format |
 | `js/art.js`, `js/art-map.js` | The artwork, drawn on a canvas, and which plate belongs to which lesson |
-| `js/app.js` | The pages: start, lesson, knowledge checks, conversations, tickets, Field Guide, certificate and work record |
+| `js/app.js` | The pages: start, lesson, knowledge checks, conversations, tickets, Field Guide, course record and work record |
 | `js/guide-data.js` | The tables of the Field Guide |
 | `tests/` | See below |
 
