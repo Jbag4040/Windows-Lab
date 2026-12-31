@@ -2,7 +2,12 @@ name: Tests
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -13,3 +18,53 @@ jobs:
         with:
           node-version: '20'
       - run: npm test
+
+  # The whole program through the page: Chrome, Firefox, and the engine of Safari, also in the size of a phone
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit, phone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.browser == 'phone' && 'webkit' || matrix.browser }}
+      - run: node tests/browser.mjs ${{ matrix.browser }}
+
+  # Nothing reaches the website before all tests have passed. This needs the setting
+  # Settings > Pages > Source: GitHub Actions. Until then, GitHub publishes the branch by itself, and this job only says so.
+  publish:
+    needs: [test, browser]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo unknown)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          if [ "$type" != workflow ]; then echo "::notice::The website is still published from the branch ($type). Set Settings > Pages > Source to GitHub Actions, and this job will publish it after the tests."; fi
+      - uses: actions/checkout@v4
+      - name: Collect the files of the website
+        run: mkdir site && cp -r index.html manifest.webmanifest LICENSE css js icons vendor site/
+      - if: steps.source.outputs.type == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - if: steps.source.outputs.type == 'workflow'
+        uses: actions/deploy-pages@v4

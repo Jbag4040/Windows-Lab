@@ -1,15 +1,16 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20261231071142';
-import { createShell } from './sim/shell.js?v=20261231071142';
-import { createTerminal } from './terminal.js?v=20261231071142';
-import { createEditor } from './editor.js?v=20261231071142';
-import { createScenery } from './scenery.js?v=20261231071142';
-import { initMobile } from './mobile.js?v=20261231071142';
-import { startDemo } from './demo.js?v=20261231071142';
-import { store } from './store.js?v=20261231071142';
-import { html, line, esc, words } from './text.js?v=20261231071142';
-import { netmap } from './netmap.js?v=20261231071142';
-import { COMMANDS, EVENTS, PORTS, WORDS } from './guide-data.js?v=20261231071142';
+import { courses } from './course/index.js?v=20261231091932';
+import { createShell } from './sim/shell.js?v=20261231091932';
+import { createTerminal } from './terminal.js?v=20261231091932';
+import { createEditor } from './editor.js?v=20261231091932';
+import { createScenery } from './scenery.js?v=20261231091932';
+import { initMobile } from './mobile.js?v=20261231091932';
+import { startDemo } from './demo.js?v=20261231091932';
+import { store } from './store.js?v=20261231091932';
+import { html, line, esc, words } from './text.js?v=20261231091932';
+import { netmap } from './netmap.js?v=20261231091932';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20261231091932';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20261231091932';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
@@ -147,7 +148,7 @@ function tieQuiz() {
 }
 
 // ---------------------------------------------------------------- field guide
-const TABS = [['network', 'Network'], ['commands', 'Commands'], ['numbers', 'Events and ports'], ['words', 'Words'], ['ideas', 'Key ideas']];
+const TABS = [['network', 'Network'], ['commands', 'Commands'], ['numbers', 'Events and ports'], ['people', 'People'], ['words', 'Words'], ['ideas', 'Key ideas']];
 function guide(tab) {
   if (!TABS.some(t => t[0] === tab)) tab = 'network'; show('guide'); scenery.guide(); document.title = 'Field Guide · Windows Lab'; if (!open) $('progwrap').hidden = true;
   const g = $('guide'), find = ph => `<label class="find"><span class="sr">Search</span><input type="search" id="find" placeholder="${ph}" autocomplete="off" spellcheck="false"></label>`;
@@ -156,6 +157,7 @@ function guide(tab) {
     network: `<p>These machines exist in every lesson. The names always work, on the command line and in the scripts.</p><div class="mapwrap" tabindex="0" role="region" aria-label="Plan of the network">${netmap()}</div>`,
     commands: `<p>The same job in three languages. Not every one of these commands runs in the lab, but all of them exist in the wild.</p>${find('Search, for example dns or copy')}${COMMANDS.map(([t, r]) => `<section class="cgroup"><h2>${t}</h2><div class="tw" tabindex="0" role="region" aria-label="${t}"><table><thead><tr><th scope="col">Job</th><th scope="col">Command Prompt</th><th scope="col">PowerShell</th><th scope="col">Linux</th></tr></thead><tbody>${r.map(x => `<tr>${x.map((c, i) => i ? `<td data-l="${['', 'Command Prompt', 'PowerShell', 'Linux'][i]}">${c ? `<code>${esc(c)}</code>` : ''}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}<p id="nohit" hidden>Nothing found. Try a shorter word.</p>`,
     numbers: `<h2>Event numbers worth knowing</h2><table class="plain"><tbody>${EVENTS.map(([n, l, t]) => `<tr><th scope="row">${n}</th><td class="log">${l}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table><h2>Ports worth knowing</h2><table class="plain"><tbody>${PORTS.map(([n, t]) => `<tr><th scope="row">${n}</th><td>${esc(t)}</td></tr>`).join('')}</tbody></table>`,
+    people: `<p>Sentences for difficult moments on the phone. Do not read them out. Say them in your own words, and mean them.</p>${find('Search, for example angry or password')}${PEOPLE.map(([t, r]) => `<section class="cgroup"><h2>${t}</h2><div class="tw" tabindex="0" role="region" aria-label="${t}"><table class="say3"><thead><tr><th scope="col">When</th><th scope="col">Say</th><th scope="col">Better not</th></tr></thead><tbody>${r.map(([w, y, n]) => `<tr><th scope="row">${esc(w)}</th><td data-l="Say">${esc(y)}</td><td data-l="Better not" class="notso">${esc(n)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}<p>Practice them: <a href="#/tp-angry">the conversations in Part 1</a> and <a href="#/p-sound">the tickets with difficult customers</a>.</p><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`,
     words: `${find('Search a word')}<dl class="words">${WORDS.map(([w, t]) => `<div><dt>${esc(w)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`, ideas,
   }[tab];
   g.innerHTML = `${open ? `<p class="backto"><a href="#/${open.item.id}">Back to: ${esc(open.item.title)}</a></p>` : ''}<h1>Field Guide</h1><nav class="tabs" aria-label="Field Guide">${TABS.map(([k, t]) => `<a href="#/guide/${k}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="gbody">${body}</div>`;
@@ -164,32 +166,32 @@ function guide(tab) {
 
 // ---------------------------------------------------------------- the record of a finished part
 function record(id) {
-  if (id === 'work') return workRecord();
+  if (id === 'work') return workRecord(); if (id === 'sample') return sampleRecord();
   const c = courses.find(x => x.id === id); if (!c || id === 'practice' || !full(id)) return go(''); show('record'); scenery.home(); document.title = 'Completion record · Windows Lab'; const L = flat[id], when = Math.max(...L.map(x => store.when(x.item.id) ?? 0)), ex = L.filter(x => x.item.kind === 'quiz').map(x => store.best(x.item.id)), n = k => L.filter(x => x.item.kind === k).length;
   $('record').innerHTML = `<div class="paper"><div class="rart" aria-hidden="true"></div><p class="rlab">Windows Lab</p><h1>${esc(store.name || 'Alex')}</h1><p class="rwhat">has completed <strong>${esc(c.title)}</strong></p><p class="rlist">${c.chapters.map(k => esc(k.title)).join(', ')}</p><p class="rnum">${n('lesson')} lessons and ${n('scenario')} scenarios solved, ${Math.round(ex.reduce((a, b) => a + b, 0) / ex.length)} percent on average in ${ex.length} checks and exams</p><p class="rdate">${new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p><p class="rnote">A personal record of a self-paced course. It is not an accredited certificate.</p></div><p class="backto"><a class="btn" href="#/">To the start page</a></p>`;
   $('record').querySelector('.rart').append(scenery.record(id, 1300, 860));
 }
 
 // The work record: what was resolved, in which field, and with which commands. It is written for somebody who hires.
+const practiceCourse = courses.find(c => c.id === 'practice'), page = t => { show('record'); scenery.home(); document.title = `${t} · Windows Lab`; if (!open) $('progwrap').hidden = true; };
 function workRecord() {
-  const L = flat.practice.filter(x => store.done(x.item.id)); if (!L.length) return go(''); show('record'); scenery.home(); document.title = 'Work record · Windows Lab'; if (!open) $('progwrap').hidden = true;
-  const date = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), areas = [...new Set(flat.practice.map(x => x.item.area))].map(a => [a, flat.practice.filter(x => x.item.area === a).length, L.filter(x => x.item.area === a).length]).filter(a => a[2]).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])), times = L.map(x => store.when(x.item.id));
-  const parts = courses.filter(c => c.id !== 'practice').map(c => { const d = flat[c.id].filter(x => store.done(x.item.id) && lab(x.item)).length, all = flat[c.id].filter(x => lab(x.item)).length, ex = flat[c.id].filter(x => kindOf(x.item) === 'Exam' && store.best(x.item.id)).map(x => `${x.item.title}: ${store.best(x.item.id)} percent`); return d ? `<li><b>${esc(c.title)}</b>: ${d} of ${all} hands-on exercises solved${ex.length ? `. ${esc(ex.join(', '))}` : ''}</li>` : ''; }).join('');
-  $('record').innerHTML = `<article class="work"><header><p class="rlab">Windows Lab, work record</p><h1>${esc(store.name || 'Alex')}</h1><p class="wsum">${L.length} of ${flat.practice.length} support tickets and incidents resolved in a simulated company network, ${date(Math.min(...times)) === date(Math.max(...times)) ? date(times[0]) : `from ${date(Math.min(...times))} to ${date(Math.max(...times))}`}.</p></header>
-  <section><h2>What this stands for</h2><p>Every ticket starts with the words of a user and a network in which something is wrong. The commands are not given. Some of the callers are upset, and the conversation counts as much as the repair. The work is done on a command line, in PowerShell or the Command Prompt, on remote Windows servers and workstations, with Active Directory, DNS, DHCP, a firewall, IIS, Hyper-V and a switch. It is judged by the result: the problem is solved, the cause is removed, and nothing else was damaged. The answer is pass or fail, and opening the solution ends the attempt.</p></section>
-  <section><h2>Fields of work</h2><ul class="areas">${areas.map(([a, all, d]) => `<li><span>${esc(a)}</span><span class="bar" aria-hidden="true"><i style="width:${100 * d / all}%"></i></span><span>${d} of ${all}</span></li>`).join('')}</ul></section>
-  ${courses.find(c => c.id === 'practice').chapters.map(k => { const l = L.filter(x => x.chapter === k); return l.length ? `<section><h2>Level ${k.n}: ${esc(k.title)}</h2><ol class="jobs">${l.map(x => { const log = store.work(x.item.id); return `<li><h3>${esc(x.item.title)}</h3><p>${esc(x.item.resume)}. <span class="jd">${date(store.when(x.item.id))}</span></p>${log?.length ? `<details><summary>The commands that were used</summary><pre class="file">${esc(log.join('\n'))}</pre></details>` : ''}</li>`; }).join('')}</ol></section>` : ''; }).join('')}
-  ${parts ? `<section><h2>Course work</h2><ul>${parts}</ul></section>` : ''}
-  <p class="rnote">Kept by the learner in the browser, for self-paced work in a simulated network. It is not an accredited certificate. The same tickets are open to everybody at jmayo-dev.com/Windows-Lab, so every line can be repeated in an interview.</p></article>
-  <p class="wbtn"><button type="button" class="btn primary" id="wprint">Print or save as PDF</button> <button type="button" class="btn" id="wcopy">Copy as text for a résumé</button> <a class="btn" href="#/">To the start page</a></p><p id="wmsg" role="status"></p>`;
-  $('wprint').onclick = () => print(); $('wcopy').onclick = async () => { const t = `Windows Lab: ${L.length} support tickets and incidents resolved in a simulated Windows Server network\n` + L.map(x => `- ${x.item.resume}`).join('\n'); try { await navigator.clipboard.writeText(t); $('wmsg').textContent = `Copied: ${L.length} lines. Choose the ones that you can talk about.`; } catch { $('wmsg').textContent = 'The browser does not allow copying here. Mark the text and copy it with Ctrl+C.'; } };
+  const L = flat.practice.filter(x => store.done(x.item.id)); if (!L.length) return go(''); page('Work record');
+  const parts = courses.filter(c => c.id !== 'practice').map(c => { const d = flat[c.id].filter(x => store.done(x.item.id) && lab(x.item)).length, all = flat[c.id].filter(x => lab(x.item)).length, ex = flat[c.id].filter(x => kindOf(x.item) === 'Exam' && store.best(x.item.id)).map(x => `${x.item.title}: ${store.best(x.item.id)} percent`); return d ? `<li><b>${esc(c.title)}</b>: ${d} of ${all} hands-on exercises solved${ex.length ? `. ${esc(ex.join(', '))}` : ''}</li>` : ''; }).join(''), done = new Map(L.map(x => [x.item.id, store.when(x.item.id)]));
+  $('record').innerHTML = `${recordHtml(practiceCourse, { kind: 'own', name: store.name || 'Alex', done, log: store.work, parts })}
+  <p class="wbtn"><button type="button" class="btn primary" id="wprint">Print or save as PDF</button> <button type="button" class="btn" id="wcopy">Copy as text for a résumé</button> <button type="button" class="btn" id="wlink">Copy a link to this record</button> <a class="btn" href="#/employers">The page for employers</a></p><p id="wmsg" role="status"></p>`;
+  const say = t => { $('wmsg').textContent = t; }, copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); say(ok); } catch { say('The browser does not allow copying here. Mark the text and copy it with Ctrl+C.'); } };
+  $('wprint').onclick = () => print(); $('wcopy').onclick = () => copy(`Windows Lab: ${L.length} support tickets and incidents resolved in a simulated Windows Server network (${SITE}/#/employers)\n` + L.map(x => `- ${x.item.resume}`).join('\n'), `Copied: ${L.length} lines. Choose the ones that you can talk about.`);
+  $('wlink').onclick = () => copy(`${location.origin}${location.pathname}#/shared/${pack(store.name || 'Alex', done)}`, 'Copied. Whoever has the link sees your name, the tickets and the dates, but not your commands.');
 }
+function sampleRecord() { page('Sample record'); $('record').innerHTML = recordHtml(practiceCourse, sample(index)) + '<p class="wbtn"><a class="btn primary" href="#/employers">The page for employers</a> <a class="btn" href="#/">To the start page</a></p>'; }
+function sharedRecord(code) { const d = unpack(code, index); if (!d) { page('Shared record'); $('record').innerHTML = '<article class="work"><h1>This link is not complete</h1><p>A piece of it was probably lost when it was copied. Ask for the link again, and copy all of it.</p></article><p class="wbtn"><a class="btn" href="#/employers">The page for employers</a></p>'; return; } page('Shared record'); $('record').innerHTML = recordHtml(practiceCourse, { kind: 'shared', ...d, log: () => null }) + '<p class="wbtn"><a class="btn primary" href="#/employers">The page for employers</a></p>'; }
+function employers() { page('For employers'); $('record').innerHTML = employersHtml(practiceCourse) + '<p class="wbtn"><a class="btn" href="#/">To the start page</a></p>'; }
 
 // ---------------------------------------------------------------- pages
 function show(id) { for (const k of ['home', 'app', 'guide', 'record']) $(k).hidden = k !== id; if (id !== 'app') { mobile.leave(); $('scene').classList.toggle('home', id === 'home'); } $('guidelink').toggleAttribute('aria-current', id === 'guide'); }
 $('handbar').querySelector('button').onclick = () => handIn();
 const go = h => { location.hash = '#/' + h; };
-function route() { let h = location.hash.replace(/^#\/?/, ''); try { h = decodeURIComponent(h); } catch { h = ''; } const [a, b] = h.split('/'); if (a === 'guide') { guide(b ?? 'network'); scrollTo({ top: 0 }); } else if (a === 'record') { record(b); scrollTo({ top: 0 }); } else if (index.has(a)) lesson(index.get(a)); else { home(); scrollTo({ top: 0 }); } }
+function route() { let h = location.hash.replace(/^#\/?/, ''); try { h = decodeURIComponent(h); } catch { h = ''; } const [a, b] = h.split('/'); if (a === 'guide') { guide(b ?? 'network'); scrollTo({ top: 0 }); } else if (a === 'record') { record(b); scrollTo({ top: 0 }); } else if (a === 'employers') { employers(); scrollTo({ top: 0 }); } else if (a === 'shared') { sharedRecord(b); scrollTo({ top: 0 }); } else if (index.has(a)) lesson(index.get(a)); else { home(); scrollTo({ top: 0 }); } }
 addEventListener('hashchange', route);
 
 const dlg = $('progdlg'), msg = t => { $('codemsg').textContent = t; };
