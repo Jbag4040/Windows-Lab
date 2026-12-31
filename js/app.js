@@ -1,16 +1,16 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20261231093644';
-import { createShell } from './sim/shell.js?v=20261231093644';
-import { createTerminal } from './terminal.js?v=20261231093644';
-import { createEditor } from './editor.js?v=20261231093644';
-import { createScenery } from './scenery.js?v=20261231093644';
-import { initMobile } from './mobile.js?v=20261231093644';
-import { startDemo } from './demo.js?v=20261231093644';
-import { store } from './store.js?v=20261231093644';
-import { html, line, esc, words } from './text.js?v=20261231093644';
-import { netmap } from './netmap.js?v=20261231093644';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20261231093644';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20261231093644';
+import { courses } from './course/index.js?v=20261231094354';
+import { createShell } from './sim/shell.js?v=20261231094354';
+import { createTerminal } from './terminal.js?v=20261231094354';
+import { createEditor } from './editor.js?v=20261231094354';
+import { createScenery } from './scenery.js?v=20261231094354';
+import { initMobile } from './mobile.js?v=20261231094354';
+import { startDemo } from './demo.js?v=20261231094354';
+import { store } from './store.js?v=20261231094354';
+import { html, line, esc, words } from './text.js?v=20261231094354';
+import { netmap } from './netmap.js?v=20261231094354';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20261231094354';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20261231094354';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }

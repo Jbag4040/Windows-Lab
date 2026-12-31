@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Puts the plates of art.js on the page: large and quiet behind everything, sharp at the head of a lesson, and small in
 // the course outline. They are decoration, so screen readers skip them.
-import { paint } from './art.js?v=20261231093644';
-import { plateOf } from './art-map.js?v=20261231093644';
+import { paint } from './art.js?v=20261231094354';
+import { plateOf } from './art-map.js?v=20261231094354';
 
 const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme:dark)') : { matches: false, addEventListener() {} };
 // A page that shows this one may choose the theme with data-theme on the root element; otherwise the system decides.

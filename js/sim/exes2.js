@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Native tools, part 2: registry, tasks, event log, policy, repair, SSH (also into the branch switch), domain tools.
-import { exe, PSError } from './eval.js?v=20261231093644';
-import { runCmd } from './cmd.js?v=20261231093644';
-import { locate, norm, can, put, clone, write, F } from './fs.js?v=20261231093644';
-import { str, dateFmt, like, obj } from './objects.js?v=20261231093644';
-import { resolve, connect, nic, isIp, maskOf, prefixOf, DOMAIN, NB, DN, idsOf, isLocalAdmin, adUser, GB, MB, findMachine, listening, ping, reverse, ipn, same } from './world.js?v=20261231093644';
-import { findSvc, restart, rpc, log, syncSwitch, startSvc, stopSvc } from './ops.js?v=20261231093644';
+import { exe, PSError } from './eval.js?v=20261231094354';
+import { runCmd } from './cmd.js?v=20261231094354';
+import { locate, norm, can, put, clone, write, F } from './fs.js?v=20261231094354';
+import { str, dateFmt, like, obj } from './objects.js?v=20261231094354';
+import { resolve, connect, nic, isIp, maskOf, prefixOf, DOMAIN, NB, DN, idsOf, isLocalAdmin, adUser, GB, MB, findMachine, listening, ping, reverse, ipn, same } from './world.js?v=20261231094354';
+import { findSvc, restart, rpc, log, syncSwitch, startSvc, stopSvc } from './ops.js?v=20261231094354';
 const has = (a, re) => a.some(x => re.test(x)), after = (a, re) => { const i = a.findIndex(x => re.test(x)); return i < 0 ? undefined : a[i + 1]; }, fail = (out, code = 1) => ({ out, code });
 
 // ---------------------------------------------------------------- registry

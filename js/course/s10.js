@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 10: professional practice, the first night on call, the final project, the final exam
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231093644';
-import { ADM, csv, onM } from './s1.js?v=20261231093644';
-import { NOW, D, F, GB, MB, ev, connect, ping, resolve, nic, dhcpAsk } from '../sim/world.js?v=20261231093644';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20261231093644';
-import { portHost } from '../sim/cmdlets-system.js?v=20261231093644';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231094354';
+import { ADM, csv, onM } from './s1.js?v=20261231094354';
+import { NOW, D, F, GB, MB, ev, connect, ping, resolve, nic, dhcpAsk } from '../sim/world.js?v=20261231094354';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20261231094354';
+import { portHost } from '../sim/cmdlets-system.js?v=20261231094354';
 const DN = 'DC=harborpine,DC=example', http = 'invoke-webrequest|curl|test-netconnection|invoke-restmethod';
 export const items = [
   R('s10-change', 'The art of changing something',
