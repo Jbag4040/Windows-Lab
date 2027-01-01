@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network+, area 1: networking concepts. Objectives 1.1 to 1.8.
-import { L, R, Q, K, M, O, has } from './lib.js?v=20270101205332';
-import { ADM, csv } from './s1.js?v=20270101205332';
-import { addCore } from '../sim/ios.js?v=20270101205332';
-import { ipn } from '../sim/world.js?v=20270101205332';
+import { L, R, Q, K, M, O, has } from './lib.js?v=20270101210946';
+import { ADM, csv } from './s1.js?v=20270101210946';
+import { addCore } from '../sim/ios.js?v=20270101210946';
+import { ipn } from '../sim/world.js?v=20270101210946';
 export const core = { on: ADM, setup: ({ W }) => { addCore(W); } }, said = (v, re, sw) => (v.W.swlog ?? []).some(x => re.test(x.l) && (!sw || x.sw === sw)), rt = v => v.W.sw['RTR-HQ'].rt, sc = v => v.W.sw['SW-CORE'];
 // the lines "Name: 10.1.2.0/24" of a plan, as numbers
 export const plan = t => new Map([...(t ?? '').matchAll(/^\s*([a-z]+)\s*[:=]\s*(\d+\.\d+\.\d+\.\d+)\/(\d+)\s*$/gim)].map(m => [m[1].toLowerCase(), { a: ipn(m[2]), len: +m[3], size: 2 ** (32 - +m[3]) }]));
