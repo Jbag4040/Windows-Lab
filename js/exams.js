@@ -17,7 +17,7 @@ export const EXAMS = [
     ['Storage and file services', '15–20%', ['s5'], 2, 'Shares, permissions, disks. Not here: Azure Files, Storage Spaces Direct.'],
     ['Security', '10–15%', ['s6'], 2, 'Firewall, BitLocker, LAPS, Defender, hardening.'],
     ['Monitoring and troubleshooting', '15–20%', ['s7', 'p3', 'p4'], 3, 'Event logs, counters, and 45 server tickets.'] ] },
-  { id: 'md102', name: 'Microsoft MD-102, Endpoint Administrator', who: 'For people who look after hundreds of workstations. Most of it happens in Microsoft Intune, and Intune is not in this lab.', url: 'https://learn.microsoft.com/en-us/credentials/certifications/m365-endpoint-administrator', areas: [
+  { id: 'md102', name: 'Microsoft MD-102, Endpoint Administrator', who: 'For people who look after hundreds of workstations. Most of it happens in Microsoft Intune, and Intune is not in this lab.', url: 'https://learn.microsoft.com/en-us/credentials/certifications/modern-desktop/', areas: [
     ['Prepare infrastructure for devices', '', ['s11'], 1, 'Accounts, licences and sign-in methods in Entra ID.'],
     ['Manage and maintain devices', '', ['s2', 't4'], 1, 'Repairing Windows from a distance. Not here: Intune and Autopilot.'],
     ['Manage applications', '', ['s8'], 1, 'Silent installation with PowerShell. Not here: applications in Intune.'],
