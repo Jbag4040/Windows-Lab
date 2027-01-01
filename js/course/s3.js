@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 3: Active Directory
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
-import { ADM, csv, onM } from './s1.js?v=20270101215553';
-import { NOW, DN, ev } from '../sim/world.js?v=20270101215553';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101215553';
-import { applyGp } from '../sim/cmdlets-ad.js?v=20270101215553';
-import { regGet } from '../sim/exes2.js?v=20270101215553';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101223709';
+import { ADM, csv, onM } from './s1.js?v=20270101223709';
+import { NOW, DN, ev } from '../sim/world.js?v=20270101223709';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101223709';
+import { applyGp } from '../sim/cmdlets-ad.js?v=20270101223709';
+import { regGet } from '../sim/exes2.js?v=20270101223709';
 const DAY = 864e5, inG = (v, sam, g) => v.ad(sam)?.groups.includes(g);
 export const items = [
   R('s3-tree', 'Two hundred people, one list',

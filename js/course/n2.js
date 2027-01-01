@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network+, area 2: network implementation. Objectives 2.1 to 2.4.
-import { L, R, Q, K, M, O, has } from './lib.js?v=20270101215553';
-import { ADM } from './s1.js?v=20270101215553';
-import { core, said, rt, sc } from './n1.js?v=20270101215553';
-import { table, allows } from '../sim/ios.js?v=20270101215553';
+import { L, R, Q, K, M, O, has } from './lib.js?v=20270101223709';
+import { ADM } from './s1.js?v=20270101223709';
+import { core, said, rt, sc } from './n1.js?v=20270101223709';
+import { table, allows } from '../sim/ios.js?v=20270101223709';
 export const switching = [
   O('2.1', R('n-routing', 'How a router chooses',
     "A router is a traffic policeman with a very short memory. He looks at the target address of a packet, looks into his table, sends the packet to the next crossing, and forgets it. So everything depends on the table. Where does it come from?",

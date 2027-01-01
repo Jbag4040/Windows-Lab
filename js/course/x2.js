@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, second edition: more lessons, readings and scenarios for each chapter. index.js puts them in their places:
 // lessons and readings before the first scenario of the chapter, scenarios before its knowledge check.
-import { L, S, R, Q, same } from './lib.js?v=20270101215553';
-import { NOW, D, F, GB, MB, NB, SYS, ev, mkProc, mkService, mkAcl, connect, firewall } from './practice-kit.js?v=20270101215553';
-import { person } from './p3.js?v=20270101215553';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101215553';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20270101215553';
+import { L, S, R, Q, same } from './lib.js?v=20270101223709';
+import { NOW, D, F, GB, MB, NB, SYS, ev, mkProc, mkService, mkAcl, connect, firewall } from './practice-kit.js?v=20270101223709';
+import { person } from './p3.js?v=20270101223709';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101223709';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101223709';
 const ADM = { on: 'ADM01', admin: true, elevated: true }, DAY = 864e5, A = 'BUILTIN\\Administrators', REP = 'C:\\Reports\\';
 const rep = (v, f) => v.file(REP + f, 'ADM01') ?? '', csv = (v, f) => { const t = rep(v, f); return t ? parseCsv(t) : []; }, lines = t => (t ?? '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 const PCS = ['WS-021', 'WS-033', 'WS-047', 'BR2-WS03', 'BR2-WS07'], SRV = ['DC01', 'DC02', 'FS01', 'WEB01', 'PRN01'], asked = (v, re, ms) => ms.every(n => v.log.some(x => re.test(x.cmd) && (x.on === n || new RegExp(n, 'i').test(x.s))));

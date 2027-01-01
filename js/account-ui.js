@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // The account inside of the progress window: signing in, a new account, the six words, signing out. The password is turned
 // into a key by the module of Linux Lab, in this browser, and never leaves it.
-import { errorText } from './account.js?v=20270101215553';
-import { esc } from './text.js?v=20270101215553';
+import { errorText } from './account.js?v=20270101223709';
+import { esc } from './text.js?v=20270101223709';
 const STATE = { on: 'Your progress is saved in your account.', saving: 'Saving …', offline: 'The account server cannot be reached right now. Your progress is safe in this browser and will be sent later.', expired: 'Your session has ended. Please sign in again.' };
 export function accountBox(box, account) {
   let mode = null, words = null;
