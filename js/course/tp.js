@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter "Difficult Customers": what to say when somebody is angry, afraid, sure of himself, or simply right
-import { L, S, R, Q, K, T, talk, talked, has, labels } from './lib.js?v=20270101202646';
-import { NOW, F, D, MB, NB, ev, mkProc } from './practice-kit.js?v=20270101202646';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101202646';
+import { L, S, R, Q, K, T, talk, talked, has, labels } from './lib.js?v=20270101205332';
+import { NOW, F, D, MB, NB, ev, mkProc } from './practice-kit.js?v=20270101205332';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101205332';
 
 const E = { elevated: true }, text = (v, p) => (v.file(p) ?? '').trim();
 const RUDE = /\b(idiot|stupid|dumb|annoying|rude|crazy|hysterical|clueless|moron|incompetent|ridiculous|lazy|yelled|screamed|whined|as usual)\b/i;
