@@ -1,32 +1,36 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-// The two courses and their chapters. A chapter is a list of items made with the helpers of lib.js.
-import * as t1 from './t1.js?v=20270101035416';
-import * as t2 from './t2.js?v=20270101035416';
-import * as t3 from './t3.js?v=20270101035416';
-import * as t4 from './t4.js?v=20270101035416';
-import * as t5 from './t5.js?v=20270101035416';
-import * as t6 from './t6.js?v=20270101035416';
-import * as t7 from './t7.js?v=20270101035416';
-import * as tp from './tp.js?v=20270101035416';
-import * as td from './td.js?v=20270101035416';
-import * as s1 from './s1.js?v=20270101035416';
-import * as s2 from './s2.js?v=20270101035416';
-import * as s3 from './s3.js?v=20270101035416';
-import * as s4 from './s4.js?v=20270101035416';
-import * as s5 from './s5.js?v=20270101035416';
-import * as s6 from './s6.js?v=20270101035416';
-import * as s7 from './s7.js?v=20270101035416';
-import * as s8 from './s8.js?v=20270101035416';
-import * as s9 from './s9.js?v=20270101035416';
-import * as s10 from './s10.js?v=20270101035416';
-import * as s11 from './s11.js?v=20270101035416';
-import { level1, level2 } from './p1.js?v=20270101035416';
-import { level3, level4 } from './p2.js?v=20270101035416';
-import { level1b, level2b } from './p3.js?v=20270101035416';
-import { levelCare } from './p4.js?v=20270101035416';
-import { level3b, level4b } from './p5.js?v=20270101035416';
-import { lessons1, scenarios1, questions1 } from './x1.js?v=20270101035416';
-import { lessons2, scenarios2, questions2 } from './x2.js?v=20270101035416';
+// The three courses, the practice scenarios, and their chapters. A chapter is a list of items made with the helpers of lib.js.
+import * as t1 from './t1.js?v=20270101071848';
+import * as t2 from './t2.js?v=20270101071848';
+import * as t3 from './t3.js?v=20270101071848';
+import * as t4 from './t4.js?v=20270101071848';
+import * as t5 from './t5.js?v=20270101071848';
+import * as t6 from './t6.js?v=20270101071848';
+import * as t7 from './t7.js?v=20270101071848';
+import * as tp from './tp.js?v=20270101071848';
+import * as td from './td.js?v=20270101071848';
+import * as s1 from './s1.js?v=20270101071848';
+import * as s2 from './s2.js?v=20270101071848';
+import * as s3 from './s3.js?v=20270101071848';
+import * as s4 from './s4.js?v=20270101071848';
+import * as s5 from './s5.js?v=20270101071848';
+import * as s6 from './s6.js?v=20270101071848';
+import * as s7 from './s7.js?v=20270101071848';
+import * as s8 from './s8.js?v=20270101071848';
+import * as s9 from './s9.js?v=20270101071848';
+import * as s10 from './s10.js?v=20270101071848';
+import * as s11 from './s11.js?v=20270101071848';
+import { systems, byHand, others } from './c1.js?v=20270101071848';
+import { locks, attacks, edges } from './c2.js?v=20270101071848';
+import { failures } from './c3.js?v=20270101071848';
+import { paper, rules, people, mock } from './c4.js?v=20270101071848';
+import { level1, level2 } from './p1.js?v=20270101071848';
+import { level3, level4 } from './p2.js?v=20270101071848';
+import { level1b, level2b } from './p3.js?v=20270101071848';
+import { levelCare } from './p4.js?v=20270101071848';
+import { level3b, level4b } from './p5.js?v=20270101071848';
+import { lessons1, scenarios1, questions1 } from './x1.js?v=20270101071848';
+import { lessons2, scenarios2, questions2 } from './x2.js?v=20270101071848';
 export const courses = [
   { id: 'basics', title: 'Command Line Foundations', chapters: [
     { id: 't1', title: 'First Contact', items: [t1.welcome, t1.company, ...t1.items] },
@@ -54,6 +58,19 @@ export const courses = [
     { id: 's9', title: 'Virtual Machines and Recovery', items: s9.items },
     { id: 's10', title: 'Professional Practice', items: s10.items },
   ] },
+  { id: 'aplus', title: 'Exam Preparation: A+ Core 2', chapters: [
+    { id: 'a1', title: 'Systems and Installations', items: systems },
+    { id: 'a2', title: 'Windows by Hand', items: byHand },
+    { id: 'a3', title: 'Mac, Linux, and the Cloud', items: others },
+    { id: 'a4', title: 'Locks and Accounts', items: locks },
+    { id: 'a5', title: 'Malware and Attacks', items: attacks },
+    { id: 'a6', title: 'Phones, Routers, Browsers', items: edges },
+    { id: 'a7', title: 'When Software Fails', items: failures },
+    { id: 'a8', title: 'Documents, Changes, Backups', items: paper },
+    { id: 'a9', title: 'Safety, Environment, Law', items: rules },
+    { id: 'a10', title: 'People, Scripts, Remote Tools, AI', items: people },
+    { id: 'ax', title: 'The Practice Exam', items: mock },
+  ] },
   { id: 'practice', title: 'Practice Scenarios', chapters: [
     { id: 'p1', title: 'The Help Desk', items: [...level1, ...level1b] },
     { id: 'p2', title: 'The Remote Desk', items: [...level2, ...level2b] },
@@ -69,4 +86,4 @@ for (const c of courses) for (const k of c.chapters) {
   const quiz = cut(l.findIndex(x => x.kind === 'quiz'), l.length); l.splice(quiz, 0, ...(cases[k.id] ?? [])); k.items = l; for (const x of l) if (asks[x.id]) x.questions = [...x.questions, ...asks[x.id]];
 }
 // The chapters are numbered inside of their course; the midterm and the final part have no number
-for (const c of courses) { let n = 0; for (const k of c.chapters) k.n = /^t[mf]$/.test(k.id) ? '' : ++n; }
+for (const c of courses) { let n = 0; for (const k of c.chapters) k.n = /^t[mf]$|^ax$/.test(k.id) ? '' : ++n; }

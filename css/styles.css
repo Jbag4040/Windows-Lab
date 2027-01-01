@@ -383,3 +383,12 @@ dialog::backdrop{background:rgb(8 12 28/.55)}
 
 /* very small phones: the icon alone stands for the name */
 @media (max-width:359px){.wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mtabs{gap:5px}.mtab{padding:0 8px}}
+/* matching tasks, the practice exam and the table of objectives */
+.match{margin:18px 0 4px;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:8px 20px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--line);border-left:4px solid transparent}
+.mrow label{line-height:1.45}.mrow select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--muted);border-radius:var(--r);background:var(--panel);color:var(--fg);font:inherit}
+.mrow.ok{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--panel))}.mrow.no{border-left-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--panel))}
+#mmsg{min-height:1.5em;margin:8px 0;color:var(--muted)}#clock{margin-left:auto;font-variant-numeric:tabular-nums}#clock.late{color:var(--danger);font-weight:700}
+.areas ul{margin:12px 0 20px;padding:0;list-style:none}.areas li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5.5em;gap:14px;align-items:center;padding:6px 0}.areas .weak li{grid-template-columns:minmax(0,1fr) 5.5em}
+.objs a.seen::after{content:" \2713";color:var(--ok)}
+@media (max-width:760px){.mrow{grid-template-columns:minmax(0,1fr)}.areas li{grid-template-columns:minmax(0,1fr) 5.5em}.areas li .bar{display:none}}

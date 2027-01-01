@@ -23,3 +23,7 @@ export const P = (id, title, o) => ({ id, title, kind: 'practice', start: { ...o
 export const talk = (who, ...steps) => ({ who, steps: steps.map(([say, ...opts]) => ({ say, opts: opts.map(([t, v, re, note]) => ({ t, v, re, note })) })) });
 export const T = (id, title, o) => ({ id, title, kind: 'talk', body: ps(o.body), talk: o.talk, key: o.key, after: ps(o.after ?? []) });
 export const talked = v => !!v.talk && v.talk.picks.length === v.talk.steps.length && v.talk.picks.every((p, i) => v.talk.steps[i].opts[p].v > 0); // a finished conversation without harm
+// A matching exercise, like the performance-based questions of an exam. rows: [[what is given, the right answer], ...]
+// With order: true the rows are steps, given here in the right order, and the learner gives each step its number.
+export const M = (id, title, o) => ({ id, title, kind: 'match', body: ps(o.body), rows: o.order ? o.rows.map((t, i) => [t, String(i + 1)]) : o.rows, order: !!o.order, ask: o.ask, key: o.key, after: ps(o.after ?? []) });
+export const O = (obj, item) => Object.assign(item, { obj }); // the objective of CompTIA A+ Core 2 that an item belongs to
