@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, second edition: more lessons, readings and scenarios for each chapter. index.js puts them in their places:
 // lessons and readings before the first scenario of the chapter, scenarios before its knowledge check.
-import { L, S, R, Q, has, same, labels } from './lib.js?v=20270101210946';
-import { NOW, D, F, GB, MB, NB, SYS, ev, nic, mkProc, mkService, mkAcl, resolve } from './practice-kit.js?v=20270101210946';
-import { findSvc } from '../sim/ops.js?v=20270101210946';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20270101210946';
-import { can, locate } from '../sim/fs.js?v=20270101210946';
+import { L, S, R, Q, has, same, labels } from './lib.js?v=20270101211132';
+import { NOW, D, F, GB, MB, NB, SYS, ev, nic, mkProc, mkService, mkAcl, resolve } from './practice-kit.js?v=20270101211132';
+import { findSvc } from '../sim/ops.js?v=20270101211132';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101211132';
+import { can, locate } from '../sim/fs.js?v=20270101211132';
 const C = { kind: 'cmd' }, E = { elevated: true }, DAY = 864e5, A = 'BUILTIN\\Administrators', DOC = 'C:\\Users\\{user}\\Documents\\';
 const doc = (v, f) => v.file(`C:\\Users\\${v.user}\\Documents\\${f}`), csv = (v, p) => { const t = v.file(p); return t ? parseCsv(t) : []; }, lines = t => (t ?? '').split(/\r?\n/).filter(x => x.trim());
 

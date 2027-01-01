@@ -117,6 +117,7 @@ export default {
   "Something is wrong here": "Hic aliquid erratum est",
   "Anatomy": "Anatomia",
   "<0>Coming from Linux?</0> {x}": "<0>A Linux venis?</0> {1}",
+  "Coming from Linux?": "A Linux venis?",
   "Your task": "Pensum tuum",
   "Your goals": "Proposita tua",
   "Case closed": "Causa finita",
