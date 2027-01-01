@@ -8,7 +8,7 @@
 //      look at the simulated machines and not at words, so a translated lesson works exactly like the English one.
 // What is missing stays English, and a lesson without a translation says so. The terminal always speaks English, as on a real server.
 export const LANGS = [['en', 'English'], ['es', 'Español'], ['th', 'ไทย'], ['ja', '日本語'], ['zh', '中文'], ['de', 'Deutsch'], ['la', 'Latina']];
-export const CHAPTERS = ['t1', 't2', 't3', 't4', 'tm', 't5', 't6']; // the chapters that are translated into all of them
+export const CHAPTERS = ['t1', 't2', 't3', 't4', 'tm', 't5', 't6', 't7']; // the chapters that are translated into all of them
 const V = new URL(import.meta.url).search, KEY = 'windowslab-lang', known = c => LANGS.some(l => l[0] === c);
 let lang = 'en', exact = new Map(), patterns = [], done = new Set();
 
