@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=2">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141C32" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="css/styles.css?v=20270101075851">
+  <link rel="stylesheet" href="css/styles.css?v=20270101174157">
 </head>
 <body>
   <div id="scene" aria-hidden="true"></div>
@@ -26,8 +26,9 @@
     <div class="meta">
       <span class="progwrap" id="progwrap" hidden><span id="progress"></span><span class="bar" aria-hidden="true"><i id="progressfill"></i></span></span>
       <a class="quiet labslink" href="../#computer-labs" title="All labs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3v4.3L6.2 14a1.700 1.700 0 0 0 1.400 2.500h8.800a1.700 1.700 0 0 0 1.400-2.500L14 7.300V3M9 3h6M8.200 12.500h7.600"/></svg><span>Labs</span></a>
-      <a class="quiet" id="guidelink" href="#/guide/network">Field Guide</a>
-      <button class="quiet" id="openprogress" type="button">Progress</button>
+      <a class="quiet ic" id="guidelink" href="#/guide/network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg><span>Field Guide</span></a>
+      <button class="quiet ic" id="openprogress" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Progress</span></button>
+      <span class="langbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.700 3.900 5.700 3.900 9s-1.300 6.300-3.900 9c-2.600-2.700-3.900-5.700-3.900-9S9.400 5.700 12 3z"/></svg><b id="langname" aria-hidden="true"></b><b id="langcode" aria-hidden="true"></b><select id="lang" aria-label="Language"></select></span>
     </div>
   </header>
 
@@ -36,6 +37,7 @@
       <h1>The Windows command line, on a network you are allowed to break</h1>
       <p class="herolead">You are the new technician at Harborpine, a shipping company with two sites, seven servers and a great many opinions about printers. You learn two things here: to repair what is broken, and to treat the person who is waiting for it well. Employers look for both.</p>
       <p class="herosub">Everything you type runs in a simulation, here in your browser. It is free, and you need no account.</p>
+      <div class="langchips" id="langchips" role="group" aria-label="Language"></div>
       <form class="who" id="who" autocomplete="off">
         <label for="name">Your name</label>
         <span class="whorow"><input id="name" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Alex"><output id="account" for="name"></output></span>
@@ -95,6 +97,6 @@
   </dialog>
   <dialog id="repdlg" class="dlg" aria-labelledby="rph"></dialog>
   <noscript><p style="padding:24px;font:16px system-ui">Windows Lab runs entirely in the browser and needs JavaScript.</p></noscript>
-  <script type="module" src="js/app.js?v=20270101075851"></script>
+  <script type="module" src="js/app.js?v=20270101174157"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // "Something is wrong here": a learner tells the owner about a mistake. It works without an account, and sends only the
 // lesson, the version and what was written. The receiving end is worker/src/reports.js in the repository of Linux Lab.
-import { API } from './account.js?v=20270101075851';
-import { esc } from './text.js?v=20270101075851';
+import { API } from './account.js?v=20270101174157';
+import { esc } from './text.js?v=20270101174157';
 const KINDS = [['wrong', 'Something is not correct'], ['broken', 'Something does not work'], ['unclear', 'I do not understand it'], ['other', 'Something else']];
 export function createReport({ dialog, where, version }) {
   dialog.addEventListener('close', () => { dialog.innerHTML = ''; });
@@ -12,7 +12,7 @@ export function createReport({ dialog, where, version }) {
     dialog.showModal(); const $ = i => dialog.querySelector('#' + i), say = t => { $('rpm').textContent = t; }; $('rpc').onclick = () => dialog.close(); $('rpt').focus();
     $('rps').onclick = async () => {
       const text = $('rpt').value.trim(); if (text.length < 4) { say('Please write one sentence at least.'); $('rpt').focus(); return; } $('rps').disabled = true; say('Sending …');
-      try { const r = await fetch(API + '/api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout?.(9000), body: JSON.stringify({ lab: 'windows', item: w.id, lang: 'en', kind: $('rpk').value, version, text }) }); if (!r.ok) throw new Error(String(r.status)); $('rps').hidden = true; $('rpt').disabled = true; $('rpc').textContent = 'Close'; say('Thank you. It has arrived.'); }
+      try { const r = await fetch(API + '/api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout?.(9000), body: JSON.stringify({ lab: 'windows', item: w.id, lang: document.documentElement.lang, kind: $('rpk').value, version, text }) }); if (!r.ok) throw new Error(String(r.status)); $('rps').hidden = true; $('rpt').disabled = true; $('rpc').textContent = 'Close'; say('Thank you. It has arrived.'); }
       catch (e) { $('rps').disabled = false; say(e.message === '429' ? 'Too many reports are coming in right now. Please try again in a quarter of an hour.' : 'It could not be sent. Your text is still here: please try again later.'); }
     };
   };

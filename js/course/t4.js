@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 4: processes, services, disks and the event log
-import { L, S, R, Q, K, has, same } from './lib.js?v=20270101075851';
-import { mkProc, mkService, mkMachine, GB, MB, F, D } from '../sim/world.js?v=20270101075851';
+import { L, S, R, Q, K, has, same } from './lib.js?v=20270101174157';
+import { mkProc, mkService, mkMachine, GB, MB, F, D } from '../sim/world.js?v=20270101174157';
 const P = { kind: 'ps' }, A = { kind: 'ps', elevated: true };
 const T0 = Date.UTC(2026, 10, 16, 8, 12);
 export const items = [

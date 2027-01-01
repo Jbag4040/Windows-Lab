@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 2: PowerShell, the shell that passes objects
-import { L, S, R, Q, K, has, same } from './lib.js?v=20270101075851';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20270101075851';
+import { L, S, R, Q, K, has, same } from './lib.js?v=20270101174157';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101174157';
 const P = { kind: 'ps' }; const csv = (v, p) => { const t = v.file(p); return t ? parseCsv(t) : []; };
 export const items = [
   R('r-objects', 'The idea that changed the shell',
