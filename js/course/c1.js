@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // A+ Core 2, area 1: operating systems. Objectives 1.1 to 1.11.
-import { L, R, Q, K, M, O, has, labels } from './lib.js?v=20270101071848';
+import { L, R, Q, K, M, O, has, labels } from './lib.js?v=20270101071918';
 export const GB = 1024 ** 3, DOC = 'C:\\Users\\{user}\\Documents\\', E = { elevated: true }, CMD = { kind: 'cmd' }, doc = (v, f) => v.file(`C:\\Users\\${v.user}\\Documents\\${f}`) ?? '';
 export const stick = (x, o = {}) => { x.vols.E = { label: o.label ?? 'OLD', size: (o.size ?? 59) * GB, used: 3 * GB, fs: o.fs ?? 'FAT32', usb: true }; x.drives.E = { t: 'd', c: { 'driver-2014.zip': { t: 'f', d: 'old', mt: 0 } }, mt: 0 }; x.disks.push({ Number: 1, FriendlyName: 'SanDisk Ultra USB Device', Size: (o.size ?? 59) * GB, style: o.style ?? 'MBR', parts: [{ n: 1, l: 'E', size: (o.size ?? 59) * GB, type: 'Basic' }], online: true }); };
 
@@ -61,7 +61,7 @@ export const systems = [
     "\"Can you quickly install this for me?\" is a question with two halves. The first half is technical, and the second one is why companies have rules.",
     "## Will it run?\n\n- **32-bit or 64-bit.** A 64-bit Windows runs both kinds, and puts the old ones into `C:\\Program Files (x86)`. A 32-bit Windows runs only 32-bit programs and uses at most 4 GB of memory. Windows 11 exists only in 64-bit. Drivers are strict: they must match the system exactly.\n- **Graphics.** An **integrated** graphics processor sits in the CPU and borrows its memory from the computer. Good enough for an office. A **dedicated** card has its own memory, the **VRAM**. Programs for construction, film and 3D ask for it, and they name a number.\n- **CPU, RAM, storage.** \"Minimum\" on the package means: it starts. \"Recommended\" means: you can work with it. Buy the second one.\n- **Hardware tokens.** Some expensive programs only start if a small USB key is plugged in. It is worth as much as the license. Do not let it go through the washing machine.\n- **Operating system.** A program for macOS does not run on Windows, and not every program for Windows 7 runs on Windows 11.",
     "## How does it arrive?\n\nOn **physical media** such as a disc or a stick. As an **ISO file**, an exact copy of a disc in one file: double-click it, and Windows **mounts** it as if the disc were in the drive. As a **downloadable package** from the manufacturer. Or as part of an **image** that already contains all the programs.",
-    "## Should it?\n\nEvery new program changes something, and it is your job to ask what.",
+    "## Should it?\n\nEvery new program has an **impact**, and it is your job to ask which one before it is installed.",
     "- The **device**: does it become slower? Does it bring a service that always runs, or a hole that nobody closes?\n- The **network**: does it load ten gigabytes every morning at nine, on sixty computers?\n- The **operation**: who helps the users with it? Who updates it?\n- The **business**: who pays for the license? Where do the data go? What happens if the manufacturer disappears?",
     "Write the answers down, even if the program is free. Free programs are only free on the day on which you install them.")),
   K('a1-check', 'Knowledge check: Systems and installations', [
