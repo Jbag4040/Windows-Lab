@@ -6,6 +6,7 @@ export const INK_OF = {
   s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart', s11: 'sea', td: 'graphite',
   p1: 'sea', p2: 'indigo', pc: 'pine', p3: 'graphite', p4: 'wine',
   a1: 'navy', a2: 'graphite', a3: 'sea', a4: 'wine', a5: 'chart', a6: 'indigo', a7: 'graphite', a8: 'pine', a9: 'chart', a10: 'sea', ax: 'navy',
+  n1: 'indigo', n2: 'sea', n3: 'graphite', n4: 'chart', n5: 'pine', n6: 'navy', n7: 'wine', n8: 'chart', nx: 'indigo',
 };
 export const PLATE_OF = {
   // The A+ course
@@ -20,6 +21,16 @@ export const PLATE_OF = {
   'a-safety': 'fault', 'a-climate': 'contours', 'a-climate-match': 'hexes', 'a-law': 'guilloche', 'a-volatile-order': 'curves', 'a-t-evidence': 'print', 'a9-check': 'dial',
   'a-manners': 'chords', 'a-scripts': 'text', 'a-scripts-match': 'sorting', 'a-remote': 'sessions', 'a-ai': 'orbits', 'a-t-ai': 'branches', 'a10-check': 'decide',
   'a-plan': 'chart', 'a-exam': 'dial',
+  // The Network+ course
+  'n-osi': ['strata', { x: .6 }], 'n-osi-order': 'sorting', 'n-osi-match': 'chords', 'n-osi-walk': 'strata', 'n-boxes': 'rack', 'n-boxes-match': 'switchport', 'n-cloud': 'globe', 'n-cloud-match': 'hexes', 'n-shapes': 'spine', 'n-shapes-match': 'graph', 'n1-check': 'decide',
+  'n-ports': ['barrier', { gaps: 4 }], 'n-ports-match': 'table', 'n-nmap': ['barrier', { gaps: 2 }], 'n-cables': 'fiber', 'n-plugs-match': 'strands', 'n-subnets': 'subnets', 'n-step': 'hilbert', 'n-vlsm': 'subnets', 'n-kind-match': 'bits', 'n-modern': 'orbits', 'n-v6': 'hexes', 'n-template': 'text', 'n-modern-match': 'chords', 'n2-check': 'decide',
+  'n-routing': ['globe', { hops: 8 }], 'n-route-add': 'branches', 'n-ad-match': 'decide', 'n-nat': 'passage', 'n-stick': ['strands', { n: 6, hot: 3 }], 'n-pat': 'barrier', 'n-vip': 'orbits', 'n-switching': 'switchport', 'n-root': 'tree', 'n-lag': ['strands', { n: 2 }], 'n-voice': ['switchport', { port: 9 }], 'n-mtu': 'pipeline', 'n3-check': 'dial',
+  'n-wifi': 'spectrum', 'n-air': 'waves', 'n-wifi-match': 'spectrum', 'n-room': 'rack', 'n-room-match': 'table', 'n4-check': 'decide',
+  'n-paper': 'chart', 'n-map': 'graph', 'n-save': 'stacks', 'n-watch': 'traces', 'n-syslog-order': 'text', 'n-watch-match': 'sorting', 'n-drift': 'contours', 'n-disaster': 'fault', 'n-disaster-match': 'schedule', 'n-table': 'curves', 'n5-check': 'dial',
+  'n-dhcp': 'hilbert', 'n-relay': 'flow', 'n-dns-time': 'forest', 'n-records': 'table', 'n-records-match': 'strands', 'n-access': 'sessions', 'n-access-match': 'passage', 'n6-check': 'decide',
+  'n-secure': 'vault', 'n-secure-match': 'guilloche', 'n-attacks': 'graph', 'n-attacks-match': 'traces', 'n-t-donuts': 'passage', 'n-defend': 'barrier', 'n-portsec': ['switchport', { port: 5 }], 'n-dark-ports': 'tumbler', 'n-acl': ['barrier', { gaps: 2 }], 'n7-check': 'decide',
+  'n-method': 'contours', 'n-method-order': 'schedule', 'n-t-sometimes': 'waves', 'n-wires': 'fiber', 'n-wires-match': 'strands', 'n-sc-dark': ['switchport', { port: 6 }], 'n-sc-power': 'curves', 'n-wrong': 'fault', 'n-wrong-match': 'chords', 'n-sc-trunk': 'spine', 'n-sc-exit': ['globe', { hops: 5 }], 'n-slow': 'pipeline', 'n-slow-match': 'hexes', 'n-sc-half': 'traces', 'n-tools': 'gears', 'n-tools-match': 'consoles', 'n-sc-three': 'quay', 'n8-check': 'dial',
+  'n-next': 'beacon', 'n-plan': 'chart', 'n-exam': 'dial',
   // The Ticket Desk
   'td-anatomy': 'text', 'td-priority': 'sorting', 'td-sort': 'dial', 'td-note': 'print', 'td-write': 'table', 'td-handover': 'passage', 'td-escalate': 'decide', 'td-closing': 'stacks',
   // Microsoft 365

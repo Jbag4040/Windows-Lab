@@ -1,12 +1,12 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, levels 3 and 4: servers and the network, and the days that people tell stories about
-import { P, same, labels } from './lib.js?v=20270101071918';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkService, mkRule, mkAcl, dhcpAsk, rogue, firewall } from './practice-kit.js?v=20270101071918';
-import { ADM, DAY, LEARN, user, inG, calm, members, fresh, free, reach } from './p1.js?v=20270101071918';
-import { findSvc, stopSvc, startSvc, syncSwitch, log } from '../sim/ops.js?v=20270101071918';
-import { http } from '../sim/exes.js?v=20270101071918';
-import { clone } from '../sim/fs.js?v=20270101071918';
-import { diskState } from '../sim/cmdlets-system.js?v=20270101071918';
+import { P, same, labels } from './lib.js?v=20270101075851';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkService, mkRule, mkAcl, dhcpAsk, rogue, firewall } from './practice-kit.js?v=20270101075851';
+import { ADM, DAY, LEARN, user, inG, calm, members, fresh, free, reach } from './p1.js?v=20270101075851';
+import { findSvc, stopSvc, startSvc, syncSwitch, log } from '../sim/ops.js?v=20270101075851';
+import { http } from '../sim/exes.js?v=20270101075851';
+import { clone } from '../sim/fs.js?v=20270101075851';
+import { diskState } from '../sim/cmdlets-system.js?v=20270101075851';
 
 const A = 'BUILTIN\\Administrators', web = (v, from, url = 'https://portal.harborpine.example') => http({ W: v.W, m: v.m(from) }, url).status === 200;
 const run = (v, m, s) => findSvc(v.m(m), s)?.Status === 'Running', auto = (v, m, s) => findSvc(v.m(m), s)?.StartType === 'Automatic', vm = (v, n) => v.m('HV01').vms.find(x => x.Name === n);

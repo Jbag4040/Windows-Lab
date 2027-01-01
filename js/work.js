@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // The work record (your own, a sample, or one that somebody shares by a link) and the page for employers.
-import { esc } from './text.js?v=20270101071918';
+import { esc } from './text.js?v=20270101075851';
 
 export const SITE = 'jmayo-dev.com/Windows-Lab', day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const DAY = 864e5, b64 = { to: s => btoa(unescape(encodeURIComponent(s))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, ''), from: s => decodeURIComponent(escape(atob(s.replaceAll('-', '+').replaceAll('_', '/')))) };

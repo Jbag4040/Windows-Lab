@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 6: security for administrators
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101071918';
-import { ADM, csv, onM } from './s1.js?v=20270101071918';
-import { NOW, D, F, GB, NB, ev, connect } from '../sim/world.js?v=20270101071918';
-import { regGet } from '../sim/exes2.js?v=20270101071918';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101075851';
+import { ADM, csv, onM } from './s1.js?v=20270101075851';
+import { NOW, D, F, GB, NB, ev, connect } from '../sim/world.js?v=20270101075851';
+import { regGet } from '../sim/exes2.js?v=20270101075851';
 const SEC = 'Microsoft-Windows-Security-Auditing', DAY = 864e5;
 const fail = (u, ip, min, type = 3) => ev('Security', SEC, 4625, 4, min, `An account failed to log on.\n\nLogon Type:\t\t\t${type}\n\nAccount For Which Logon Failed:\n\tAccount Name:\t\t${u}\n\nFailure Information:\n\tFailure Reason:\t\tUnknown user name or bad password.\n\nNetwork Information:\n\tSource Network Address:\t${ip}`, { TargetUserName: u, LogonType: type, IpAddress: ip });
 const okEv = (u, ip, min, type = 10) => ev('Security', SEC, 4624, 4, min, `An account was successfully logged on.\n\nLogon Type:\t\t\t${type}\n\nNew Logon:\n\tAccount Name:\t\t${u}\n\nNetwork Information:\n\tSource Network Address:\t${ip}`, { TargetUserName: u, LogonType: type, IpAddress: ip });

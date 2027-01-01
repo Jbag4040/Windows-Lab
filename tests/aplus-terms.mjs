@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // What CompTIA A+ Core 2 (220-1202) expects, as search words: objective number, then the subjects, each as a pattern.
-// It was made from the exam objectives, document version 4.0. tests/aplus.mjs looks for every one of them in the texts.
+// It was made from the exam objectives, document version 4.0. tests/exams.mjs looks for every one of them in the texts.
 export const TERMS = {
   '1.1': [/Windows 11/, /\bLinux\b/, /macOS/, /Chrome ?OS/i, /iPadOS/, /\biOS\b/, /Android/, /NTFS/, /ReFS/, /FAT32/, /ext4/, /\bXFS\b/, /APFS/, /exFAT/, /end of life|EOL/i, /no (longer|more) updates|update (limit|support)/i, /compatib/i],
   '1.2': [/USB (stick|drive)/i, /boot(s|ing)? from the network|PXE/i, /internet[- ]based|over the internet/i, /hot-swap/i, /recovery partition/i, /multiboot|dual boot/i, /clean install/i, /upgrade/i, /image deploy|deploy(ing)? an image|golden image/i, /remote network install/i, /zero-touch/i, /repair install/i, /third-party driver/i, /\bGPT\b/, /\bMBR\b/, /format(ting|ted)? /i, /back up .*(files|settings|preferences)/i, /backward compat/i, /hardware compat/i, /feature update/i, /product life ?cycle/i],

@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // A+ Core 2, area 1: operating systems. Objectives 1.1 to 1.11.
-import { L, R, Q, K, M, O, has, labels } from './lib.js?v=20270101071918';
+import { L, R, Q, K, M, O, has, labels } from './lib.js?v=20270101075851';
 export const GB = 1024 ** 3, DOC = 'C:\\Users\\{user}\\Documents\\', E = { elevated: true }, CMD = { kind: 'cmd' }, doc = (v, f) => v.file(`C:\\Users\\${v.user}\\Documents\\${f}`) ?? '';
 export const stick = (x, o = {}) => { x.vols.E = { label: o.label ?? 'OLD', size: (o.size ?? 59) * GB, used: 3 * GB, fs: o.fs ?? 'FAT32', usb: true }; x.drives.E = { t: 'd', c: { 'driver-2014.zip': { t: 'f', d: 'old', mt: 0 } }, mt: 0 }; x.disks.push({ Number: 1, FriendlyName: 'SanDisk Ultra USB Device', Size: (o.size ?? 59) * GB, style: o.style ?? 'MBR', parts: [{ n: 1, l: 'E', size: (o.size ?? 59) * GB, type: 'Basic' }], online: true }); };
 

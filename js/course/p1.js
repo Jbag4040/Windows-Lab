@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, levels 1 and 2: the help desk and the remote desk
-import { P, same } from './lib.js?v=20270101071918';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkAcl, dhcpAsk, allowed } from './practice-kit.js?v=20270101071918';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101071918';
-import { regGet, regSet, ouOfM } from '../sim/exes2.js?v=20270101071918';
-import { http } from '../sim/exes.js?v=20270101071918';
-import { locate, can } from '../sim/fs.js?v=20270101071918';
+import { P, same } from './lib.js?v=20270101075851';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkAcl, dhcpAsk, allowed } from './practice-kit.js?v=20270101075851';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101075851';
+import { regGet, regSet, ouOfM } from '../sim/exes2.js?v=20270101075851';
+import { http } from '../sim/exes.js?v=20270101075851';
+import { locate, can } from '../sim/fs.js?v=20270101075851';
 
 export const ADM = { on: 'ADM01', admin: true, elevated: true }, A = 'BUILTIN\\Administrators', DAY = 864e5;
 export const user = (v, s) => v.ad(s), inG = (u, g) => !!u?.groups.some(x => same(x, g)), calm = (v, m) => v.m(m).up && !v.m(m).reboots;
@@ -226,4 +226,4 @@ export const level2 = [
     key: 'A stolen laptop is two accounts: the person and the machine.', source: null }),
 ];
 export const portOf = (v, p) => { const a = p?.port ? portHostOf(v.m('PRN01'), p) : null; return a && resolve(v.W, v.m('PRN01'), a).ip; };
-import { portHost as portHostOf } from '../sim/cmdlets-system.js?v=20270101071918';
+import { portHost as portHostOf } from '../sim/cmdlets-system.js?v=20270101075851';
