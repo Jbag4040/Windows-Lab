@@ -166,7 +166,7 @@ export default {
     "Quid facit Windows LAPS?",
     [
      "Cuique computatro suam tesseram moderatoris localis dat et eam mutat",
-     "Viros quaerit",
+     "Vira informatica quaerit",
      "Discum occultat",
      "Bacilla USB prohibet"
     ],

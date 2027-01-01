@@ -260,7 +260,7 @@ export default {
      "«Eso irá a su expediente».",
      "«No pasará nada»."
     ],
-    "A quien se le dan las gracias avisa pronto. Aquí cuentan los minutos."
+    "Quien recibe las gracias avisa pronto. Aquí cuentan los minutos."
    ]
   ]
  }
