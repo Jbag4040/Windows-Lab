@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // A+ Core 2, area 3: software troubleshooting. Objectives 3.1 to 3.4.
-import { L, S, R, Q, K, M, O, labels } from './lib.js?v=20270101174157';
-import { ev } from '../sim/world.js?v=20270101174157';
-import { DOC, E, doc } from './c1.js?v=20270101174157';
+import { L, S, R, Q, K, M, O, labels } from './lib.js?v=20270101202646';
+import { ev } from '../sim/world.js?v=20270101202646';
+import { DOC, E, doc } from './c1.js?v=20270101202646';
 export const failures = [
   O('3.1', R('a-winfail', 'Twelve ways in which Windows is unhappy',
     "The exam describes a symptom and asks for the *first* or the *best* step. So learn the symptoms together with their first step. And one question stands above all of them: **what has changed?**",
