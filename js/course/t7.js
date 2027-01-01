@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 7: troubleshooting with a method, the capstone, and the two exams of Part 1
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20261231094354';
-import { mkProc, mkService, nic, connect, resolve, GB, MB, F, D, mkAcl, allowed } from '../sim/world.js?v=20261231094354';
-import { regGet } from '../sim/exes2.js?v=20261231094354';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101024846';
+import { mkProc, mkService, nic, connect, resolve, GB, MB, F, D, mkAcl, allowed } from '../sim/world.js?v=20270101024846';
+import { regGet } from '../sim/exes2.js?v=20270101024846';
 const P = { kind: 'ps' }, A = { kind: 'ps', elevated: true };
 const T0 = Date.UTC(2026, 10, 16, 8, 12);
 export const items = [
