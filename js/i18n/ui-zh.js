@@ -117,6 +117,7 @@ export default {
   "Something is wrong here": "这里有错误",
   "Anatomy": "剖析",
   "<0>Coming from Linux?</0> {x}": "<0>来自 Linux？</0> {1}",
+  "Coming from Linux?": "来自 Linux？",
   "Your task": "你的任务",
   "Your goals": "你的目标",
   "Case closed": "案件了结",

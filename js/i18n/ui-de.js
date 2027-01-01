@@ -117,6 +117,7 @@ export default {
   "Something is wrong here": "Hier stimmt etwas nicht",
   "Anatomy": "Anatomie",
   "<0>Coming from Linux?</0> {x}": "<0>Du kommst von Linux?</0> {1}",
+  "Coming from Linux?": "Du kommst von Linux?",
   "Your task": "Deine Aufgabe",
   "Your goals": "Deine Ziele",
   "Case closed": "Fall abgeschlossen",

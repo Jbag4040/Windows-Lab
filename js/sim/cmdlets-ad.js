@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Active Directory and Group Policy.
-import { cmdlet, PSError, parse, callBlock, unwrap, Scope, ev } from './eval.js?v=20270101205332';
-import { obj, TYPE, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, like, wild, dateFmt, cmp, VIEWS, rx } from './objects.js?v=20270101205332';
-import { DOMAIN, NB, DN, adUser, adMembers, connect, findMachine, nic } from './world.js?v=20270101205332';
-import { log, findSvc, rpc } from './ops.js?v=20270101205332';
-import { ouOfM, regSet } from './exes2.js?v=20270101205332';
+import { cmdlet, PSError, parse, callBlock, unwrap, Scope, ev } from './eval.js?v=20270101211132';
+import { obj, TYPE, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, like, wild, dateFmt, cmp, VIEWS, rx } from './objects.js?v=20270101211132';
+import { DOMAIN, NB, DN, adUser, adMembers, connect, findMachine, nic } from './world.js?v=20270101211132';
+import { log, findSvc, rpc } from './ops.js?v=20270101211132';
+import { ouOfM, regSet } from './exes2.js?v=20270101211132';
 const AD = { mod: 'ActiveDirectory' }, GP = { mod: 'GroupPolicy' };
 const dc = c => { const t = c.has('Server') ? [str(c.p.Server)] : ['DC01', 'DC02']; if (c.s.remote && !c.s.fullCred && !/controller/i.test(c.m.role)) c.fail('Unable to contact the server. This may be because this server does not exist, it is currently down, or it does not have the Active Directory Web Services running. (In a remote session your credentials do not travel on to the domain controller: the second hop.)'); if (!t.some(d => { const k = connect(c.W, c.m, d, 9389); return k.ok || (findMachine(c.W, c.m, d).self && findSvc(c.m, 'ADWS')?.Status === 'Running') || (k.why === 'filtered' && findSvc(k.m, 'ADWS')?.Status === 'Running'); })) c.fail('Unable to contact the server. This may be because this server does not exist, it is currently down, or it does not have the Active Directory Web Services running.'); return c.W.ad; };
 const admin = c => { const u = adUser(c.W, c.s.who); if (!u?.groups.includes('Domain Admins')) c.fail('Insufficient access rights to perform the operation'); };

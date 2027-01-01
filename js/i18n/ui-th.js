@@ -117,6 +117,7 @@ export default {
   "Something is wrong here": "ตรงนี้มีข้อผิดพลาด",
   "Anatomy": "โครงสร้างคำสั่ง",
   "<0>Coming from Linux?</0> {x}": "<0>มาจาก Linux ใช่ไหม</0> {1}",
+  "Coming from Linux?": "มาจาก Linux ใช่ไหม",
   "Your task": "งานของคุณ",
   "Your goals": "เป้าหมายของคุณ",
   "Case closed": "ปิดคดี",

@@ -117,6 +117,7 @@ export default {
   "Something is wrong here": "ここが間違っています",
   "Anatomy": "しくみ",
   "<0>Coming from Linux?</0> {x}": "<0>Linux から来た方へ</0> {1}",
+  "Coming from Linux?": "Linux から来た方へ",
   "Your task": "課題",
   "Your goals": "目標",
   "Case closed": "解決済み",
