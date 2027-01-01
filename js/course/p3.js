@@ -1,12 +1,12 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, second collection: more for the help desk and the remote desk
-import { P, same, has } from './lib.js?v=20261231094354';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, mkProc, mkService, mkRule, mkAcl, firewall } from './practice-kit.js?v=20261231094354';
-import { ADM, DAY, user, inG, calm, members, fresh, free, reach } from './p1.js?v=20261231094354';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20261231094354';
-import { regGet } from '../sim/exes2.js?v=20261231094354';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20261231094354';
-import { locate, can, clone } from '../sim/fs.js?v=20261231094354';
+import { P, same, has } from './lib.js?v=20270101024846';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, mkProc, mkService, mkRule, mkAcl, firewall } from './practice-kit.js?v=20270101024846';
+import { ADM, DAY, user, inG, calm, members, fresh, free, reach } from './p1.js?v=20270101024846';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101024846';
+import { regGet } from '../sim/exes2.js?v=20270101024846';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101024846';
+import { locate, can, clone } from '../sim/fs.js?v=20270101024846';
 
 export const csvOf = (v, p) => { const t = v.file(p, 'ADM01'); return t ? parseCsv(t) : []; }, A = 'BUILTIN\\Administrators';
 const has7 = m => Object.keys(Object.fromEntries(m.reg)).some(k => /uninstall/.test(k) && /label/i.test(m.reg.get(k).v.DisplayName ?? ''));

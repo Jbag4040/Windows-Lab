@@ -1,17 +1,17 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // One terminal window: which shell runs in it, on which machine, as whom. Commands go in as text, coloured pieces come out.
-import { createWorld, NB, DOMAIN, connect, findMachine, isLocalAdmin, idsOf, adUser, SYS, nic, dhcpAsk } from './world.js?v=20261231094354';
-import { parse, PSParseError, exec, Scope, PSError, Signal, report, CMDS, EXES, ALIAS, resetSteps, callBody, spread } from './eval.js?v=20261231094354';
-import { render, obj, str, TYPE, Hash } from './objects.js?v=20261231094354';
-import { locate, norm, can } from './fs.js?v=20261231094354';
-import { runCmd, cmdNames, CLEAR } from './cmd.js?v=20261231094354';
-import './cmdlets-core.js?v=20261231094354';
-import './cmdlets-system.js?v=20261231094354';
-import './cmdlets-net.js?v=20261231094354';
-import './cmdlets-ad.js?v=20261231094354';
-import './cmdlets-cloud.js?v=20261231094354';
-import './cmdlets-server.js?v=20261231094354';
-import './exes.js?v=20261231094354';
+import { createWorld, NB, DOMAIN, connect, findMachine, isLocalAdmin, idsOf, adUser, SYS, nic, dhcpAsk } from './world.js?v=20270101024846';
+import { parse, PSParseError, exec, Scope, PSError, Signal, report, CMDS, EXES, ALIAS, resetSteps, callBody, spread } from './eval.js?v=20270101024846';
+import { render, obj, str, TYPE, Hash } from './objects.js?v=20270101024846';
+import { locate, norm, can } from './fs.js?v=20270101024846';
+import { runCmd, cmdNames, CLEAR } from './cmd.js?v=20270101024846';
+import './cmdlets-core.js?v=20270101024846';
+import './cmdlets-system.js?v=20270101024846';
+import './cmdlets-net.js?v=20270101024846';
+import './cmdlets-ad.js?v=20270101024846';
+import './cmdlets-cloud.js?v=20270101024846';
+import './cmdlets-server.js?v=20270101024846';
+import './exes.js?v=20270101024846';
 
 export { CLEAR };
 export function createShell(user = 'alex') {
