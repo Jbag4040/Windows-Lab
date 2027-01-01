@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 7: Microsoft 365 and Entra ID
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
-import { ADM, csv } from './s1.js?v=20270101215553';
-import { NOW, DOMAIN } from '../sim/world.js?v=20270101215553';
-import { cloudOf, cloudUser } from '../sim/cmdlets-cloud.js?v=20270101215553';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101223709';
+import { ADM, csv } from './s1.js?v=20270101223709';
+import { NOW, DOMAIN } from '../sim/world.js?v=20270101223709';
+import { cloudOf, cloudUser } from '../sim/cmdlets-cloud.js?v=20270101223709';
 const HOUR = 36e5, DAY = 864e5, cu = (v, who) => cloudUser(v.W, who), E3 = 'SPE_E3', tenant = f => ({ W }) => f(cloudOf(W), W), one = (t, sam) => t.users.find(u => u.sam === sam);
 const G = s => `Connect-MgGraph -Scopes ${s.map(x => `'${x}'`).join(', ')} -NoWelcome`, X = 'Connect-ExchangeOnline -ShowBanner:$false';
 export const items = [

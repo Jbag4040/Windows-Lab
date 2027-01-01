@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 7: monitoring and troubleshooting across machines
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
-import { ADM, csv, onM } from './s1.js?v=20270101215553';
-import { NOW, D, F, GB, MB, ev, mkProc, connect, ping } from '../sim/world.js?v=20270101215553';
-import { findSvc, stopSvc, freeOf } from '../sim/ops.js?v=20270101215553';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101223709';
+import { ADM, csv, onM } from './s1.js?v=20270101223709';
+import { NOW, D, F, GB, MB, ev, mkProc, connect, ping } from '../sim/world.js?v=20270101223709';
+import { findSvc, stopSvc, freeOf } from '../sim/ops.js?v=20270101223709';
 const DAY = 864e5, SRV = ['DC01', 'DC02', 'FS01', 'WEB01', 'PRN01', 'HV01'];
 const off = (W, n) => { const h = W.m.HV01.vms.find(v => v.Name === n); h.on = false; W.m[n].up = false; };
 export const items = [
