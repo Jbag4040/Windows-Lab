@@ -8,6 +8,7 @@ import * as t5 from './t5.js?v=20261231094354';
 import * as t6 from './t6.js?v=20261231094354';
 import * as t7 from './t7.js?v=20261231094354';
 import * as tp from './tp.js?v=20261231094354';
+import * as td from './td.js?v=20261231094354';
 import * as s1 from './s1.js?v=20261231094354';
 import * as s2 from './s2.js?v=20261231094354';
 import * as s3 from './s3.js?v=20261231094354';
@@ -18,6 +19,7 @@ import * as s7 from './s7.js?v=20261231094354';
 import * as s8 from './s8.js?v=20261231094354';
 import * as s9 from './s9.js?v=20261231094354';
 import * as s10 from './s10.js?v=20261231094354';
+import * as s11 from './s11.js?v=20261231094354';
 import { level1, level2 } from './p1.js?v=20261231094354';
 import { level3, level4 } from './p2.js?v=20261231094354';
 import { level1b, level2b } from './p3.js?v=20261231094354';
@@ -36,6 +38,7 @@ export const courses = [
     { id: 't6', title: 'Scripting', items: t6.items },
     { id: 't7', title: 'Troubleshooting', items: t7.items },
     { id: 'tp', title: 'Difficult Customers', items: tp.items },
+    { id: 'td', title: 'The Ticket Desk', items: td.items },
     { id: 'tf', title: 'Final Exam and Capstone', items: t7.final },
   ] },
   { id: 'remote', title: 'Remote Administration and Support', chapters: [
@@ -45,6 +48,7 @@ export const courses = [
     { id: 's4', title: 'Network Services', items: s4.items },
     { id: 's5', title: 'Servers and Storage', items: s5.items },
     { id: 's6', title: 'Security', items: s6.items },
+    { id: 's11', title: 'Microsoft 365', items: s11.items },
     { id: 's7', title: 'Monitoring and Diagnosis', items: s7.items },
     { id: 's8', title: 'Automation', items: s8.items },
     { id: 's9', title: 'Virtual Machines and Recovery', items: s9.items },

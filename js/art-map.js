@@ -3,10 +3,14 @@
 // never have the same subject; tests/art.test.mjs checks this.
 export const INK_OF = {
   t1: 'navy', t2: 'indigo', t3: 'wine', t4: 'graphite', tm: 'chart', t5: 'sea', t6: 'pine', t7: 'chart', tp: 'pine', tf: 'navy',
-  s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart',
+  s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart', s11: 'sea', td: 'graphite',
   p1: 'sea', p2: 'indigo', pc: 'pine', p3: 'graphite', p4: 'wine',
 };
 export const PLATE_OF = {
+  // The Ticket Desk
+  'td-anatomy': 'text', 'td-priority': 'sorting', 'td-sort': 'dial', 'td-note': 'print', 'td-write': 'table', 'td-handover': 'passage', 'td-escalate': 'decide', 'td-closing': 'stacks',
+  // Microsoft 365
+  's11-hybrid': 'globe', 's11-connect': 'sessions', 's11-find': 'hexes', 's11-licence': 'table', 's11-mfa': 'tumbler', 's11-signin': 'globe', 's11-mailbox': 'stacks', 's11-trace': 'strands', 's11-forward': 'passage', 's11-rules': 'sorting', 's11-stolen': 'vault', 's11-sc-stolen': 'barrier', 's11-sc-leaver': 'branches', 's11-sc-nolicence': 'treemap', 's11-careful': 'guilloche', 's11-check': 'decide',
   // First Contact
   'r-welcome': 'chart', 'r-company': 'quay', 'r-letters': 'platter', 't1-where': 'consoles', 't1-move': 'tree', 't1-create': 'treemap', 't1-copy': ['flow', { stages: 1 }], 'r-star': 'hexes', 't1-wild': 'sorting', 't1-pipe': ['strands', { n: 3 }], 't1-vars': 'table', 't1-sc-lost': 'contours', 't1-sc-evidence': 'print', 't1-check': 'decide',
   // PowerShell

@@ -9,6 +9,7 @@ import './cmdlets-core.js?v=20261231094354';
 import './cmdlets-system.js?v=20261231094354';
 import './cmdlets-net.js?v=20261231094354';
 import './cmdlets-ad.js?v=20261231094354';
+import './cmdlets-cloud.js?v=20261231094354';
 import './cmdlets-server.js?v=20261231094354';
 import './exes.js?v=20261231094354';
 
