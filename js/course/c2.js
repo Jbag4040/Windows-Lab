@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // A+ Core 2, area 2: security. Objectives 2.1 to 2.11.
-import { L, S, R, Q, K, M, T, O, talk } from './lib.js?v=20270101172807';
-import { DOC, E, CMD, stick } from './c1.js?v=20270101172807';
-import { hash } from '../sim/exes2.js?v=20270101172807';
+import { L, S, R, Q, K, M, T, O, talk } from './lib.js?v=20270101174157';
+import { DOC, E, CMD, stick } from './c1.js?v=20270101174157';
+import { hash } from '../sim/exes2.js?v=20270101174157';
 const ADM = { on: 'ADM01', admin: true, elevated: true }, RUN = 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run', POL = 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer';
 const reg = (m, p) => m.reg.get(p.toLowerCase())?.v ?? {}, setReg = (m, p, n, v) => { const k = p.toLowerCase(); if (!m.reg.has(k)) m.reg.set(k, { path: p, v: {} }); m.reg.get(k).v[n] = v; };
 

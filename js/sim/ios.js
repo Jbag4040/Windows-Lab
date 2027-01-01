@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // The command line of network devices, second part: a router, a core switch, and what Network+ asks of a switch.
 // switchRun in exes2.js asks here first. Nothing of this exists in a lesson until its setup calls addCore(W).
-import { ipn, ips, isIp, same } from './world.js?v=20270101172807';
+import { ipn, ips, isIp, same } from './world.js?v=20270101174157';
 const PL = m => { const n = ipn(m); return n === 0 ? 0 : 32 - Math.log2((~n >>> 0) + 1); }, MASK = l => ips(l ? (~0 << (32 - l)) >>> 0 : 0), net = (ip, l) => ips((ipn(ip) & (l ? (~0 << (32 - l)) >>> 0 : 0)) >>> 0);
 const IFN = [['GigabitEthernet', 'Gi'], ['Loopback', 'Lo'], ['Tunnel', 'Tu'], ['Port-channel', 'Po'], ['Vlan', 'Vl']], long = k => IFN.reduce((s, [l, c]) => s.replace(new RegExp('^' + c + '(?=\\d)'), l), k);
 const short = z => { const m = z.replace(/\s/g, '').match(/^([a-z-]+)([\d/.]+)$/i); if (!m) return null; const f = IFN.find(([l]) => l.toLowerCase().startsWith(m[1].toLowerCase())); return f ? f[1] + m[2] : null; };
