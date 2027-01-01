@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Things that several commands do to a machine: services, processes, event log, restarts, remote access checks.
-import { ev, attach, connect, findMachine, isLocalAdmin, dhcpAsk, NB, GB, nic } from './world.js?v=20270101174157';
-import { total } from './fs.js?v=20270101174157';
+import { ev, attach, connect, findMachine, isLocalAdmin, dhcpAsk, NB, GB, nic } from './world.js?v=20270101202646';
+import { total } from './fs.js?v=20270101202646';
 export const log = (W, m, l, p, id, level, msg, data) => { const e = ev(l, p, id, level, 0, msg, data); e.time = W.clock; m.events.push(e); return e; };
 export const findSvc = (m, n) => m.services.find(s => s.Name.toLowerCase() === String(n).toLowerCase()) ?? m.services.find(s => s.DisplayName.toLowerCase() === String(n).toLowerCase());
 export function startSvc(W, m, s) {

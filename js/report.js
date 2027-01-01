@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // "Something is wrong here": a learner tells the owner about a mistake. It works without an account, and sends only the
 // lesson, the version and what was written. The receiving end is worker/src/reports.js in the repository of Linux Lab.
-import { API } from './account.js?v=20270101174157';
-import { esc } from './text.js?v=20270101174157';
+import { API } from './account.js?v=20270101202646';
+import { esc } from './text.js?v=20270101202646';
 const KINDS = [['wrong', 'Something is not correct'], ['broken', 'Something does not work'], ['unclear', 'I do not understand it'], ['other', 'Something else']];
 export function createReport({ dialog, where, version }) {
   dialog.addEventListener('close', () => { dialog.innerHTML = ''; });
