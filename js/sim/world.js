@@ -2,7 +2,7 @@
 // The simulated company: Harborpine, a small logistics firm with a headquarters, a branch office and one Active Directory
 // domain. Every machine has a disk, accounts, services, processes, an event log, a network card and a firewall, and the
 // machines can reach each other only when address, route, DNS, service and firewall all agree. Lessons break and repair it.
-import { obj } from './objects.js?v=20270101202646';
+import { obj } from './objects.js?v=20270101205332';
 
 export const DOMAIN = 'harborpine.example', NB = 'HARBORPINE', DN = 'DC=harborpine,DC=example';
 const T0 = Date.UTC(2026, 10, 16, 8, 12, 0); // a Monday morning in November
