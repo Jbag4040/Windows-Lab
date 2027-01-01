@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 5: servers, storage, shares, web sites, certificates
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101211132';
-import { ADM, csv, onM } from './s1.js?v=20270101211132';
-import { NOW, D, F, GB, MB, SYS, NB, connect, mkAcl } from '../sim/world.js?v=20270101211132';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101211132';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
+import { ADM, csv, onM } from './s1.js?v=20270101215553';
+import { NOW, D, F, GB, MB, SYS, NB, connect, mkAcl } from '../sim/world.js?v=20270101215553';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101215553';
 const A = 'BUILTIN\\Administrators', shr = v => v.m('FS01').shares;
 const http = 'invoke-webrequest|curl|test-netconnection|invoke-restmethod';
 export const items = [
