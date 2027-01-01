@@ -1,8 +1,8 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 6: scripts
-import { L, S, R, Q, K, has, same } from './lib.js?v=20270101075851';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20270101075851';
-import { F } from '../sim/world.js?v=20270101075851';
+import { L, S, R, Q, K, has, same } from './lib.js?v=20270101172807';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101172807';
+import { F } from '../sim/world.js?v=20270101172807';
 const RS = ({ m }) => { m().userPolicy = 'RemoteSigned'; m().policy = 'RemoteSigned'; };
 const P = { kind: 'ps' }, A = { kind: 'ps', elevated: true };
 const ran = (v, f) => v.log.some(x => x.path && x.path.toLowerCase().endsWith(f.toLowerCase()) && x.ok);

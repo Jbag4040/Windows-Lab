@@ -1,29 +1,30 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20270101075851';
-import { createShell } from './sim/shell.js?v=20270101075851';
-import { createTerminal } from './terminal.js?v=20270101075851';
-import { createEditor } from './editor.js?v=20270101075851';
-import { createScenery } from './scenery.js?v=20270101075851';
-import { initMobile } from './mobile.js?v=20270101075851';
-import { startDemo } from './demo.js?v=20270101075851';
-import { store } from './store.js?v=20270101075851';
-import { html, line, esc, words } from './text.js?v=20270101075851';
-import { netmap } from './netmap.js?v=20270101075851';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101075851';
-import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101075851';
-import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101075851';
-import { ACRONYMS } from './acronyms.js?v=20270101075851';
-import { EXAMS, CHECKED, PREP } from './exams.js?v=20270101075851';
-import { QUESTIONS, story } from './interview.js?v=20270101075851';
-import { createReport } from './report.js?v=20270101075851';
-import { createAccount } from './account.js?v=20270101075851';
-import { accountBox } from './account-ui.js?v=20270101075851';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101075851';
+import { courses } from './course/index.js?v=20270101172807';
+import { createShell } from './sim/shell.js?v=20270101172807';
+import { createTerminal } from './terminal.js?v=20270101172807';
+import { createEditor } from './editor.js?v=20270101172807';
+import { createScenery } from './scenery.js?v=20270101172807';
+import { initMobile } from './mobile.js?v=20270101172807';
+import { startDemo } from './demo.js?v=20270101172807';
+import { store } from './store.js?v=20270101172807';
+import { LANGS, language, locale, setLanguage, firstLanguage, translated, original, t as tr } from './i18n.js?v=20270101172807';
+import { html, line, esc, words } from './text.js?v=20270101172807';
+import { netmap } from './netmap.js?v=20270101172807';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101172807';
+import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101172807';
+import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101172807';
+import { ACRONYMS } from './acronyms.js?v=20270101172807';
+import { EXAMS, CHECKED, PREP } from './exams.js?v=20270101172807';
+import { QUESTIONS, story } from './interview.js?v=20270101172807';
+import { createReport } from './report.js?v=20270101172807';
+import { createAccount } from './account.js?v=20270101172807';
+import { accountBox } from './account-ui.js?v=20270101172807';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101172807';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
 const SUB = { basics: 'Part 1. Files, objects, users, services, networking, scripts, customer service and the work at a ticket desk, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, Microsoft 365, automation, and one night on call.', aplus: 'For everybody who wants the certificate. All 36 objectives of CompTIA A+ Core 2 (220-1202): what the first two parts do not teach, from macOS to fire safety, with matching tasks, and a practice exam with a clock.', netplus: 'The next step after A+. All 25 objectives of CompTIA Network+ (N10-009), with a router and switches that you configure yourself: subnets, routes, VLANs, spanning tree, access lists, and faults to find. With a practice exam and a clock.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, it is a pass or a fail, and then you close the ticket in writing.' };
-const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation', match: 'Matching task' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
+const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation', match: 'Matching task' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(original(it).title)) ? 'Exam' : KIND[it.kind];
 const LETTER = { deny: 'Access is denied.', denied: 'Access is denied. An elevated window could save here.', path: 'The folder does not exist.', isdir: 'This is a folder.' };
 
 let shell = null, open = null, solved = false, hint = 0, quiz = null, match = null, ticking = 0, verdict = null, spoiled = false, chat = null, rev = null;
@@ -60,7 +61,7 @@ function reviewEnd() {
   const out = rev?.out ?? [], n = waiting().length, rows = lessonsDone().map(x => store.review()[x.item.id]?.[1] ?? today(store.when(x.item.id)) + 1).sort((a, b) => a - b), nextDay = rows.find(d => d > today()); rev = null; open = null; page('Daily review');
   $('record').innerHTML = `<article class="work emp"><p class="rlab">Daily review</p><h1>${out.length ? out.every(x => x[1]) ? 'All of it, from your own head.' : 'Done for today.' : n ? 'Ready when you are.' : 'Nothing is due today.'}</h1>
   ${out.length ? `<ul class="rvlist">${out.map(([id, ok]) => `<li class="${ok ? 'ok' : 'no'}"><a href="#/${id}">${esc(index.get(id).item.title)}</a><span>${ok ? `back in ${store.review()[id][1] - today()} days` : 'with help, back tomorrow'}</span></li>`).join('')}</ul>` : ''}
-  <p>${n ? `${n} more ${n === 1 ? 'lesson is' : 'lessons are'} waiting. They will not run away.` : nextDay ? `The next lesson comes back on ${new Date(nextDay * DAY).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}.` : 'Solve your first lesson, and it will come back here tomorrow.'}</p>
+  <p>${n ? `${n} more ${n === 1 ? 'lesson is' : 'lessons are'} waiting. They will not run away.` : nextDay ? `The next lesson comes back on ${new Date(nextDay * DAY).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}.` : 'Solve your first lesson, and it will come back here tomorrow.'}</p>
   <p class="ebtn">${n ? `<button type="button" class="btn${out.length ? '' : ' primary'}" id="more">${out.length ? 'Five more' : 'Begin'}</button>` : ''}<a class="btn primary" href="#/">To the start page</a></p>
   <section><h2>Why lessons come back</h2><p>A command that you have used once is gone after a few days. One that you had to dig out of your memory several times, with growing breaks in between, stays. That is one of the best-proven findings about learning. So every lesson comes back after ${STEPS.slice(0, -1).join(', ')} and ${STEPS.at(-1)} days, as long as you solve it without help. If you need help, it comes back the next day, and that is not a failure. It is the point.</p></section></article>`;
   $('more')?.addEventListener('click', () => { rev = null; review(); });
@@ -87,6 +88,7 @@ function start() {
   shell = createShell(me()); shell.editor = f => edit({ ...f, save: t => { const e = f.save(t); return e ? LETTER[e] ?? 'The file could not be saved.' : null; } }); shell.reset(open.item.start); chat = open.item.talk ? newChat(open.item) : null; shell.view.talk = chat; term.open(shell);
   const s = shell.view.s; term.print(`${s.m.name}, ${s.m.role || s.m.os.replace('Microsoft ', '')}, signed in as ${s.who}${s.elevated ? ', elevated' : ''}`, 'info');
 }
+const still = it => translated(it.id) ? '' : '<p class="still">This lesson is still in English. The translation is in progress.</p>';
 const meta = () => { const { chapter, item, course } = open, i = chapter.items.indexOf(item); return `<p class="pmeta"><span>${chapter.n ? `${course.id === 'practice' ? 'Level' : 'Chapter'} ${chapter.n}: ` : ''}${esc(chapter.title)}</span><span>${kindOf(item)} ${chapter.items.length > 1 ? `, ${i + 1} of ${chapter.items.length}` : ''}</span>${item.obj ? `<span>Objective ${item.obj}</span>` : ''}${store.done(item.id) ? `<span class="isdone">${item.kind === 'practice' ? 'Passed' : 'Done'}</span>` : ''}</p>`.replace(' ,', ','); };
 const stepText = s => typeof s === 'object' && 'say' in s ? chat ? `<p class="stepnote">Say: ${line(own(chat.steps[s.say[0]].opts[s.say[1]].t))}</p>` : '' : typeof s === 'string' ? `<pre class="cmdline">${words(own(s))}</pre>` : `<p class="stepnote">Open the editor and write this file:</p><pre class="cmdline">notepad ${esc(own(s.edit))}</pre><pre class="file">${esc(own(s.text))}</pre>`;
 function hints(it) {
@@ -104,7 +106,7 @@ function paintReview(it) {
   $('peek')?.addEventListener('click', () => { rev.peek = true; paint(); }); $('rvnext').onclick = () => { if (!solved) { store.plan(it.id, [0, today() + 1]); rev.out.push([it.id, false]); } rev.i++; review(); }; tie(); mini(); tieWrong();
 }
 function paint() {
-  const it = open.item, was = store.done(it.id); if (rev) return paintReview(it); setTimeout(tieWrong, 0); if (it.kind === 'practice') { $('lesson').innerHTML = meta() + `<h1>${esc(it.title)}</h1>` + practice(it) + pager() + wrong(); tiePractice(); mini(); return; } let h = meta() + `<h1>${esc(it.title)}</h1>`;
+  const it = open.item, was = store.done(it.id); if (rev) return paintReview(it); setTimeout(tieWrong, 0); if (it.kind === 'practice') { $('lesson').innerHTML = meta() + `<h1>${esc(it.title)}</h1>` + still(it) + practice(it) + pager() + wrong(); tiePractice(); mini(); return; } let h = meta() + `<h1>${esc(it.title)}</h1>` + still(it);
   if (it.body) h += html(own(it.body)); if (chat) h += chatHtml(it.kind === 'talk'); if (it.kind === 'talk') h += (solved ? `<div class="solved" id="solved"><h2>Well said</h2><p>${line(own(it.key))}</p></div>${html(own(it.after))}` : '') + (chat.picks.length ? '<p class="again"><button type="button" id="retalk">Begin the conversation again</button></p>' : '');
   if (it.kind === 'match') h += matchHtml(it); if (it.kind === 'quiz') h += quizHtml();
   if (it.anatomy) h += `<div class="anatomy"><h2>Anatomy</h2><dl>${it.anatomy.map(([a, b]) => `<div><dt>${words(own(a))}</dt><dd>${line(own(b))}</dd></div>`).join('')}</dl></div>`;
@@ -160,7 +162,7 @@ function tiePractice() {
 }
 function handIn() {
   if (!isTicket(open.item) || spoiled) return; const it = open.item, L = shell.view.history; verdict = it.expect.map(e => safe(() => e.check(shell.view))); const pass = verdict.every(Boolean), n = verdict.filter(x => !x).length;
-  if (pass) { store.keep(it.id, L); complete(it.id); } term.print(pass ? 'PASS. The ticket is closed.' : `FAIL. ${n} of ${verdict.length} expectations ${n === 1 ? 'is' : 'are'} not met yet. The network is as you left it.`, pass ? 'good' : 'warn'); paint(); live(pass ? 'Pass.' : `Fail. ${n} expectations are not met.`);
+  if (pass) { store.keep(it.id, L); complete(it.id); } term.print(tr(pass ? 'PASS. The ticket is closed.' : `FAIL. ${n} of ${verdict.length} expectations ${n === 1 ? 'is' : 'are'} not met yet. The network is as you left it.`), pass ? 'good' : 'warn'); paint(); live(pass ? 'Pass.' : `Fail. ${n} expectations are not met.`);
   if (mobile.phone()) mobile.lesson(); const v = $('verdict'); v.scrollIntoView({ block: mobile.phone() ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (!mobile.phone()) v.focus({ preventScroll: true });
 }
 function goals() { const it = open.item, ok = it.goals.map(g => solved || safe(() => g.check(shell.view))); $('task').querySelectorAll('li').forEach((li, i) => { li.className = ok[i] ? 'ok' : ''; const t = line(own(it.goals[i].text)) + (ok[i] ? '<span class="sr"> (reached)</span>' : ''); if (li.innerHTML !== t) li.innerHTML = t; }); return ok; }
@@ -168,7 +170,7 @@ const safe = f => { try { return !!f(); } catch (e) { console.warn(e); return fa
 function mini() { const it = open.item; $('handbar').hidden = !isTicket(it) || spoiled || !!verdict?.every(Boolean); if (!lab(it)) return mobile.sync(null); if (isTicket(it)) return mobile.sync(`<b>${esc(it.title)}</b> ${it.expect.map((e, i) => `${i + 1}. ${line(own(e.text))}`).join(' ')}`); if (solved) return mobile.sync(`<b>Done.</b> ${line(own(it.key))}`); if (it.task) return mobile.sync(`<b>Task</b> ${line(own(it.task))}`); const i = it.goals.findIndex(g => !safe(() => g.check(shell.view))); mobile.sync(`<b>Goal ${i + 1} of ${it.goals.length}</b> ${line(own(it.goals[Math.max(0, i)].text))}`); }
 function check() {
   if (!open || !lab(open.item) || solved || isTicket(open.item)) return; const it = open.item, ok = it.goals ? goals().every(Boolean) : safe(() => it.check(shell.view));
-  if (ok) { solved = true; if (rev) { store.plan(it.id, plan(store.review()[it.id], today(), !rev.peek)); rev.out.push([it.id, !rev.peek]); } else complete(it.id); term.print(`${it.kind === 'scenario' ? 'Case closed.' : 'Task complete.'} ${own(it.key).replace(/[`*]/g, '')}`, 'good'); paint(); live(`${it.title}: done.`); const s = $('solved'), r = s.getBoundingClientRect(); if (!mobile.phone() && (r.bottom > innerHeight || r.top < 0)) s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); mobile.solved(); } else mini();
+  if (ok) { solved = true; if (rev) { store.plan(it.id, plan(store.review()[it.id], today(), !rev.peek)); rev.out.push([it.id, !rev.peek]); } else complete(it.id); term.print(`${tr(it.kind === 'scenario' ? 'Case closed.' : 'Task complete.')} ${own(it.key).replace(/[`*]/g, '')}`, 'good'); paint(); live(`${it.title}: done.`); const s = $('solved'), r = s.getBoundingClientRect(); if (!mobile.phone() && (r.bottom > innerHeight || r.top < 0)) s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); mobile.solved(); } else mini();
 }
 function tie() {
   const it = open.item; $('hint')?.addEventListener('click', () => { hint++; const y = scrollY; paint(); scrollTo({ top: y }); }); $('restart')?.addEventListener('click', () => { solved = false; start(); paint(); if (!mobile.phone()) term.focus(); live('The network is reset.'); });
@@ -242,7 +244,7 @@ function guide(tab) {
 function record(id) {
   if (id === 'work') return workRecord(); if (id === 'sample') return sampleRecord();
   const c = courses.find(x => x.id === id); if (!c || id === 'practice' || !full(id)) return go(''); show('record'); scenery.home(); document.title = 'Completion record · Windows Lab'; const L = flat[id], when = Math.max(...L.map(x => store.when(x.item.id) ?? 0)), ex = L.filter(x => x.item.kind === 'quiz').map(x => store.best(x.item.id)), n = k => L.filter(x => x.item.kind === k).length;
-  $('record').innerHTML = `<div class="paper"><div class="rart" aria-hidden="true"></div><p class="rlab">Windows Lab</p><h1>${esc(store.name || 'Alex')}</h1><p class="rwhat">has completed <strong>${esc(c.title)}</strong></p><p class="rlist">${c.chapters.map(k => esc(k.title)).join(', ')}</p><p class="rnum">${n('lesson')} lessons and ${n('scenario')} scenarios solved, ${Math.round(ex.reduce((a, b) => a + b, 0) / ex.length)} percent on average in ${ex.length} checks and exams</p><p class="rdate">${new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p><p class="rnote">A personal record of a self-paced course. It is not an accredited certificate.</p></div><p class="backto"><a class="btn" href="#/">To the start page</a></p>`;
+  $('record').innerHTML = `<div class="paper"><div class="rart" aria-hidden="true"></div><p class="rlab">Windows Lab</p><h1>${esc(store.name || 'Alex')}</h1><p class="rwhat">has completed <strong>${esc(c.title)}</strong></p><p class="rlist">${c.chapters.map(k => esc(k.title)).join(', ')}</p><p class="rnum">${n('lesson')} lessons and ${n('scenario')} scenarios solved, ${Math.round(ex.reduce((a, b) => a + b, 0) / ex.length)} percent on average in ${ex.length} checks and exams</p><p class="rdate">${new Date(when).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })}</p><p class="rnote">A personal record of a self-paced course. It is not an accredited certificate.</p></div><p class="backto"><a class="btn" href="#/">To the start page</a></p>`;
   $('record').querySelector('.rart').append(scenery.record(id, 1300, 860));
 }
 
@@ -285,7 +287,9 @@ function show(id) { for (const k of ['home', 'app', 'guide', 'record']) $(k).hid
 $('handbar').querySelector('button').onclick = () => handIn();
 const go = h => { location.hash = '#/' + h; };
 function route() { let h = location.hash.replace(/^#\/?/, ''); try { h = decodeURIComponent(h); } catch { h = ''; } const [a, b] = h.split('/'); if (a === 'guide') { guide(b ?? 'network'); scrollTo({ top: 0 }); } else if (a === 'record') { record(b); scrollTo({ top: 0 }); } else if (a === 'review') { review(); } else if (a === 'interview') { interview(); scrollTo({ top: 0 }); } else if (a === 'exams') { exams(); scrollTo({ top: 0 }); } else if (a === 'employers') { employers(); scrollTo({ top: 0 }); } else if (a === 'shared') { sharedRecord(b); scrollTo({ top: 0 }); } else if (index.has(a)) lesson(index.get(a)); else { home(); scrollTo({ top: 0 }); } }
-addEventListener('hashchange', route);
+// The pages whose long texts exist only in English so far say so
+const englishPage = () => { const [a, b] = location.hash.replace(/^#\/?/, '').split('/'), box = a === 'guide' ? $('guide').querySelector('.gbody') : ['interview', 'exams', 'employers', 'record', 'shared'].includes(a) ? $('record').firstElementChild : null; if (language() !== 'en' && box && !['network', 'ideas', undefined].includes(a === 'guide' ? b : 'x')) box.insertAdjacentHTML('afterbegin', '<p class="still">This page is still in English. The translation is in progress.</p>'); };
+addEventListener('hashchange', () => { route(); englishPage(); });
 
 // ---------------------------------------------------------------- reports and the account
 const VERSION = new URL(import.meta.url).searchParams.get('v') ?? 'local', report = createReport({ dialog: $('repdlg'), version: VERSION, where: () => $('app').hidden || !open ? { id: location.hash.slice(2, 60) || 'start', title: document.querySelector('main:not([hidden]) h1')?.textContent ?? '' } : { id: open.item.id, title: open.item.title } });
@@ -299,4 +303,14 @@ $('codecopy').onclick = async () => { $('code').value = store.export(); $('code'
 $('codeload').onclick = () => { if (store.import($('code').value)) { msg('Loaded. Your progress is here now.'); open = null; route(); } else msg('This is not a progress code. Paste the whole text.'); };
 $('wipe').onclick = () => { if ($('wipe').dataset.sure !== '1') { $('wipe').dataset.sure = '1'; $('wipe').textContent = 'Yes, delete everything'; return; } store.reset(); delete $('wipe').dataset.sure; $('wipe').textContent = 'Delete my progress'; msg('Your progress was deleted.'); $('code').value = store.export(); open = null; if (location.hash.length > 2) go(''); else route(); };
 
-route(); account.sync(); startDemo(document.querySelector('.demo'), () => !$('home').hidden && !document.hidden);
+// ---------------------------------------------------------------- languages
+// The simulated machines stay as they are. Questions and matching tasks begin again, because their answers are words.
+function inLanguage() {
+  const it = open?.item, name = LANGS.find(l => l[0] === language())[1]; $('lang').value = language(); $('langname').textContent = name; $('langcode').textContent = language().toUpperCase(); for (const b of $('langchips').children) b.setAttribute('aria-pressed', String(b.dataset.l === language())); acbox.draw();
+  if (!it || $('app').hidden) { route(); return englishPage(); } if (it.kind === 'quiz' && !quiz?.over) quiz = draw(it); if (it.kind === 'match') match = newMatch(it); if (chat) { chat = { ...it.talk, picks: chat.picks, order: chat.order }; if (shell) shell.view.talk = chat; } const y = scrollY; outline(); document.title = `${it.title} · Windows Lab`; paint(); clock(); scrollTo({ top: y });
+}
+const speak = async (c, keep) => { $('lang').disabled = true; const ok = await setLanguage(c, courses, keep); $('lang').disabled = false; if (ok) inLanguage(); else { $('lang').value = language(); live('The language could not be loaded. Please try again.'); } };
+$('lang').replaceChildren(...LANGS.map(([c, n]) => Object.assign(document.createElement('option'), { value: c, textContent: n }))); $('lang').onchange = () => speak($('lang').value);
+$('langchips').replaceChildren(...LANGS.map(([c, n]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: n, lang: c }); b.dataset.l = c; b.onclick = () => speak(c); return b; }));
+
+await speak(firstLanguage(), false); if (!$('langcode').textContent) inLanguage(); account.sync(); startDemo(document.querySelector('.demo'), () => !$('home').hidden && !document.hidden);

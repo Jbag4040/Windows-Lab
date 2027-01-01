@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Paths and files. Handles C:\..., relative paths, ~, UNC paths (\\FS01\Finance) and mapped drives, and answers whether
 // the current account may read or change what a path points to.
-import { D, F, allowed, findMachine, connect, idsOf, LEVEL, aclOf, isLocalAdmin } from './world.js?v=20270101075851';
+import { D, F, allowed, findMachine, connect, idsOf, LEVEL, aclOf, isLocalAdmin } from './world.js?v=20270101172807';
 export const size = n => n.t === 'f' ? n.size ?? n.d.length : 0;
 export const child = (n, k) => { if (!n?.c) return undefined; const l = k.toLowerCase(); for (const x of Object.keys(n.c)) if (x.toLowerCase() === l) return x; return undefined; };
 export function norm(s, p) {

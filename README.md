@@ -45,6 +45,10 @@ Opening `index.html` directly from the disk does not work, because browsers do n
 
 A lesson is an object with a text, a task, a reference solution and a check. The check looks at the simulated network and not at the typed text, so every way that works is accepted. A conversation is a list of steps with three answers each: good, acceptable, or harmful.
 
+## Languages
+
+The interface is in the seven languages of Linux Lab: English, Spanish, Thai, Japanese, Chinese, German and Latin. The button with the globe changes them. English is the source (`js/course/`); `js/i18n/ui-xx.js` has the interface and all titles, `js/i18n/xx/CHAPTER.js` one chapter. A chapter that is in the list `CHAPTERS` of `js/i18n.js` must exist in all languages; the others are shown in English with a note. What a terminal prints stays English, as on a real server. `scripts/translate.mjs` shows a chapter for translating, and turns the result into the file. `tests/i18n.mjs` compares code, numbers and structure with English. The translations have not been read by native speakers yet.
+
 ## Tests
 
 `npm test` replays the reference solution of every lesson and scenario (each must start unsolved and must be solved by its own solution), tries about 145 other correct answers and 40 wrong ones, works on the tickets in 80 other good ways (which must pass) and in 114 tempting wrong ways (which must fail), looks for every subject of the objectives of A+ Core 2 (36) and Network+ (25) in the texts (`tests/exams.mjs`), compares the simulation with about 130 facts about PowerShell and cmd, checks that every lesson has its own artwork and that the colors are readable, and types thousands of random lines to find crashes. `node tests/run.mjs s4-vlan` shows the full session of one lesson.
