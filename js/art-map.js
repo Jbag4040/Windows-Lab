@@ -5,8 +5,21 @@ export const INK_OF = {
   t1: 'navy', t2: 'indigo', t3: 'wine', t4: 'graphite', tm: 'chart', t5: 'sea', t6: 'pine', t7: 'chart', tp: 'pine', tf: 'navy',
   s1: 'navy', s2: 'sea', s3: 'wine', s4: 'indigo', s5: 'graphite', s6: 'wine', s7: 'pine', s8: 'graphite', s9: 'indigo', s10: 'chart', s11: 'sea', td: 'graphite',
   p1: 'sea', p2: 'indigo', pc: 'pine', p3: 'graphite', p4: 'wine',
+  a1: 'navy', a2: 'graphite', a3: 'sea', a4: 'wine', a5: 'chart', a6: 'indigo', a7: 'graphite', a8: 'pine', a9: 'chart', a10: 'sea', ax: 'navy',
 };
 export const PLATE_OF = {
+  // The A+ course
+  'a-os': 'tree', 'a-os-match': 'sorting', 'a-stick': 'platter', 'a-install': 'flow', 'a-diskpart': 'treemap', 'a-editions': 'hexes', 'a-ready': 'bits', 'a-apps': 'stacks', 'a1-check': 'decide',
+  'a-tools': 'consoles', 'a-tools-match': 'chords', 'a-commands': 'text', 'a-netuse': 'graph', 'a-settings': 'table', 'a-power': 'waves', 'a-network': 'hilbert', 'a-public': 'barrier', 'a2-check': 'dial',
+  'a-mac': 'orbits', 'a-mac-match': 'strands', 'a-linux': 'branches', 'a-linux-match': 'sorting', 'a-cloud': 'globe', 'a3-check': 'contours',
+  'a-locks': 'passage', 'a-factor-match': 'guilloche', 'a-winsec': 'bits', 'a-homefolder': 'tree', 'a-efs': 'print', 'a-wifi': 'waves', 'a-airlock': 'globe', 'a-harden': 'barrier', 'a-hours': 'dial', 'a-sc-harden': 'fault', 'a4-check': 'decide',
+  'a-malware': 'graph', 'a-tricks': 'strands', 'a-tricks-match': 'chords', 'a-tensteps': 'flow', 'a-ten-order': 'schedule', 'a-sc-coupons': 'traces', 'a5-check': 'hexes',
+  'a-phones': 'orbits', 'a-t-lostphone': 'contours', 'a-destroy': 'platter', 'a-destroy-match': 'treemap', 'a-wipe': 'curves', 'a-router': 'passage', 'a-router-match': 'stacks', 'a-browser': 'table', 'a-hash': 'guilloche', 'a-proxy': 'barrier', 'a6-check': 'decide',
+  'a-winfail': 'fault', 'a-winfail-match': 'sorting', 'a-sc-safeboot': 'consoles', 'a-mobilefail': 'waves', 'a-mobilesec': 'traces', 'a7-check': 'dial', 'a-pcsec': 'print', 'a-pcsec-match': 'chords', 'a-notify': 'graph', 'a7-check2': 'contours',
+  'a-records': 'table', 'a-records-match': 'strands', 'a-change': 'passage', 'a-changeplan': 'text', 'a-backup': 'stacks', 'a-backup-match': 'schedule', 'a8-check': 'decide',
+  'a-safety': 'fault', 'a-climate': 'contours', 'a-climate-match': 'hexes', 'a-law': 'guilloche', 'a-volatile-order': 'curves', 'a-t-evidence': 'print', 'a9-check': 'dial',
+  'a-manners': 'chords', 'a-scripts': 'text', 'a-scripts-match': 'sorting', 'a-remote': 'sessions', 'a-ai': 'orbits', 'a-t-ai': 'branches', 'a10-check': 'decide',
+  'a-plan': 'chart', 'a-exam': 'dial',
   // The Ticket Desk
   'td-anatomy': 'text', 'td-priority': 'sorting', 'td-sort': 'dial', 'td-note': 'print', 'td-write': 'table', 'td-handover': 'passage', 'td-escalate': 'decide', 'td-closing': 'stacks',
   // Microsoft 365

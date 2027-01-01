@@ -1,31 +1,32 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20270101035416';
-import { createShell } from './sim/shell.js?v=20270101035416';
-import { createTerminal } from './terminal.js?v=20270101035416';
-import { createEditor } from './editor.js?v=20270101035416';
-import { createScenery } from './scenery.js?v=20270101035416';
-import { initMobile } from './mobile.js?v=20270101035416';
-import { startDemo } from './demo.js?v=20270101035416';
-import { store } from './store.js?v=20270101035416';
-import { html, line, esc, words } from './text.js?v=20270101035416';
-import { netmap } from './netmap.js?v=20270101035416';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101035416';
-import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101035416';
-import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101035416';
-import { EXAMS, CHECKED } from './exams.js?v=20270101035416';
-import { QUESTIONS, story } from './interview.js?v=20270101035416';
-import { createReport } from './report.js?v=20270101035416';
-import { createAccount } from './account.js?v=20270101035416';
-import { accountBox } from './account-ui.js?v=20270101035416';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101035416';
+import { courses } from './course/index.js?v=20270101071918';
+import { createShell } from './sim/shell.js?v=20270101071918';
+import { createTerminal } from './terminal.js?v=20270101071918';
+import { createEditor } from './editor.js?v=20270101071918';
+import { createScenery } from './scenery.js?v=20270101071918';
+import { initMobile } from './mobile.js?v=20270101071918';
+import { startDemo } from './demo.js?v=20270101071918';
+import { store } from './store.js?v=20270101071918';
+import { html, line, esc, words } from './text.js?v=20270101071918';
+import { netmap } from './netmap.js?v=20270101071918';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101071918';
+import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101071918';
+import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101071918';
+import { ACRONYMS } from './acronyms.js?v=20270101071918';
+import { EXAMS, CHECKED, OBJECTIVES } from './exams.js?v=20270101071918';
+import { QUESTIONS, story } from './interview.js?v=20270101071918';
+import { createReport } from './report.js?v=20270101071918';
+import { createAccount } from './account.js?v=20270101071918';
+import { accountBox } from './account-ui.js?v=20270101071918';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101071918';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
-const SUB = { basics: 'Part 1. Files, objects, users, services, networking, scripts, customer service and the work at a ticket desk, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, Microsoft 365, automation, and one night on call.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, it is a pass or a fail, and then you close the ticket in writing.' };
-const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
+const SUB = { basics: 'Part 1. Files, objects, users, services, networking, scripts, customer service and the work at a ticket desk, from the first command to your own diagnosis.', remote: 'Part 2. Run a network that you never touch: sessions, Active Directory, DNS and DHCP, servers, security, Microsoft 365, automation, and one night on call.', aplus: 'For everybody who wants the certificate. All 36 objectives of CompTIA A+ Core 2 (220-1202): what the first two parts do not teach, from macOS to fire safety, with matching tasks, and a practice exam with a clock.', practice: 'A hundred tickets, as administrators know them from real life, from a locked account to a company without names, with customers who are not always at their best. Nobody tells you the commands. You hand in your work, it is a pass or a fail, and then you close the ticket in writing.' };
+const KIND = { reading: 'Reading', lesson: 'Lesson', scenario: 'Scenario', quiz: 'Knowledge check', practice: 'Ticket', talk: 'Conversation', match: 'Matching task' }, kindOf = it => it.kind === 'quiz' && (it.draw || /exam/i.test(it.title)) ? 'Exam' : KIND[it.kind];
 const LETTER = { deny: 'Access is denied.', denied: 'Access is denied. An elevated window could save here.', path: 'The folder does not exist.', isdir: 'This is a folder.' };
 
-let shell = null, open = null, solved = false, hint = 0, quiz = null, verdict = null, spoiled = false, chat = null, rev = null;
+let shell = null, open = null, solved = false, hint = 0, quiz = null, match = null, ticking = 0, verdict = null, spoiled = false, chat = null, rev = null;
 const me = () => store.user, own = t => String(t ?? '').replaceAll('{user}', me()), live = t => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 60); };
 const scenery = createScenery({ backdrop: $('scene'), plate: $('plate') }), mobile = initMobile();
 const edit = createEditor({ root: $('editor'), onSave: () => check(), onClose: () => { term.prompt(); if (!mobile.phone()) term.focus(); } });
@@ -42,8 +43,8 @@ function home() {
   show('home'); scenery.home(); $('progwrap').hidden = true; document.title = 'Windows Lab';
   $('name').value = store.name; const acc = () => { $('account').textContent = `Your account in the lab: HARBORPINE\\${me()}`; }; acc(); $('name').oninput = () => { store.name = $('name').value; open = null; acc(); }; $('who').onsubmit = e => { e.preventDefault(); $('name').blur(); };
   reviewLine(); $('courses').replaceChildren(...courses.map(c => {
-    const n = count(c.id), at = store.last(c.id), next = index.get(at)?.item.id ?? flat[c.id][0].item.id, a = document.createElement('article'); a.className = c.id === 'practice' ? 'course wide' : 'course';
-    a.innerHTML = `<a class="cardlink" href="#/${next}"><span class="art"></span><span class="ctext"><span class="cname">${esc(c.title)}</span><span class="csub">${esc(SUB[c.id])}</span><span class="cstate">${n ? `<span class="bar"><i style="width:${100 * n / total(c.id)}%"></i></span><span>${n} of ${total(c.id)} ${c.id === 'practice' ? 'passed' : 'done'}</span>` : `<span>${c.id === 'practice' ? `${total(c.id)} tickets in five levels` : `${flat[c.id].filter(x => x.item.kind === 'lesson').length} lessons, ${flat[c.id].filter(x => x.item.kind === 'scenario').length} scenarios, ${flat[c.id].filter(x => x.item.kind === 'reading').length} readings`}</span>`}</span><span class="cgo">${n ? `Continue: ${esc(index.get(next).item.title)}` : 'Start'}</span></span></a>${c.id === 'practice' ? n ? '<a class="recordlink" href="#/record/work">Your work record, to show to an employer</a>' : '' : full(c.id) ? `<a class="recordlink" href="#/record/${c.id}">Your completion record</a>` : ''}`;
+    const n = count(c.id), at = store.last(c.id), next = index.get(at)?.item.id ?? flat[c.id][0].item.id, a = document.createElement('article'); a.className = c.id === 'practice' || c.id === 'aplus' ? 'course wide' : 'course';
+    a.innerHTML = `<a class="cardlink" href="#/${next}"><span class="art"></span><span class="ctext"><span class="cname">${esc(c.title)}</span><span class="csub">${esc(SUB[c.id])}</span><span class="cstate">${n ? `<span class="bar"><i style="width:${100 * n / total(c.id)}%"></i></span><span>${n} of ${total(c.id)} ${c.id === 'practice' ? 'passed' : 'done'}</span>` : `<span>${c.id === 'practice' ? `${total(c.id)} tickets in five levels` : `${c.id === 'aplus' ? `${flat[c.id].filter(x => x.item.kind === 'reading').length} readings, ${flat[c.id].filter(x => lab(x.item)).length} hands-on lessons, ${flat[c.id].filter(x => x.item.kind === 'match').length} matching tasks, ${flat[c.id].reduce((n, x) => n + (x.item.questions?.length ?? 0), 0)} questions` : `${flat[c.id].filter(x => x.item.kind === 'lesson').length} lessons, ${flat[c.id].filter(x => x.item.kind === 'scenario').length} scenarios, ${flat[c.id].filter(x => x.item.kind === 'reading').length} readings`}`}</span>`}</span><span class="cgo">${n ? `Continue: ${esc(index.get(next).item.title)}` : 'Start'}</span></span></a>${c.id === 'practice' ? n ? '<a class="recordlink" href="#/record/work">Your work record, to show to an employer</a>' : '' : full(c.id) ? `<a class="recordlink" href="#/record/${c.id}">Your completion record</a>` : ''}`;
     a.querySelector('.art').append(scenery.courseThumb(c.id)); return a;
   }));
 }
@@ -71,7 +72,7 @@ function outline() {
   $('nav').replaceChildren(...c.chapters.map(k => {
     const d = document.createElement('details'), n = k.items.filter(i => store.done(i.id)).length, cur = k === open.chapter; d.className = 'chap' + (cur ? ' cur' : ''); d.dataset.id = k.id; d.open = cur || (shut.get(k.id) ?? false);
     const s = document.createElement('summary'); s.append(scenery.chapterThumb(k)); s.insertAdjacentHTML('beforeend', `<span class="chtext">${k.n ? `<span class="chn">${lv ? 'Level ' : ''}${k.n}</span> ` : ''}${esc(k.title)}</span><span class="chcount">${n}/${k.items.length}</span><span class="bar chbar" aria-hidden="true"><i style="width:${100 * n / k.items.length}%"></i></span>`); d.append(s);
-    d.insertAdjacentHTML('beforeend', k.items.map(i => `<a href="#/${i.id}" class="${{ reading: 'rd', scenario: 'sc', quiz: 'ex', lesson: 'ls', practice: 'pt', talk: 'tk2' }[i.kind]}${store.done(i.id) ? ' done' : ''}"${i === open.item ? ' aria-current="page"' : ''}>${esc(i.title)}${store.done(i.id) ? `<span class="sr">, ${lv ? 'passed' : 'done'}</span>` : ''}</a>`).join('')); return d;
+    d.insertAdjacentHTML('beforeend', k.items.map(i => `<a href="#/${i.id}" class="${{ reading: 'rd', scenario: 'sc', quiz: 'ex', lesson: 'ls', practice: 'pt', talk: 'tk2', match: 'sc' }[i.kind]}${store.done(i.id) ? ' done' : ''}"${i === open.item ? ' aria-current="page"' : ''}>${esc(i.title)}${store.done(i.id) ? `<span class="sr">, ${lv ? 'passed' : 'done'}</span>` : ''}</a>`).join('')); return d;
   }));
 }
 
@@ -79,14 +80,14 @@ function outline() {
 function lesson(x, back = false) {
   const fresh = back || !!rev || !(open?.item === x.item && shell); if (back) rev.peek = false; else { rev = null; store.visit(x.course.id, x.item.id); } open = x; show('app'); scenery.lesson(x.chapter, x.item); bar(x.course.id); outline(); document.title = `${x.item.title} · Windows Lab`;
   $('main').classList.toggle('solo', !lab(x.item)); $('mtabs').classList.toggle('solo', !lab(x.item));
-  if (fresh) { chat = null; solved = false; hint = 0; quiz = null; verdict = null; spoiled = false; if (lab(x.item)) start(); if (x.item.kind === 'talk') chat = newChat(x.item); if (x.item.kind === 'quiz') quiz = draw(x.item); }
-  paint(); mobile.lesson(); scrollTo({ top: 0 }); $('side').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); if (lab(x.item) && !mobile.phone()) term.focus();
+  if (fresh) { chat = null; solved = false; hint = 0; quiz = null; verdict = null; spoiled = false; if (lab(x.item)) start(); if (x.item.kind === 'talk') chat = newChat(x.item); if (x.item.kind === 'quiz') quiz = draw(x.item); match = x.item.kind === 'match' ? newMatch(x.item) : null; }
+  paint(); clock(); mobile.lesson(); scrollTo({ top: 0 }); $('side').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); if (lab(x.item) && !mobile.phone()) term.focus();
 }
 function start() {
   shell = createShell(me()); shell.editor = f => edit({ ...f, save: t => { const e = f.save(t); return e ? LETTER[e] ?? 'The file could not be saved.' : null; } }); shell.reset(open.item.start); chat = open.item.talk ? newChat(open.item) : null; shell.view.talk = chat; term.open(shell);
   const s = shell.view.s; term.print(`${s.m.name}, ${s.m.role || s.m.os.replace('Microsoft ', '')}, signed in as ${s.who}${s.elevated ? ', elevated' : ''}`, 'info');
 }
-const meta = () => { const { chapter, item, course } = open, i = chapter.items.indexOf(item); return `<p class="pmeta"><span>${chapter.n ? `${course.id === 'practice' ? 'Level' : 'Chapter'} ${chapter.n}: ` : ''}${esc(chapter.title)}</span><span>${kindOf(item)} ${chapter.items.length > 1 ? `, ${i + 1} of ${chapter.items.length}` : ''}</span>${store.done(item.id) ? `<span class="isdone">${item.kind === 'practice' ? 'Passed' : 'Done'}</span>` : ''}</p>`.replace(' ,', ','); };
+const meta = () => { const { chapter, item, course } = open, i = chapter.items.indexOf(item); return `<p class="pmeta"><span>${chapter.n ? `${course.id === 'practice' ? 'Level' : 'Chapter'} ${chapter.n}: ` : ''}${esc(chapter.title)}</span><span>${kindOf(item)} ${chapter.items.length > 1 ? `, ${i + 1} of ${chapter.items.length}` : ''}</span>${item.obj ? `<span>Objective ${item.obj}</span>` : ''}${store.done(item.id) ? `<span class="isdone">${item.kind === 'practice' ? 'Passed' : 'Done'}</span>` : ''}</p>`.replace(' ,', ','); };
 const stepText = s => typeof s === 'object' && 'say' in s ? chat ? `<p class="stepnote">Say: ${line(own(chat.steps[s.say[0]].opts[s.say[1]].t))}</p>` : '' : typeof s === 'string' ? `<pre class="cmdline">${words(own(s))}</pre>` : `<p class="stepnote">Open the editor and write this file:</p><pre class="cmdline">notepad ${esc(own(s.edit))}</pre><pre class="file">${esc(own(s.text))}</pre>`;
 function hints(it) {
   const L = [it.hint1 ? `<p>${line(own(it.hint1))}</p>` : `<p>You need ${it.tools.length === 1 ? 'one command' : `${it.tools.length} different commands`}. ${it.anatomy ? 'The line under “Anatomy” has the shape that you need.' : 'All of them are in the text above.'} <code>Get-Help NAME -Examples</code> shows how a command is used.</p>`, `<p>Your tools, in this order:</p><p class="tools">${it.tools.map(t => `<code>${esc(own(t))}</code>`).join(' ')}</p>`, `<p>The complete solution. Type it yourself, even now, because your fingers learn too.</p><div class="steps">${it.sol.map(stepText).join('')}</div>`], names = ['Give me a direction', 'Show me the tools', 'Show me the solution'];
@@ -105,7 +106,7 @@ function paintReview(it) {
 function paint() {
   const it = open.item, was = store.done(it.id); if (rev) return paintReview(it); setTimeout(tieWrong, 0); if (it.kind === 'practice') { $('lesson').innerHTML = meta() + `<h1>${esc(it.title)}</h1>` + practice(it) + pager() + wrong(); tiePractice(); mini(); return; } let h = meta() + `<h1>${esc(it.title)}</h1>`;
   if (it.body) h += html(own(it.body)); if (chat) h += chatHtml(it.kind === 'talk'); if (it.kind === 'talk') h += (solved ? `<div class="solved" id="solved"><h2>Well said</h2><p>${line(own(it.key))}</p></div>${html(own(it.after))}` : '') + (chat.picks.length ? '<p class="again"><button type="button" id="retalk">Begin the conversation again</button></p>' : '');
-  if (it.kind === 'quiz') h += quizHtml();
+  if (it.kind === 'match') h += matchHtml(it); if (it.kind === 'quiz') h += quizHtml();
   if (it.anatomy) h += `<div class="anatomy"><h2>Anatomy</h2><dl>${it.anatomy.map(([a, b]) => `<div><dt>${words(own(a))}</dt><dd>${line(own(b))}</dd></div>`).join('')}</dl></div>`;
   if (it.linux) h += `<p class="linux"><b>Coming from Linux?</b> ${line(own(it.linux))}</p>`;
   if (it.task) h += `<div class="task" id="task"><h2>Your task</h2>${html(own(it.task))}</div>`;
@@ -172,29 +173,55 @@ function check() {
 function tie() {
   const it = open.item; $('hint')?.addEventListener('click', () => { hint++; const y = scrollY; paint(); scrollTo({ top: y }); }); $('restart')?.addEventListener('click', () => { solved = false; start(); paint(); if (!mobile.phone()) term.focus(); live('The network is reset.'); });
   tieChat(); $('retalk')?.addEventListener('click', () => { solved = false; chat = newChat(it); paint(); });
-  $('next')?.addEventListener('click', () => { if (it.kind === 'reading') complete(it.id); }); if (it.kind === 'quiz') tieQuiz();
+  $('next')?.addEventListener('click', () => { if (it.kind === 'reading') complete(it.id); }); if (it.kind === 'quiz') tieQuiz(); if (it.kind === 'match') tieMatch(it);
 }
 
 // ---------------------------------------------------------------- knowledge checks and exams
 const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-function draw(it) { let q = it.questions ?? []; if (it.draw) q = [...q, ...mix(it.draw.from.flatMap(id => index.get(id).item.questions)).slice(0, it.draw.n)]; return { exam: !!it.draw, over: false, list: mix(q).map(x => ({ ...x, opts: mix(x.o), pick: null })) }; }
+const pick = (from, n, area) => mix(from.flatMap(id => index.get(id).item.questions)).slice(0, n).map(q => area ? { ...q, area } : q);
+function draw(it) { let q = it.questions ?? []; if (it.draw) q = [...q, ...(it.draw.parts ? it.draw.parts.flatMap(([a, from, n]) => pick(from, n, a)) : pick(it.draw.from, it.draw.n))]; return { exam: !!it.draw, over: false, t0: 0, used: 0, list: mix(q).map(x => ({ ...x, opts: mix(x.o), pick: null })) }; }
 const right = q => q.pick === q.o[0], shown = q => quiz.exam ? quiz.over : q.pick !== null;
 const why = q => { const r = index.get(q.ref); return `<div class="why${right(q) ? ' yes' : ''}"><p><b>${q.pick === null ? 'No answer.' : right(q) ? 'Right.' : 'Not quite.'}</b> ${right(q) ? '' : `The answer is: ${line(q.o[0])}. `}${line(q.why)}</p>${right(q) || !r ? '' : `<p><a href="#/${r.item.id}">Read it again: ${esc(r.item.title)}</a></p>`}</div>`; };
 function quizHtml() {
   const it = open.item, n = quiz.list.length, pass = it.pass ?? 80, got = quiz.list.filter(right).length, answered = quiz.list.filter(q => q.pick !== null).length, all = quiz.exam ? quiz.over : answered === n, pct = Math.round(100 * got / n), best = store.best(it.id);
   return `${all ? `<div class="result ${pct >= pass ? 'pass' : ''}" role="status"><p class="score">${pct}%</p><p>${got} of ${n} right. ${pct >= pass ? quiz.exam ? 'You have passed.' : 'That is solid.' : `You need ${pass} percent. The explanations below show where to look again.`}</p></div>` : best ? `<p class="best">Your best result so far: ${best} percent.</p>` : ''}
-  <form id="quiz">${quiz.list.map((q, i) => `<fieldset class="mcq"><legend><span class="qn">${i + 1}</span> ${line(q.s)}</legend>${q.opts.map((o, j) => `<label class="${shown(q) ? o === q.o[0] ? 'right' : o === q.pick ? 'wrong' : '' : ''}"><input type="radio" name="q${i}" value="${j}"${q.pick === o ? ' checked' : ''}${shown(q) ? ' disabled' : ''}> <span>${line(o)}</span></label>`).join('')}${shown(q) ? why(q) : ''}</fieldset>`).join('')}</form>
-  <div class="qbar">${all ? '<button type="button" id="again" class="btn">Try again with a new order</button>' : quiz.exam ? `<button type="button" id="hand" class="btn primary">Hand in</button><span id="qleft">${answered} of ${n} answered</span>` : `<span id="qleft">${answered} of ${n} answered</span>`}</div>`;
+  ${all && it.draw?.parts ? areas(it) : ''}<form id="quiz">${quiz.list.map((q, i) => `<fieldset class="mcq"><legend><span class="qn">${i + 1}</span> ${line(q.s)}</legend>${q.opts.map((o, j) => `<label class="${shown(q) ? o === q.o[0] ? 'right' : o === q.pick ? 'wrong' : '' : ''}"><input type="radio" name="q${i}" value="${j}"${q.pick === o ? ' checked' : ''}${shown(q) ? ' disabled' : ''}> <span>${line(o)}</span></label>`).join('')}${shown(q) ? why(q) : ''}</fieldset>`).join('')}</form>
+  <div class="qbar">${all ? '<button type="button" id="again" class="btn">Try again with a new order</button>' : quiz.exam ? `<button type="button" id="hand" class="btn primary">Hand in</button><span id="qleft">${answered} of ${n} answered</span>${it.minutes ? '<span id="clock" role="timer"></span>' : ''}` : `<span id="qleft">${answered} of ${n} answered</span>`}</div>`;
+}
+// The result of the practice exam: each area, and the objectives in which something was wrong
+function areas(it) {
+  const weak = new Map(); for (const q of quiz.list) if (!right(q)) { const o = index.get(q.ref)?.item.obj; if (o) weak.set(o, (weak.get(o) ?? 0) + 1); } const t = quiz.used ? `${Math.max(1, Math.round(quiz.used / 6e4))} of ${it.minutes} minutes used. ` : '', say = new Map(OBJECTIVES.map(o => [o[0], o[1]]));
+  return `<section class="areas"><h2>Your result by area</h2><p>${t}The real exam counts on a scale from 100 to 900, and nobody outside of CompTIA knows the formula. So take the percentages as a compass.</p><ul>${it.draw.parts.map(([a]) => { const l = quiz.list.filter(q => q.area === a), g = l.filter(right).length; return `<li><b>${esc(a)}</b><span class="bar" aria-hidden="true"><i style="width:${100 * g / l.length}%"></i></span><span>${g} of ${l.length}</span></li>`; }).join('')}</ul>${weak.size ? `<h2>Read these again first</h2><ul class="weak">${[...weak].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([o, n]) => `<li><a href="#/${[...index.values()].find(x => x.item.obj === o).item.id}">${o} ${esc(say.get(o) ?? '')}</a> <span>${n} wrong</span></li>`).join('')}</ul>` : ''}</section>`;
+}
+function clock() {
+  clearInterval(ticking); const it = open?.item; if (!quiz?.exam || !it?.minutes || quiz.over) return; quiz.t0 ||= Date.now();
+  const show = () => { const e = $('clock'); if (!e || quiz?.over) return; const left = it.minutes * 6e4 - (Date.now() - quiz.t0), s = Math.floor(Math.abs(left) / 1000), t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; e.textContent = left >= 0 ? `${t} left` : `${t} over the time`; e.classList.toggle('late', left < 3e5); }; show(); ticking = setInterval(show, 1000);
 }
 function finishQuiz() { const it = open.item, pct = Math.round(100 * quiz.list.filter(right).length / quiz.list.length); store.score(it.id, pct); if (pct >= (it.pass ?? 80)) complete(it.id); live(`${pct} percent.`); }
 function tieQuiz() {
   $('quiz').addEventListener('change', e => { const [i, j] = [+e.target.name.slice(1), +e.target.value], q = quiz.list[i]; if (shown(q)) return; q.pick = q.opts[j]; if (quiz.exam) { $('qleft').textContent = `${quiz.list.filter(x => x.pick !== null).length} of ${quiz.list.length} answered`; return; } const done = quiz.list.every(x => x.pick !== null); if (done) finishQuiz(); const y = scrollY; paint(); scrollTo({ top: y }); if (done) document.querySelector('.result')?.scrollIntoView({ block: 'center' }); });
-  $('hand')?.addEventListener('click', () => { const left = quiz.list.filter(q => q.pick === null).length; if (left && $('hand').dataset.sure !== '1') { $('hand').dataset.sure = '1'; $('hand').textContent = 'Hand in anyway'; $('qleft').textContent = `${left} ${left === 1 ? 'question has' : 'questions have'} no answer yet.`; return; } quiz.over = true; finishQuiz(); paint(); scrollTo({ top: 0 }); });
-  $('again')?.addEventListener('click', () => { quiz = draw(open.item); paint(); scrollTo({ top: 0 }); });
+  $('hand')?.addEventListener('click', () => { const left = quiz.list.filter(q => q.pick === null).length; if (left && $('hand').dataset.sure !== '1') { $('hand').dataset.sure = '1'; $('hand').textContent = 'Hand in anyway'; $('qleft').textContent = `${left} ${left === 1 ? 'question has' : 'questions have'} no answer yet.`; return; } quiz.over = true; quiz.used = quiz.t0 ? Date.now() - quiz.t0 : 0; clearInterval(ticking); finishQuiz(); paint(); scrollTo({ top: 0 }); });
+  $('again')?.addEventListener('click', () => { quiz = draw(open.item); paint(); clock(); scrollTo({ top: 0 }); });
+}
+
+// ---------------------------------------------------------------- matching tasks: give each line its answer, or its number
+const newMatch = it => ({ order: mix(it.rows.map((_, i) => i)), opts: it.order ? it.rows.map((_, i) => String(i + 1)) : [...new Set(it.rows.map(r => r[1]))].sort((a, b) => a.localeCompare(b)), got: it.rows.map(() => ''), shown: null, tries: 0 });
+function matchHtml(it) {
+  const S = match.shown, bad = S ? S.filter(x => !x).length : 0;
+  return `<div class="match" role="group" aria-label="${esc(it.title)}">${match.order.map(i => { const k = S ? S[i] ? 'ok' : 'no' : ''; return `<div class="mrow ${k}"><label for="m${i}">${line(own(it.rows[i][0]))}</label><select id="m${i}" data-i="${i}"${S?.[i] && solved ? ' disabled' : ''}><option value="">${esc(it.ask)}...</option>${match.opts.map(o => `<option${match.got[i] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>${S ? `<span class="sr">${S[i] ? 'right' : 'not right'}</span>` : ''}</div>`; }).join('')}</div>
+  <p id="mmsg" role="status">${S ? solved ? '' : `${bad} of ${S.length} ${bad === 1 ? 'is' : 'are'} not right yet. The others stay as they are.` : ''}</p>
+  ${solved ? `<div class="solved" id="solved"><h2>All of them are right</h2><p>${line(own(it.key))}</p></div>${it.after ? html(own(it.after)) : ''}` : `<p class="handrow"><button type="button" class="btn primary" id="mcheck">Check my answers</button>${match.tries > 1 ? '<button type="button" class="btn" id="mshow">Show me the right ones</button>' : ''}</p>`}${match.shown || solved ? '<p class="again"><button type="button" id="mnew">Begin again</button></p>' : ''}`;
+}
+function tieMatch(it) {
+  const again = () => { const y = scrollY; paint(); scrollTo({ top: y }); };
+  for (const s of document.querySelectorAll('.match select')) s.onchange = () => { match.got[+s.dataset.i] = s.value; if (match.shown) { match.shown = null; s.closest('.match').querySelectorAll('.mrow').forEach(r => r.classList.remove('ok', 'no')); $('mmsg').textContent = ''; } };
+  $('mcheck')?.addEventListener('click', () => { if (match.got.some(g => !g)) { const n = match.got.filter(g => !g).length; $('mmsg').textContent = `${n} ${n === 1 ? 'line has' : 'lines have'} no answer yet.`; document.querySelector('.match select:has(option[value=""]:checked)')?.focus(); return; } match.tries++; match.shown = it.rows.map((r, i) => r[1] === match.got[i]); if (match.shown.every(Boolean)) { solved = true; complete(it.id); live(`${it.title}: done.`); } again(); });
+  $('mshow')?.addEventListener('click', () => { match.got = it.rows.map(r => r[1]); match.shown = null; again(); $('mmsg').textContent = 'These are the right ones. Look at them for a moment, and then begin again without them.'; $('mcheck')?.remove(); $('mshow')?.remove(); });
+  $('mnew')?.addEventListener('click', () => { solved = false; match = newMatch(it); again(); });
 }
 
 // ---------------------------------------------------------------- field guide
-const TABS = [['network', 'Network'], ['commands', 'Commands'], ['numbers', 'Events and ports'], ['people', 'People'], ['words', 'Words'], ['ideas', 'Key ideas']];
+const TABS = [['network', 'Network'], ['commands', 'Commands'], ['numbers', 'Events and ports'], ['people', 'People'], ['words', 'Words'], ['acronyms', 'Acronyms'], ['ideas', 'Key ideas']];
 function guide(tab) {
   if (!TABS.some(t => t[0] === tab)) tab = 'network'; show('guide'); scenery.guide(); document.title = 'Field Guide · Windows Lab'; if (!open) $('progwrap').hidden = true;
   const g = $('guide'), find = ph => `<label class="find"><span class="sr">Search</span><input type="search" id="find" placeholder="${ph}" autocomplete="off" spellcheck="false"></label>`;
@@ -205,6 +232,7 @@ function guide(tab) {
     numbers: `<h2>Event numbers worth knowing</h2><table class="plain"><tbody>${EVENTS.map(([n, l, t]) => `<tr><th scope="row">${n}</th><td class="log">${l}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table><h2>Ports worth knowing</h2><table class="plain"><tbody>${PORTS.map(([n, t]) => `<tr><th scope="row">${n}</th><td>${esc(t)}</td></tr>`).join('')}</tbody></table>`,
     people: `<p>Sentences for difficult moments on the phone. Do not read them out. Say them in your own words, and mean them.</p>${find('Search, for example angry or password')}${PEOPLE.map(([t, r]) => `<section class="cgroup"><h2>${t}</h2><div class="tw" tabindex="0" role="region" aria-label="${t}"><table class="say3"><thead><tr><th scope="col">When</th><th scope="col">Say</th><th scope="col">Better not</th></tr></thead><tbody>${r.map(([w, y, n]) => `<tr><th scope="row">${esc(w)}</th><td data-l="Say">${esc(y)}</td><td data-l="Better not" class="notso">${esc(n)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}<p>Practice them: <a href="#/tp-angry">the conversations in Part 1</a> and <a href="#/p-sound">the tickets with difficult customers</a>.</p><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`,
     words: `${find('Search a word')}<dl class="words">${WORDS.map(([w, t]) => `<div><dt>${esc(w)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`, ideas,
+    acronyms: `<p>${ACRONYMS.length} short names, the list of CompTIA A+ Core 2 (220-1202). The explanations are ours. Cover the right side with your hand, and see how far you get.</p>${find('Search, for example TPM or backup')}<dl class="words">${ACRONYMS.map(([a, m, t]) => `<div><dt>${esc(a)}</dt><dd><b>${esc(m)}.</b> ${esc(t)}</dd></div>`).join('')}</dl><p id="nohit" hidden>Nothing found. Try a shorter word.</p>`,
   }[tab];
   g.innerHTML = `${open && !rev ? `<p class="backto"><a href="#/${open.item.id}">Back to: ${esc(open.item.title)}</a></p>` : ''}<h1>Field Guide</h1><nav class="tabs" aria-label="Field Guide">${TABS.map(([k, t]) => `<a href="#/guide/${k}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="gbody">${body}</div>${wrong()}`; tieWrong();
   $('find')?.addEventListener('input', e => { const w = e.target.value.toLowerCase().trim().split(/\s+/), hit = el => w.every(q => el.textContent.toLowerCase().includes(q)); let n = 0; g.querySelectorAll('tbody tr,.words>div').forEach(r => { r.hidden = !hit(r); n += !r.hidden; }); g.querySelectorAll('.cgroup').forEach(s => { s.hidden = !s.querySelector('tbody tr:not([hidden])'); }); $('nohit').hidden = n > 0; });
@@ -243,10 +271,13 @@ function interview() {
 }
 function exams() {
   page('Exams'); const chap = new Map(courses.flatMap(c => c.chapters.map(k => [k.id, k]))), share = l => { const it = l.flatMap(id => chap.get(id).items); return [it.filter(i => store.done(i.id)).length, it.length]; }, FIT = ['Not in this lab', 'A little', 'A part of it', 'A lot of it'];
-  $('record').innerHTML = `<article class="work emp"><p class="rlab">Exams</p><h1>Which exams this fits</h1><p class="wsum">Windows Lab was not made for an exam. But what you practice here is asked in several of them, and this page shows where, and where it is not enough.</p>
+  $('record').innerHTML = `<article class="work emp"><p class="rlab">Exams</p><h1>Which exams this fits</h1><p class="wsum">One part of Windows Lab was written for CompTIA A+ Core 2, and covers all of its objectives. The rest was made for the job. This page shows what helps with which exam, and where it is not enough.</p>
   <p>The lab is independent: neither CompTIA nor Microsoft has checked or endorsed it. The areas and percentages are theirs, as of ${CHECKED}. Look at the official page before you pay for an exam, because they change.</p>
   ${EXAMS.map(x => `<section><h2>${esc(x.name)}</h2><p>${esc(x.who)} <a href="${x.url}" target="_blank" rel="noopener noreferrer">The official page</a></p><div class="tw" tabindex="0" role="region" aria-label="${esc(x.name)}"><table class="exams"><thead><tr><th scope="col">Area</th><th scope="col">In this lab</th><th scope="col">Chapters</th></tr></thead><tbody>${x.areas.map(([a, pc, l, f, t]) => { const [d, n] = share(l); return `<tr><th scope="row">${esc(a)}${pc ? `<span class="pc">${pc} of the exam</span>` : ''}</th><td><span class="fit f${f}" aria-hidden="true"><i></i><i></i><i></i></span><b>${FIT[f]}.</b> ${esc(t)}</td><td>${l.map(id => `<a href="#/${chap.get(id).items[0].id}">${esc(chap.get(id).title)}</a>`).join('<br>')}<span class="pc">${d} of ${n} done</span></td></tr>`; }).join('')}</tbody></table></div></section>`).join('')}
-  <section><h2>What to add for A+</h2><p>A+ is the exam that help desks ask for most often, and it is the closest fit. You need two things that no simulation of a command line can give you: hardware that you have held in your hand, for Core 1, and the way in which the questions are asked. For both, take a book or a course, and do several practice exams with a clock.</p></section></article><p class="wbtn"><a class="btn primary" href="#/interview">Interview practice</a> <a class="btn" href="#/">To the start page</a></p>`;
+  <section id="objectives"><h2>A+ Core 2, objective by objective</h2><p>CompTIA publishes what the exam may ask, in 36 numbered objectives. The short names here are ours, and the numbers are theirs (document version 4.0). On the right you see where each of them is taught, and where you can do it with your own hands.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="The 36 objectives"><table class="exams objs"><thead><tr><th scope="col">Objective</th><th scope="col">In the A+ course</th><th scope="col">Also practiced in</th></tr></thead><tbody>${OBJECTIVES.map(([o, t, more]) => { const mine = flat.aplus.filter(x => x.item.obj === o), a = x => `<a href="#/${x.item.id}"${store.done(x.item.id) ? ' class="seen"' : ''}>${esc(x.item.title)}</a>`; return `<tr><th scope="row">${o} ${esc(t)}</th><td>${mine.map(a).join('<br>')}</td><td>${more.filter(id => index.has(id)).map(id => a(index.get(id))).join('<br>')}</td></tr>`; }).join('')}</tbody></table></div>
+  <p><a class="btn primary" href="#/a-exam">The practice exam</a> <a class="btn" href="#/guide/acronyms">The ${ACRONYMS.length} acronyms</a></p></section>
+  <section><h2>What this lab cannot give you for A+</h2><p>Three things. <b>Core 1</b>, the second exam, about hardware, networks and mobile devices: you need it for the certificate, and it is not in this lab. Devices in your hand: screws, a Mac, a phone, a router. And the style of the real questions: ours are our own. For the last one, do several practice exams from different authors, with a clock.</p></section></article><p class="wbtn"><a class="btn primary" href="#/interview">Interview practice</a> <a class="btn" href="#/">To the start page</a></p>`;
 }
 
 // ---------------------------------------------------------------- pages
