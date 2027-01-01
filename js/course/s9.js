@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 9: virtual machines, backup, recovery
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101211132';
-import { ADM, csv, onM } from './s1.js?v=20270101211132';
-import { NOW, D, F, GB, MB, SYS, mkAcl, ev, ping } from '../sim/world.js?v=20270101211132';
-import { clone } from '../sim/fs.js?v=20270101211132';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
+import { ADM, csv, onM } from './s1.js?v=20270101215553';
+import { NOW, D, F, GB, MB, SYS, mkAcl, ev, ping } from '../sim/world.js?v=20270101215553';
+import { clone } from '../sim/fs.js?v=20270101215553';
 const A = 'BUILTIN\\Administrators', DAY = 864e5, vm = (v, n) => v.m('HV01').vms.find(x => same(x.Name, n));
 const eDrive = f => { f.vols.E = { label: 'Backup', size: 2048 * GB, used: 640 * GB }; f.drives.E = D({}, { own: true, acl: [mkAcl(SYS, 'F'), mkAcl(A, 'F')] }); f.disks.push({ Number: 2, FriendlyName: 'Msft Virtual Disk', Size: 2048 * GB, style: 'GPT', parts: [{ n: 1, l: 'E', size: 2048 * GB, type: 'Basic' }], online: true }); };
 const wsb = f => { f.features['Windows-Server-Backup'] = true; };
@@ -11,11 +11,11 @@ export const items = [
   R('s9-inside', 'Computers inside of computers',
     "Most servers of Harborpine do not exist. If you go into the server room and look for `WEB01`, you find a gray box with the name `HV01`, and `WEB01` lives inside of it, next to four others. It is a **virtual machine**: a computer that consists of a file for the disk, some reserved memory, and a very convincing program, the **hypervisor**, which plays the hardware for it. `WEB01` believes in this hardware firmly. Do not tell it.",
     "This idea has changed the profession. A new server used to be an order, a delivery, two people and a screwdriver. Now it is a command. A machine can be copied, moved to another host while it is running, and set back to the state that it had ten minutes ago.",
-    "It has also created new ways to fail. Five servers in one box means that one power supply can take down five servers, as you have seen in chapter 7. And it leads to **sprawl**: because a new server costs nothing, everybody gets one, and after two years nobody knows what `TEST01` is for. It has not been updated since then, and it stands in the same network as everything else.",
+    "It has also created new ways to fail. Five servers in one box means that one power supply can take down five servers, as you have seen in chapter 8. And it leads to **sprawl**: because a new server costs nothing, everybody gets one, and after two years nobody knows what `TEST01` is for. It has not been updated since then, and it stands in the same network as everything else.",
     "The hypervisor of Windows is called **Hyper-V**. You control it with a family of cmdlets that all carry `VM` in their name. They work from your desk with `-ComputerName HV01`. Be careful with a small word here: `Stop-VM` asks the machine politely to shut down, and `Stop-VM -TurnOff` pulls the plug. In a list of five machines, one `*` in the wrong place shuts down a company."),
   L('s9-vms', 'The house and its rooms', { on: ADM,
     body: ["`Get-VM -ComputerName HV01` shows the virtual machines of the host: state, processor, memory and uptime. `State` is `Running` or `Off`. The column `Heartbeat` tells you more than the state: it says whether the operating system **inside** answers. A machine that is `Running` with `NoContact` is like a lit window behind which nobody opens the door.",
-      "The memory of a machine can be changed only when it is off, with `Set-VM -MemoryStartupBytes 8GB`. Before you give more memory to one machine, look at the host: the rooms cannot be larger than the house. And `AutomaticStartAction` decides what happens to the machine when the host starts again. You know since chapter 7 why this matters."],
+      "The memory of a machine can be changed only when it is off, with `Set-VM -MemoryStartupBytes 8GB`. Before you give more memory to one machine, look at the host: the rooms cannot be larger than the house. And `AutomaticStartAction` decides what happens to the machine when the host starts again. You know since chapter 8 why this matters."],
     anatomy: [['Get-VM', 'the virtual machines'], ['-ComputerName HV01', 'on this host'], ['| Select-Object Name, State, Heartbeat, MemoryStartup', 'and the four things that matter first']],
     linux: '`virsh list --all` and `virsh setmem` for KVM.',
     key: 'Running says that the machine is on. Heartbeat says that somebody is at home.',

@@ -8,7 +8,7 @@
 //      look at the simulated machines and not at words, so a translated lesson works exactly like the English one.
 // What is missing stays English, and a lesson without a translation says so. The terminal always speaks English, as on a real server.
 export const LANGS = [['en', 'English'], ['es', 'Español'], ['th', 'ไทย'], ['ja', '日本語'], ['zh', '中文'], ['de', 'Deutsch'], ['la', 'Latina']];
-export const CHAPTERS = ['t1', 't2', 't3', 't4', 'tm', 't5', 't6', 't7', 'td', 'tp', 'tf']; // the chapters that are translated into all of them
+export const CHAPTERS = ['t1', 't2', 't3', 't4', 'tm', 't5', 't6', 't7', 'td', 'tp', 'tf', 's1', 's2', 's3', 's4']; // the chapters that are translated into all of them
 const V = new URL(import.meta.url).search, KEY = 'windowslab-lang', known = c => LANGS.some(l => l[0] === c);
 let lang = 'en', exact = new Map(), patterns = [], done = new Set();
 
@@ -64,10 +64,14 @@ export function fill(i, x) {
 function restore(i) { const o = english.get(i); if (!o) return; for (const f of FIELDS) i[f] = o[f]; i.hint1 = o.hint1; i.anatomy = o.anatomy; i.rows = o.rows; i.questions = o.questions; i.talk = o.talk; i.goals?.forEach((g, n) => { g.text = o.goals[n]; }); i.expect?.forEach((e, n) => { [e.text, e.miss] = o.expect[n]; }); }
 export const original = i => english.get(i) ?? i;
 
-/** Switches the whole lab. False when the texts could not be fetched: then everything stays as it was. */
-export async function setLanguage(c, courses, keep = true) {
-  if (!known(c)) c = 'en'; let ui = {}, texts = []; try { if (c !== 'en') [ui, ...texts] = (await Promise.all([import(`./i18n/ui-${c}.js${V}`), ...CHAPTERS.map(k => import(`./i18n/${c}/${k}.js${V}`))])).map(m => m.default); } catch { return false; }
-  seen.disconnect(); if (lang !== 'en') back(document.documentElement); const items = courses.flatMap(k => k.chapters.flatMap(x => x.items)); items.forEach(restore); done = new Set();
-  lang = c; [exact, patterns] = compile(ui); const by = new Map(items.map(i => [i.id, i])); for (const x of texts) for (const [id, v] of Object.entries(x)) { const i = by.get(id); if (!i) continue; if (!english.has(i)) english.set(i, copy(i)); fill(i, v); done.add(id); }
-  document.documentElement.lang = c; if (keep) try { localStorage.setItem(KEY, c); } catch { /* storage is closed */ } if (c !== 'en') { walk(document.documentElement); watch(); } return true;
+/** Switches the whole lab. Only the course that is open is waited for; the texts of the others follow by themselves, and onMore is called when they are there. False when the texts could not be fetched: then everything stays as it was. */
+const fetched = new Map(), get = (c, k) => { const u = `./i18n/${k === 'ui' ? `ui-${c}` : `${c}/${k}`}.js${V}`; if (!fetched.has(u)) fetched.set(u, import(u).then(m => m.default, e => { fetched.delete(u); throw e; })); return fetched.get(u); };
+let turn = 0;
+export async function setLanguage(c, courses, { keep = true, first = null, onMore = null } = {}) {
+  if (!known(c)) c = 'en'; const mine = ++turn, items = courses.flatMap(k => k.chapters.flatMap(x => x.items)), by = new Map(items.map(i => [i.id, i])), now = CHAPTERS.filter(k => !first || courses.find(x => x.id === first)?.chapters.some(x => x.id === k)), later = CHAPTERS.filter(k => !now.includes(k));
+  const put = x => { for (const [id, v] of Object.entries(x)) { const i = by.get(id); if (!i) continue; if (!english.has(i)) english.set(i, copy(i)); fill(i, v); done.add(id); } };
+  let ui = {}, texts = []; try { if (c !== 'en') [ui, ...texts] = await Promise.all([get(c, 'ui'), ...now.map(k => get(c, k))]); } catch { return false; } if (mine !== turn) return true;
+  seen.disconnect(); if (lang !== 'en') back(document.documentElement); items.forEach(restore); done = new Set(); lang = c; [exact, patterns] = compile(ui); texts.forEach(put);
+  document.documentElement.lang = c; if (keep) try { localStorage.setItem(KEY, c); } catch { /* storage is closed */ } if (c !== 'en') { walk(document.documentElement); watch(); }
+  if (c !== 'en' && later.length) Promise.allSettled(later.map(k => get(c, k))).then(L => { if (mine !== turn) return; for (const r of L) if (r.status === 'fulfilled') put(r.value); onMore?.(); }); return true;
 }

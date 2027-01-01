@@ -1,25 +1,25 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20270101211132';
-import { createShell } from './sim/shell.js?v=20270101211132';
-import { createTerminal } from './terminal.js?v=20270101211132';
-import { createEditor } from './editor.js?v=20270101211132';
-import { createScenery } from './scenery.js?v=20270101211132';
-import { initMobile } from './mobile.js?v=20270101211132';
-import { startDemo } from './demo.js?v=20270101211132';
-import { store } from './store.js?v=20270101211132';
-import { LANGS, language, locale, setLanguage, firstLanguage, translated, original, t as tr } from './i18n.js?v=20270101211132';
-import { html, line, esc, words } from './text.js?v=20270101211132';
-import { netmap } from './netmap.js?v=20270101211132';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101211132';
-import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101211132';
-import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101211132';
-import { ACRONYMS } from './acronyms.js?v=20270101211132';
-import { EXAMS, CHECKED, PREP } from './exams.js?v=20270101211132';
-import { QUESTIONS, story } from './interview.js?v=20270101211132';
-import { createReport } from './report.js?v=20270101211132';
-import { createAccount } from './account.js?v=20270101211132';
-import { accountBox } from './account-ui.js?v=20270101211132';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101211132';
+import { courses } from './course/index.js?v=20270101215553';
+import { createShell } from './sim/shell.js?v=20270101215553';
+import { createTerminal } from './terminal.js?v=20270101215553';
+import { createEditor } from './editor.js?v=20270101215553';
+import { createScenery } from './scenery.js?v=20270101215553';
+import { initMobile } from './mobile.js?v=20270101215553';
+import { startDemo } from './demo.js?v=20270101215553';
+import { store } from './store.js?v=20270101215553';
+import { LANGS, language, locale, setLanguage, firstLanguage, translated, original, t as tr } from './i18n.js?v=20270101215553';
+import { html, line, esc, words } from './text.js?v=20270101215553';
+import { netmap } from './netmap.js?v=20270101215553';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101215553';
+import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101215553';
+import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101215553';
+import { ACRONYMS } from './acronyms.js?v=20270101215553';
+import { EXAMS, CHECKED, PREP } from './exams.js?v=20270101215553';
+import { QUESTIONS, story } from './interview.js?v=20270101215553';
+import { createReport } from './report.js?v=20270101215553';
+import { createAccount } from './account.js?v=20270101215553';
+import { accountBox } from './account-ui.js?v=20270101215553';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101215553';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
@@ -309,7 +309,9 @@ function inLanguage() {
   const it = open?.item, name = LANGS.find(l => l[0] === language())[1]; $('lang').value = language(); $('langname').textContent = name; $('langcode').textContent = language().toUpperCase(); for (const b of $('langchips').children) b.setAttribute('aria-pressed', String(b.dataset.l === language())); acbox.draw();
   if (!it || $('app').hidden) { route(); return englishPage(); } if (it.kind === 'quiz' && !quiz?.over) quiz = draw(it); if (it.kind === 'match') match = newMatch(it); if (chat) { chat = { ...it.talk, picks: chat.picks, order: chat.order }; if (shell) shell.view.talk = chat; } const y = scrollY; outline(); document.title = `${it.title} · Windows Lab`; paint(); clock(); scrollTo({ top: y });
 }
-const speak = async (c, keep) => { $('lang').disabled = true; const ok = await setLanguage(c, courses, keep); $('lang').disabled = false; if (ok) inLanguage(); else { $('lang').value = language(); live('The language could not be loaded. Please try again.'); } };
+// The course of the open lesson comes first. When the others arrive, a page that shows their lessons is drawn again; a translated lesson is left in peace.
+const hereNow = () => index.get(location.hash.replace(/^#\/?/, ''))?.course.id ?? courses[0].id, more = () => { if ($('app').hidden) { if (document.activeElement !== $('name')) inLanguage(); } else if (open && document.querySelector('#lesson .still') && translated(open.item.id)) inLanguage(); else outline(); };
+const speak = async (c, keep = true) => { $('lang').disabled = true; const ok = await setLanguage(c, courses, { keep, first: hereNow(), onMore: more }); $('lang').disabled = false; if (ok) inLanguage(); else { $('lang').value = language(); live('The language could not be loaded. Please try again.'); } };
 $('lang').replaceChildren(...LANGS.map(([c, n]) => Object.assign(document.createElement('option'), { value: c, textContent: n }))); $('lang').onchange = () => speak($('lang').value);
 $('langchips').replaceChildren(...LANGS.map(([c, n]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: n, lang: c }); b.dataset.l = c; b.onclick = () => speak(c); return b; }));
 

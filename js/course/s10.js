@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 10: professional practice, the first night on call, the final project, the final exam
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101211132';
-import { ADM, csv, onM } from './s1.js?v=20270101211132';
-import { NOW, D, F, GB, MB, ev, connect, ping, resolve, nic, dhcpAsk } from '../sim/world.js?v=20270101211132';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270101211132';
-import { portHost } from '../sim/cmdlets-system.js?v=20270101211132';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
+import { ADM, csv, onM } from './s1.js?v=20270101215553';
+import { NOW, D, F, GB, MB, ev, connect, ping, resolve, nic, dhcpAsk } from '../sim/world.js?v=20270101215553';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270101215553';
+import { portHost } from '../sim/cmdlets-system.js?v=20270101215553';
 const DN = 'DC=harborpine,DC=example', http = 'invoke-webrequest|curl|test-netconnection|invoke-restmethod';
 export const items = [
   R('s10-change', 'The art of changing something',
@@ -80,5 +80,5 @@ export const items = [
     Q('What is the most valuable line in a message about an outage?', ['The time of the next update', 'The technical cause', 'The name of the responsible person', 'An apology'], 'It creates trust, and people stop calling.', 's10-message'),
     Q('After thirty minutes at night without progress, what do you do?', ['Call a colleague', 'Restart all servers', 'Wait until the morning', 'Change several things at once'], 'It is not a weakness, it is the agreement.', 's10-oncall'),
     Q('What is the purpose of a blameless postmortem?', ['To find out why the mistake was possible', 'To find the guilty person', 'To count the lost money', 'To satisfy the insurance'], 'If one person can stop a company with one command, a railing is missing.', 's10-oncall')],
-    { draw: { from: ['s1-check', 's2-check', 's3-check', 's4-check', 's5-check', 's6-check', 's7-check', 's8-check', 's9-check'], n: 36 }, body: 'Forty questions from all ten chapters, in a new selection every time. You pass with 80 percent. Take your time. Nobody is calling.' }),
+    { draw: { from: ['s1-check', 's2-check', 's3-check', 's4-check', 's5-check', 's6-check', 's11-check', 's7-check', 's8-check', 's9-check'], n: 36 }, body: 'Forty questions from all eleven chapters, in a new selection every time. You pass with 80 percent. Take your time. Nobody is calling.' }),
 ];

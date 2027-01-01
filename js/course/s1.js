@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 1: remote foundations
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101211132';
-import { parseCsv } from '../sim/cmdlets-core.js?v=20270101211132';
-import { connect, D, F } from '../sim/world.js?v=20270101211132';
-import { stopSvc, findSvc } from '../sim/ops.js?v=20270101211132';
-import { regGet } from '../sim/exes2.js?v=20270101211132';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101215553';
+import { parseCsv } from '../sim/cmdlets-core.js?v=20270101215553';
+import { connect, D, F } from '../sim/world.js?v=20270101215553';
+import { stopSvc, findSvc } from '../sim/ops.js?v=20270101215553';
+import { regGet } from '../sim/exes2.js?v=20270101215553';
 export const ADM = { on: 'ADM01', admin: true, elevated: true }; const WS = { on: 'WS-014' };
 export const csv = (v, p) => { const t = v.file(p); return t ? parseCsv(t) : []; };
 // Was it run on this machine? It counts as well when the machine was named: -ComputerName WEB01, /s WEB01, \\WEB01
@@ -15,8 +15,8 @@ export const items = [
     "In Part 1 you sat at the computer you were repairing. That was comfortable, and it is not how the job looks. The servers of Harborpine stand in a room that nobody enters without a reason. The warehouse is two hours away. The person who needs help is on the phone, and between you and the problem there is a network, a firewall, and a question of trust: why should that machine obey you?",
     "This part answers these questions in the order in which the work presents them. First you learn to reach a machine and to run commands on it. Then you use this for people who need help, for accounts, for the network itself, for servers, for security, and finally for making the machine do it without you.",
     "You assume a new role here. From now on you sit at `ADM01`, a server that exists only for administration, and you are signed in as `adm-{user}`, your administrative account. The window is elevated. This means that there is no question any more before something happens. You wanted the keys, and here they are.",
-    "## The ten chapters",
-    "- **1. Remote foundations:** sessions, one command on many machines, SSH, Remote Desktop\n- **2. The remote help desk:** triage, software, printers, and people\n- **3. Active Directory:** accounts, groups, policies, domain controllers\n- **4. Network services:** DNS, DHCP, routing, a switch, packets\n- **5. Servers and files:** roles, disks, shares, web sites, certificates\n- **6. Security:** traces, passwords, hardening, limited rights\n- **7. Monitoring:** measure, compare, and understand a night\n- **8. Automation:** scripts that others can trust\n- **9. Virtual machines and recovery:** checkpoints, backups, the way back\n- **10. The profession:** changes, documentation, the first night on call",
+    "## The eleven chapters",
+    "- **1. Remote foundations:** sessions, one command on many machines, SSH, Remote Desktop\n- **2. The remote help desk:** triage, software, printers, and people\n- **3. Active Directory:** accounts, groups, policies, domain controllers\n- **4. Network services:** DNS, DHCP, routing, a switch, packets\n- **5. Servers and files:** roles, disks, shares, web sites, certificates\n- **6. Security:** traces, passwords, hardening, limited rights\n- **7. Microsoft 365:** Entra ID, mail, licences, and devices that are never in the building\n- **8. Monitoring:** measure, compare, and understand a night\n- **9. Automation:** scripts that others can trust\n- **10. Virtual machines and recovery:** checkpoints, backups, the way back\n- **11. The profession:** changes, documentation, the first night on call",
     "Every lesson starts from a fresh network, so you can break Harborpine as often as you need to. Try to need it at least once."),
   R('s1-trust', 'Three ways into a machine you will never see',
     "There are three doors into a remote Windows machine, and each has its own character.",
