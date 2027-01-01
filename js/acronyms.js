@@ -201,4 +201,103 @@ XaaS|Anything as a Service|The collective name for everything that you rent.
 XDR|Extended Detection and Response|EDR for computers, mail, network and cloud together.
 XFS|XFS|A Linux file system for very large files. CompTIA's list calls it Extended File System.
 XSS|Cross-site Scripting|A foreign script in a page that you trust.`;
-export const ACRONYMS = A.split('\n').map(l => l.split('|'));
+// The same for Network+ (N10-009): first those that are also on the A+ list, then the ones that only this list has.
+const BOTH = 'ACL AP APIPA AUP BNC BYOD CNAME CPU DDoS DHCP DLP DNS DoS EOL EULA FTP GUI HTTP HTTPS IaaS IAM IoT IP LAN LC LDAP MAC MFA MX NAC NAS NAT NIC NTP OS PaaS PoE QoS RADIUS RDP RFID SaaS SAML SAN SC SCADA SFTP SLA SMB SMTP SNMP SQL SSH SSID SSO ST TCP TXT UDP UPS USB UTM VLAN VoIP VPN WAN WPA'.toUpperCase().split(' ');
+const N = `A|Address|The DNS record that turns a name into an IPv4 address.
+AH|Authentication Header|The part of IPsec that proves nobody changed the packet. It hides nothing.
+API|Application Programming Interface|The entrance for programs. A script does not click.
+ARP|Address Resolution Protocol|"Who has this IP address?" The answer is a MAC address, and nobody checks it.
+BGP|Border Gateway Protocol|The routing between companies and providers. It holds the internet together.
+BSSID|Basic Service Set Identifier|The MAC address of one radio of an access point.
+CAM|Content-addressable Memory|The memory in which a switch keeps its MAC addresses.
+CDN|Content Delivery Network|Copies of your website all over the world, one of them around the corner.
+CDP|Cisco Discovery Protocol|Cisco devices introduce themselves to their neighbors.
+CIA|Confidentiality, Integrity, and Availability|Secret, unchanged, and there when you need it.
+CIDR|Classless Inter-domain Routing|The mask as a number behind a slash, without the old classes.
+CLI|Command-line Interface|The place where you have spent the last weeks.
+CRC|Cyclic Redundancy Check|The check sum of a frame. If it is wrong, look at the cable.
+DAC|Direct Attach Copper|A short cable with fixed modules, for two racks side by side.
+DAS|Direct-attached Storage|A disk box that hangs directly on one server.
+DCI|Data Center Interconnect|One network that reaches over two data centers.
+DNSSEC|Domain Name System Security Extensions|A signature under each DNS answer. A seal, not an envelope.
+DoH|DNS over HTTPS|DNS in an envelope, on port 443, and it looks like any web page.
+DoT|DNS over Transport Layer Security|DNS in an envelope, on its own port, 853.
+DR|Disaster Recovery|How we get everything back when the building is gone.
+EAPoL|Extensible Authentication Protocol over LAN|What a device speaks with the switch when it signs in with 802.1X.
+EIGRP|Enhanced Interior Gateway Routing Protocol|Routing inside a company, from Cisco.
+EOS|End of Support|From this day on there are no more patches.
+ESP|Encapsulating Security Payload|The part of IPsec that encrypts.
+ESSID|Extended Service Set Identifier|All access points that share one name.
+FC|Fibre Channel|The language of storage networks.
+FHRP|First Hop Redundancy Protocol|Two routers share one address, so that the gateway never dies.
+GDPR|General Data Protection Regulation|The European law about personal data. It also reaches companies outside Europe.
+GRE|Generic Routing Encapsulation|A tunnel that wraps packets in packets, without encryption.
+IaC|Infrastructure as Code|The network as a text file, with a history.
+ICMP|Internet Control Message Protocol|The messages of the network itself, such as the ping.
+ICS|Industrial Control System|The control of a plant.
+IDF|Intermediate Distribution Frame|The cabinet on your floor.
+IDS|Intrusion Detection System|Watches and shouts.
+IIoT|Industrial Internet of Things|Sensors and machines on the network.
+IKE|Internet Key Exchange|Negotiates the keys for IPsec.
+IPAM|Internet Protocol Address Management|Who has which address.
+IPS|Intrusion Prevention System|Stands in the way and stops. On the A+ list, the same letters are a kind of screen.
+IPsec|Internet Protocol Security|Encryption for whole packets, the usual one for a VPN between sites.
+IS-IS|Intermediate System to Intermediate System|A routing protocol that large providers like.
+LACP|Link Aggregation Control Protocol|With it, two sides agree that several cables are one.
+LDAPS|Lightweight Directory Access Protocol over SSL|LDAP with encryption, port 636.
+LLDP|Link Layer Discovery Protocol|Neighbors introduce themselves, whatever brand they are.
+MDF|Main Distribution Frame|The room where the line of the provider comes in.
+MDIX|Medium Dependent Interface Crossover|Why a port no longer cares whether the cable is crossed.
+MIB|Management Information Base|The list of all questions that SNMP may ask a device.
+MPO|Multifiber Push On|One plug with many fibers.
+MTBF|Mean Time Between Failures|How long a device runs on average before it fails.
+MTTR|Mean Time to Repair|How long the repair takes on average.
+MTU|Maximum Transmission Unit|The largest packet that fits through. Usually 1500 bytes.
+NFV|Network Functions Virtualization|Routers and firewalls as programs.
+NS|Name Server|The DNS record that says who knows this zone.
+NTS|Network Time Security|A signature for the time.
+OSI|Open Systems Interconnection|The model with the seven floors.
+OSPF|Open Shortest Path First|Routing inside a company. Each router knows the whole map.
+OT|Operational Technology|Everything that moves, heats or pumps.
+PAT|Port Address Translation|Many computers behind one address, kept apart by the port.
+PCI DSS|Payment Card Industry Data Security Standard|The rules for everybody who takes credit cards.
+PDU|Power Distribution Unit|The power strip for grown-ups. In the OSI model: protocol data unit, the piece of one layer.
+PKI|Public Key Infrastructure|The whole system that vouches for certificates.
+PSK|Pre-shared Key|One password for everybody.
+PTP|Precision Time Protocol|Clocks that agree to less than a microsecond.
+PTR|Pointer|The DNS record that goes backwards, from address to name.
+QSFP|Quad Small Form-factor Pluggable|A module with four lanes, for 40 or 100 gigabit.
+RIP|Routing Information Protocol|An old routing protocol that only counts the hops, 15 at most.
+RJ|Registered Jack|The family name of the plugs RJ11 and RJ45.
+RPO|Recovery Point Objective|How much work may be lost.
+RSTP|Rapid Spanning Tree Protocol|Spanning tree that reacts in a second instead of half a minute.
+RTO|Recovery Time Objective|How long we may stand still.
+RX|Receiver|The fiber or wire on which you listen.
+SASE|Secure Access Service Edge|Network and security together, from the cloud.
+SDN|Software-defined Network|One brain decides, the devices only carry.
+SD-WAN|Software-defined Wide Area Network|The same for the lines between your offices.
+SFP|Small Form-factor Pluggable|The small metal module in the switch, 1 gigabit.
+SIEM|Security Information and Event Management|Puts the diaries of all devices next to each other, and sees the pattern.
+SIP|Session Initiation Protocol|Makes the phone ring.
+SLAAC|Stateless Address Autoconfiguration|An IPv6 address without any server.
+SMTPS|Simple Mail Transfer Protocol Secure|Mail with encryption.
+SOA|Start of Authority|The first record of a zone: who is responsible, and which version is it?
+SSE|Security Service Edge|SASE without the network half.
+SSL|Secure Sockets Layer|The old name for TLS. The thing is dead, the name lives on.
+STP|Spanning Tree Protocol|Prevents circles between switches. Also: shielded twisted pair, a cable.
+SVI|Switch Virtual Interface|The IP address of a VLAN on a switch.
+TACACS+|Terminal Access Controller Access Control System Plus|Checks each single command of an administrator.
+TFTP|Trivial File Transfer Protocol|Tiny, without a password. Switches fetch their software with it.
+TTL|Time to Live|How many routers a packet may still pass. In DNS: how long you may remember the answer.
+TX|Transmitter|The fiber or wire on which you speak.
+URL|Uniform Resource Locator|The complete address of a page.
+UTP|Unshielded Twisted Pair|The usual network cable.
+VIP|Virtual IP|An address that belongs to a group, and not to a device.
+VLSM|Variable Length Subnet Mask|Pieces of different size from one cake.
+VPC|Virtual Private Cloud|Your own fenced-off network at the provider.
+VXLAN|Virtual Extensible Local Area Network|VLANs in an envelope, 16 million of them.
+WPS|Wi-Fi Protected Setup|Connecting at the push of a button. Comfortable, and best switched off.
+ZTA|Zero Trust Architecture|"He is already in the building" is not an argument.`;
+const cut = t => t.split('\n').map(l => l.split('|'));
+// [short name, meaning, sentence, lists]
+export const ACRONYMS = [...cut(A).map(a => [...a, BOTH.includes(a[0].toUpperCase()) ? 'A+, Network+' : 'A+']), ...cut(N).map(a => [...a, 'Network+'])].sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }));

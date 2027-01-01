@@ -392,3 +392,6 @@ dialog::backdrop{background:rgb(8 12 28/.55)}
 .areas ul{margin:12px 0 20px;padding:0;list-style:none}.areas li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 5.5em;gap:14px;align-items:center;padding:6px 0}.areas .weak li{grid-template-columns:minmax(0,1fr) 5.5em}
 .objs a.seen::after{content:" \2713";color:var(--ok)}
 @media (max-width:760px){.mrow{grid-template-columns:minmax(0,1fr)}.areas li{grid-template-columns:minmax(0,1fr) 5.5em}.areas li .bar{display:none}}
+table.intext{border-collapse:collapse;margin:6px 0 18px;font-size:.98rem;font-variant-numeric:tabular-nums}.intext th,.intext td{padding:6px 22px 6px 0;border-bottom:1px solid var(--line);text-align:left}.intext thead th{color:var(--muted);font-weight:600}
+.lst{white-space:nowrap;color:var(--muted);font-size:.85em}
+@media (max-width:760px){.intext th,.intext td{padding-right:13px;font-size:.93rem}.intext tr>:last-child{padding-right:0}}

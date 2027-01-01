@@ -1,6 +1,6 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1: the ticket desk. What to do first, what to write down, and when to give a ticket away.
-import { R, Q, K } from './lib.js?v=20270101071918';
+import { R, Q, K } from './lib.js?v=20270101075851';
 export const items = [
   R('td-anatomy', 'What is a ticket, really?',
     "On your first day, somebody will show you a list. It has forty lines, each line is a person who is waiting, and the list has a name: ServiceNow, Jira Service Management, Freshservice, or something that a former colleague built in 2011 and that nobody dares to touch. They look different and they all ask the same questions. Learn the questions, and you can work with any of them by lunchtime.",

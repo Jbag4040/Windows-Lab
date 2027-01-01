@@ -1,13 +1,13 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Puts the plates of art.js on the page: large and quiet behind everything, sharp at the head of a lesson, and small in
 // the course outline. They are decoration, so screen readers skip them.
-import { paint } from './art.js?v=20270101071918';
-import { plateOf } from './art-map.js?v=20270101071918';
+import { paint } from './art.js?v=20270101075851';
+import { plateOf } from './art-map.js?v=20270101075851';
 
 const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme:dark)') : { matches: false, addEventListener() {} };
 // A page that shows this one may choose the theme with data-theme on the root element; otherwise the system decides.
 export const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && media.matches); };
-const COURSES = { basics: { id: 'course-basics', plate: 'consoles', ink: 'navy' }, remote: { id: 'course-remote', plate: 'sessions', ink: 'indigo', opt: { n: 9, x: .1 } }, aplus: { id: 'course-aplus', plate: 'decide', ink: 'pine' }, practice: { id: 'course-practice', plate: 'fault', ink: 'wine' } };
+const COURSES = { basics: { id: 'course-basics', plate: 'consoles', ink: 'navy' }, remote: { id: 'course-remote', plate: 'sessions', ink: 'indigo', opt: { n: 9, x: .1 } }, aplus: { id: 'course-aplus', plate: 'decide', ink: 'pine' }, netplus: { id: 'course-netplus', plate: 'spine', ink: 'sea' }, practice: { id: 'course-practice', plate: 'fault', ink: 'wine' } };
 const HOME = { id: 'harborpine-6', plate: 'chart', ink: 'navy', opt: { x: .86, y: .64 } }, GUIDE = { id: 'guide', plate: 'chart', ink: 'navy', opt: { x: .5, y: .5 } };
 
 export function createScenery({ backdrop, plate }) {
