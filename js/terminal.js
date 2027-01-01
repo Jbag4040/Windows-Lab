@@ -1,5 +1,5 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { CLEAR } from './sim/shell.js?v=20270101024846';
+import { CLEAR } from './sim/shell.js?v=20270101035416';
 // Terminal window: prints colored output, reads input, keeps the history, and completes with Tab as PowerShell does.
 export function createTerminal({ out, input, promptEl, titleEl, box, onCommand }) {
   let shell = null, cmds = [], pos = 0, tab = null, leave = false;

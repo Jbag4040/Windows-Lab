@@ -1,23 +1,23 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20270101024846';
-import { createShell } from './sim/shell.js?v=20270101024846';
-import { createTerminal } from './terminal.js?v=20270101024846';
-import { createEditor } from './editor.js?v=20270101024846';
-import { createScenery } from './scenery.js?v=20270101024846';
-import { initMobile } from './mobile.js?v=20270101024846';
-import { startDemo } from './demo.js?v=20270101024846';
-import { store } from './store.js?v=20270101024846';
-import { html, line, esc, words } from './text.js?v=20270101024846';
-import { netmap } from './netmap.js?v=20270101024846';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101024846';
-import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101024846';
-import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101024846';
-import { EXAMS, CHECKED } from './exams.js?v=20270101024846';
-import { QUESTIONS, story } from './interview.js?v=20270101024846';
-import { createReport } from './report.js?v=20270101024846';
-import { createAccount } from './account.js?v=20270101024846';
-import { accountBox } from './account-ui.js?v=20270101024846';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101024846';
+import { courses } from './course/index.js?v=20270101035416';
+import { createShell } from './sim/shell.js?v=20270101035416';
+import { createTerminal } from './terminal.js?v=20270101035416';
+import { createEditor } from './editor.js?v=20270101035416';
+import { createScenery } from './scenery.js?v=20270101035416';
+import { initMobile } from './mobile.js?v=20270101035416';
+import { startDemo } from './demo.js?v=20270101035416';
+import { store } from './store.js?v=20270101035416';
+import { html, line, esc, words } from './text.js?v=20270101035416';
+import { netmap } from './netmap.js?v=20270101035416';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270101035416';
+import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270101035416';
+import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270101035416';
+import { EXAMS, CHECKED } from './exams.js?v=20270101035416';
+import { QUESTIONS, story } from './interview.js?v=20270101035416';
+import { createReport } from './report.js?v=20270101035416';
+import { createAccount } from './account.js?v=20270101035416';
+import { accountBox } from './account-ui.js?v=20270101035416';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270101035416';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }

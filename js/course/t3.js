@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 3: users, groups and permissions
-import { L, S, R, Q, K, has, same } from './lib.js?v=20270101024846';
-import { allowed, aclOf } from '../sim/world.js?v=20270101024846';
+import { L, S, R, Q, K, has, same } from './lib.js?v=20270101035416';
+import { allowed, aclOf } from '../sim/world.js?v=20270101035416';
 const P = { kind: 'ps' }, A = { kind: 'ps', elevated: true };
 const inG = (v, g, u) => v.m().groups[g]?.m.some(x => same(x, u) || x.toLowerCase().endsWith('\\' + u.toLowerCase()));
 const may = (v, who, p, need, n) => allowed(v.W, v.m(n), who, false, v.chain(p, n), need);
