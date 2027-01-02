@@ -13,7 +13,7 @@ export const Q = (s, o, why, ref) => ({ s, o, why, ref }); // the first option i
 export const K = (id, title, qs, o = {}) => ({ id, title, kind: 'quiz', pass: 80, questions: qs, ...o });
 export const same = (a, b) => String(a ?? '').toLowerCase() === String(b ?? '').toLowerCase();
 export const has = (s, ...ws) => ws.every(w => w instanceof RegExp ? w.test(s ?? '') : (s ?? '').toLowerCase().includes(w.toLowerCase()));
-export const labels = (t, ...ks) => ks.every(k => new RegExp(`^\\s*${k}\\s*:\\s*\\S+`, 'mi').test(t ?? '')); // "Cause: ..." lines in a note
+export const labels = (t, ...ks) => ks.every(k => new RegExp(`^\\s*${k}\\s*[:：]\\s*\\S+`, 'mi').test(t ?? '')); // "Cause: ..." lines in a note
 // A practice scenario: a ticket, and what is expected of the work. Nothing is checked while the learner works. The
 // work is handed in, and then it is a pass or a fail.   expect: [[what must be true, check, what is said if it is not]]
 export const P = (id, title, o) => ({ id, title, kind: 'practice', start: { ...o.on, setup: o.setup, cwd: o.cwd }, from: o.from, body: ps(o.body), expect: o.expect.map(([text, check, miss]) => ({ text, check, miss })), sol: o.sol, tools: [...new Set(cmds(o.sol).map(word))], check: v => o.expect.every(e => e[1](v)), talk: o.talk, direction: o.direction, debrief: ps(o.debrief), key: o.key, source: o.source, area: o.area, resume: o.resume, expectErrors: o.expectErrors });
