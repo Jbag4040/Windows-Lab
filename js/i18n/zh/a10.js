@@ -20,8 +20,7 @@ export default {
     "命令提示符（批处理）"
    ],
    [
-    "`report.ps1`，里面有一行 `Get-Service",
-    "Export-Csv`",
+    "`report.ps1`，里面有一行 `Get-Service | Export-Csv`",
     "PowerShell"
    ],
    [

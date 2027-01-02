@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // A+ Core 2, area 4: operational procedures, and the practice exam. Objectives 4.1 to 4.10.
-import { L, R, Q, K, M, T, O, talk, labels } from './lib.js?v=20270102030611';
-import { DOC, doc } from './c1.js?v=20270102030611';
+import { L, R, Q, K, M, T, O, talk, labels } from './lib.js?v=20270102043904';
+import { DOC, doc } from './c1.js?v=20270102043904';
 export const paper = [
   O('4.1', R('a-records', 'Paper that saves you at three in the morning',
     "You have learned to write a ticket in the chapter *The Ticket Desk*. The exam asks for the whole library around it. Each of these papers answers one question that somebody will ask at the worst possible moment.",

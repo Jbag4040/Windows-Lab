@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Walks the tree that parse.js makes: variables, operators, loops, functions, the pipeline and the binding of parameters.
-import { parse, PSParseError } from './parse.js?v=20270102030611';
-import { TYPE, obj, typeOf, Hash, Span, Secure, Block, isObj, str, truthy, toNum, toDate, list, prop, keyOf, cmp, sortCmp, like, rx, dateFmt, DAYS, FORMAT } from './objects.js?v=20270102030611';
-import { locate, can, write, norm } from './fs.js?v=20270102030611';
-import { DOMAIN, NB } from './world.js?v=20270102030611';
+import { parse, PSParseError } from './parse.js?v=20270102043904';
+import { TYPE, obj, typeOf, Hash, Span, Secure, Block, isObj, str, truthy, toNum, toDate, list, prop, keyOf, cmp, sortCmp, like, rx, dateFmt, DAYS, FORMAT } from './objects.js?v=20270102043904';
+import { locate, can, write, norm } from './fs.js?v=20270102043904';
+import { DOMAIN, NB } from './world.js?v=20270102043904';
 
 export const CMDS = new Map(), EXES = new Map(), ALIAS = new Map();
 const COMMON = 'ErrorAction|ea ErrorVariable|ev WarningAction|wa InformationAction OutVariable|ov OutBuffer PipelineVariable|pv Verbose|vb? Debug|db? WhatIf|wi? Confirm|cf?';

@@ -20,8 +20,7 @@ export default {
     "Command Prompt (แบตช์)"
    ],
    [
-    "`report.ps1` ที่มีบรรทัด `Get-Service",
-    "Export-Csv`",
+    "`report.ps1` ที่มีบรรทัด `Get-Service | Export-Csv`",
     "PowerShell"
    ],
    [

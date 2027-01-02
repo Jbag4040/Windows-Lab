@@ -20,8 +20,7 @@ export default {
     "Símbolo del sistema (batch)"
    ],
    [
-    "`report.ps1` con la línea `Get-Service",
-    "Export-Csv`",
+    "`report.ps1` con la línea `Get-Service | Export-Csv`",
     "PowerShell"
    ],
    [

@@ -20,8 +20,7 @@ export default {
     "コマンド プロンプト（バッチ）"
    ],
    [
-    "`Get-Service",
-    "Export-Csv` の行がある `report.ps1`",
+    "`Get-Service | Export-Csv` の行がある `report.ps1`",
     "PowerShell"
    ],
    [

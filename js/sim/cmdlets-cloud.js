@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Microsoft 365: the accounts in Entra ID (Microsoft Graph PowerShell) and the mailboxes in Exchange Online.
 // The tenant is made from the directory of the company when a command first needs it. cloudOf(W) gives it to a lesson.
-import { cmdlet, PSError } from './eval.js?v=20270102030611';
-import { obj, str, truthy, toNum, toDate, list, Hash, Block, isObj, like, wild, VIEWS } from './objects.js?v=20270102030611';
-import { DOMAIN, NB, adUser, NOW } from './world.js?v=20270102030611';
+import { cmdlet, PSError } from './eval.js?v=20270102043904';
+import { obj, str, truthy, toNum, toDate, list, Hash, Block, isObj, like, wild, VIEWS } from './objects.js?v=20270102043904';
+import { DOMAIN, NB, adUser, NOW } from './world.js?v=20270102043904';
 const G = { mod: 'Microsoft.Graph' }, X = { mod: 'ExchangeOnlineManagement' }, MB = 2 ** 20, GB = 2 ** 30;
 const guid = s => { let h = 2166136261, o = ''; for (let i = 0; i < 32; i++) { h = Math.imul(h ^ (s.charCodeAt(i % s.length) + i), 16777619) >>> 0; o += (h & 15).toString(16); } return `${o.slice(0, 8)}-${o.slice(8, 12)}-4${o.slice(13, 16)}-a${o.slice(17, 20)}-${o.slice(20)}`; };
 export const SKUS = [{ part: 'SPE_E3', name: 'Microsoft 365 E3', total: 12 }, { part: 'EXCHANGESTANDARD', name: 'Exchange Online (Plan 1)', total: 2 }].map(k => ({ ...k, id: guid(k.part) }));
