@@ -1,7 +1,7 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 1, chapter 5: networking from the command line
-import { L, S, R, Q, K, has, same } from './lib.js?v=20270102043904';
-import { mkProc, nic, connect, resolve, ping, path } from '../sim/world.js?v=20270102043904';
+import { L, S, R, Q, K, has, same } from './lib.js?v=20270102060342';
+import { mkProc, nic, connect, resolve, ping, path } from '../sim/world.js?v=20270102060342';
 const P = { kind: 'ps' }, A = { kind: 'ps', elevated: true }, TNC = 'test-netconnection|test-connection|ping';
 const T0 = Date.UTC(2026, 10, 16, 8, 12);
 export const items = [

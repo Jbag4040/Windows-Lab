@@ -1,12 +1,12 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, second collection: more servers, more network, and eight more bad days
-import { P, same, labels } from './lib.js?v=20270102043904';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkService, mkRule, mkAcl, dhcpAsk, firewall } from './practice-kit.js?v=20270102043904';
-import { ADM, DAY, user, inG, calm, fresh, free, reach } from './p1.js?v=20270102043904';
-import { person, csvOf } from './p3.js?v=20270102043904';
-import { findSvc, stopSvc } from '../sim/ops.js?v=20270102043904';
-import { regGet, regSet } from '../sim/exes2.js?v=20270102043904';
-import { http } from '../sim/exes.js?v=20270102043904';
+import { P, same, labels } from './lib.js?v=20270102060342';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, resolve, ping, mkProc, mkService, mkRule, mkAcl, dhcpAsk, firewall } from './practice-kit.js?v=20270102060342';
+import { ADM, DAY, user, inG, calm, fresh, free, reach } from './p1.js?v=20270102060342';
+import { person, csvOf } from './p3.js?v=20270102060342';
+import { findSvc, stopSvc } from '../sim/ops.js?v=20270102060342';
+import { regGet, regSet } from '../sim/exes2.js?v=20270102060342';
+import { http } from '../sim/exes.js?v=20270102060342';
 
 const A = 'BUILTIN\\Administrators', web = (v, from, url) => http({ W: v.W, m: v.m(from) }, url).status === 200;
 const run = (v, m, s) => findSvc(v.m(m), s)?.Status === 'Running', auto = (v, m, s) => findSvc(v.m(m), s)?.StartType === 'Automatic', vm = (v, n) => v.m('HV01').vms.find(x => x.Name === n);

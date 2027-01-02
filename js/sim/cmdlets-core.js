@@ -1,13 +1,13 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Cmdlets that work with objects, text and files.
-import { cmdlet, CMDS, ALIAS, EXES, PSError, Scope, callBlock, runCollect, exec, unwrap, parse, bind, invokeCmdlet, format, fileErr, envGet, envAll, report, cast, setVar, collect, ownModule, ownModules, loadModule } from './eval.js?v=20270102043904';
-import { obj, TYPE, typeOf, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, sortCmp, cmp, like, wild, rx, table, listView, VIEWS, FORMAT, render, propNames, dateFmt, keyOf, bytes } from './objects.js?v=20270102043904';
-import { locate, norm, can, put, write, mkdirs, clone, size, walk, total, weigh, trimFull, D, F, aclOf } from './fs.js?v=20270102043904';
-import { glob } from './cmd.js?v=20270102043904';
-import { regPath, regGet, regKids, regHas, regSet, hash } from './exes2.js?v=20270102043904';
-import { idName } from './exes.js?v=20270102043904';
-import { rightsName, ADM, NB, adUser, isLocalAdmin, SYS } from './world.js?v=20270102043904';
-import { CLEAR } from './cmd.js?v=20270102043904';
+import { cmdlet, CMDS, ALIAS, EXES, PSError, Scope, callBlock, runCollect, exec, unwrap, parse, bind, invokeCmdlet, format, fileErr, envGet, envAll, report, cast, setVar, collect, ownModule, ownModules, loadModule } from './eval.js?v=20270102060342';
+import { obj, TYPE, typeOf, prop, str, truthy, toNum, toDate, list, Hash, Span, Secure, Block, isObj, sortCmp, cmp, like, wild, rx, table, listView, VIEWS, FORMAT, render, propNames, dateFmt, keyOf, bytes } from './objects.js?v=20270102060342';
+import { locate, norm, can, put, write, mkdirs, clone, size, walk, total, weigh, trimFull, D, F, aclOf } from './fs.js?v=20270102060342';
+import { glob } from './cmd.js?v=20270102060342';
+import { regPath, regGet, regKids, regHas, regSet, hash } from './exes2.js?v=20270102060342';
+import { idName } from './exes.js?v=20270102060342';
+import { rightsName, ADM, NB, adUser, isLocalAdmin, SYS } from './world.js?v=20270102060342';
+import { CLEAR } from './cmd.js?v=20270102060342';
 
 const U = { mod: 'Microsoft.PowerShell.Utility' }, C = { mod: 'Microsoft.PowerShell.Core' };
 const P = (c, v) => c.err(v); const text = v => str(v);
