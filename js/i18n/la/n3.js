@@ -7,14 +7,14 @@ export default {
  },
  "n-route-add": {
   "title": "Index viae deest",
-  "body": "Turma retis novum itineratrum in pegmate posuit, `RTR-HQ`. Nondum data portat, et hoc luxuria est: in eo discere licet. Ad id pervenis ut ad commutatrum, cum `ssh netadmin@RTR-HQ`.\n\nFiliam attingere potest, quia hanc viam a vicino suo per OSPF didicit. Sed clientes in sede principali, `10.20.10.0/24`, non novit. Itaque fasciculos eorum in interrete mittit, ultimum refugium suum, et ibi nemo id curat. Index viae deficiens non significat «nulla via». Significat **falsam viam**.\n\n`ip route` indicem viae scribit: rete, personam eius, et proximum itineratrum in via. Proximum itineratrum meta non est. Proximum compitum est.",
+  "body": "Turma retis novum itineratrum in pegmate posuit, `RTR-HQ`. Nondum data portat, et hoc luxuria est: in eo discere licet. Ad id pervenis ut ad commutatrum, cum `ssh netadmin@RTR-HQ`.\n\nFiliam attingere potest, quia hanc viam a vicino suo per OSPF didicit. Sed clientes in sede principali, `10.20.10.0/24`, non novit. Itaque fasciculos eorum in interrete mittit, ultimum refugium suum, et ibi nemo id curat. Index viae deficiens non significat «nulla via». Significat **falsam viam**.\n\n`ip route` indicem viae scribit: rete, larvam eius, et proximum itineratrum in via. Proximum itineratrum meta non est. Proximum compitum est.",
   "task": "In `RTR-HQ` tabulam itinerum inspice, et mitte ping ad `10.20.10.14`. Adde viam staticam ad `10.20.10.0/24` per `10.20.0.1`. Iterum mitte ping donec respondeat, serva cum `write memory`, et abi.",
   "key": "Nullum scriptum significat: via praefinita id capit.",
   "linux": "`ip route add 10.20.10.0/24 via 10.20.0.1`",
   "anatomy": [
    "indicem viae scribere",
    "ad hoc rete",
-   "cum hac persona",
+   "cum hac larva",
    "deinde hoc itineratrum roga"
   ]
  },
@@ -65,7 +65,7 @@ export default {
  },
  "n-pat": {
   "title": "Omnes per unam ianuam",
-  "body": "`RTR-HQ` lineam in interrete habet, `Gi0/2`, cum inscriptione publica `203.0.113.10`. Nunc servitores et clientes per eam exire debent, omnes cum hac una inscriptione. Hoc est PAT, et tribus sententiis eget.\n\n**Quis** transferri potest? Index accessus id dicit: `access-list 1 permit 10.20.0.0 0.0.255.255`. Secundus numerus est **persona inversa** (wildcard mask), persona extrorsum versa: 0 significat «aequale esse debet», 255 significat «nihil curo».\n\n**Ubi** est intus, et ubi est foris? `ip nat inside` in portu ad societatem, `ip nat outside` in eo ad interrete. Si unum eorum oblivisceris, nihil fit, et nullus nuntius tibi dicit. **Quid** faciendum est? `ip nat inside source list 1 interface Gi0/2 overload`: omnes in indice 1 inscriptionem huius portus accipiunt, et multi simul.",
+  "body": "`RTR-HQ` lineam in interrete habet, `Gi0/2`, cum inscriptione publica `203.0.113.10`. Nunc servitores et clientes per eam exire debent, omnes cum hac una inscriptione. Hoc est PAT, et tribus sententiis eget.\n\n**Quis** transferri potest? Index accessus id dicit: `access-list 1 permit 10.20.0.0 0.0.255.255`. Secundus numerus est **larva inversa** (wildcard mask), larva extrorsum versa: 0 significat «aequale esse debet», 255 significat «nihil curo».\n\n**Ubi** est intus, et ubi est foris? `ip nat inside` in portu ad societatem, `ip nat outside` in eo ad interrete. Si unum eorum oblivisceris, nihil fit, et nullus nuntius tibi dicit. **Quid** faciendum est? `ip nat inside source list 1 interface Gi0/2 overload`: omnes in indice 1 inscriptionem huius portus accipiunt, et multi simul.",
   "task": "Constitue PAT in `RTR-HQ`: index 1 `10.20.0.0/16` permittit, `Gi0/0` intus est, `Gi0/2` foris est, et omnes cum inscriptione `Gi0/2` exeunt. Inspice `show ip nat translations`, et serva.",
   "key": "Quis, ubi, quid. Et unus portus pro quaque parte.",
   "linux": "`nft add rule nat postrouting oif eth2 masquerade`",
@@ -324,14 +324,14 @@ export default {
     "Q pro titulo, X pro aditu in portu."
    ],
    [
-    "Quid persona inversa 0.0.0.255 in indice accessus significat?",
+    "Quid larva inversa 0.0.0.255 in indice accessus significat?",
     [
      "Ultimus numerus quilibet esse potest",
      "Solum ultimus numerus comparatur",
      "Index pro una inscriptione valet",
      "Regula per 255 momenta valet"
     ],
-    "Persona est extrorsum versa."
+    "Larva est extrorsum versa."
    ]
   ]
  }

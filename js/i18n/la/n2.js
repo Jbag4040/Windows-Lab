@@ -111,13 +111,13 @@ export default {
  },
  "n-subnets": {
   "title": "Placentam secare",
-  "body": "Inscriptio IPv4 numerus cum 32 bitis est, et eam ut quattuor numeros scribimus solum quia homines 32 bita legere non possunt. Persona (mask) dicit ubi via finiatur et numerus domus incipiat. `/24` significat: prima 24 bita via sunt.\n\n## Quis quo uti possit\n\n**Inscriptiones publicae** semel in mundo exsistunt, et aliquis eas locat. **Inscriptionibus privatis** omnes uti possunt, et nullum itineratrum in interreti eas transmittit. Documentum **RFC 1918** tres nominat: `10.0.0.0/8`, `172.16.0.0/12` (ergo 172.16 ad 172.31), et `192.168.0.0/16`.\n\n**APIPA**, 169.254.x.x, est quod computatrum sibi dat cum nullus servitor DHCP respondet. **Loopback** aut **localhost**, 127.0.0.1, ipsum computatrum est.\n\n## Classes: historia cum loco in examine\n\nOlim solus primus numerus decernebat quam magnum rete esset. **Classis A**: 1 ad 126, persona /8. **Classis B**: 128 ad 191, /16. **Classis C**: 192 ad 223, /24. **Classis D**: 224 ad 239, pro multicast. **Classis E**: 240 ad 255, pro experimentis. Numerus 127 deest quia loopback est. Nemo hodie sic aedificat, et homines adhuc «classem C» dicunt cum /24 significant.\n\n## Via moderna\n\n**CIDR** classes abiecit: persona quaelibet esse potest, cum linea obliqua scripta. Et **VLSM** significat partes unius retis diversas magnitudines habere posse. Magna pars officio, et minima lineae inter duo itineratra.\n\n| Persona | Cum punctis | Inscriptiones | Utiles |\n| --- | --- | --- | --- |\n| /24 | 255.255.255.0 | 256 | 254 |\n| /25 | 255.255.255.128 | 128 | 126 |\n| /26 | 255.255.255.192 | 64 | 62 |\n| /27 | 255.255.255.224 | 32 | 30 |\n| /28 | 255.255.255.240 | 16 | 14 |\n| /29 | 255.255.255.248 | 8 | 6 |\n| /30 | 255.255.255.252 | 4 | 2 |\n\n## Artificium pro examine\n\nDeme numerum personae gravem de 256. Hic est **gradus**. Exemplum: `10.20.0.77/27`. Persona in 224 finitur, et 256 − 224 = 32. Ergo retia in 0, 32, 64, 96 incipiunt. 77 inter 64 et 96 habitat. Rete est `10.20.0.64`, broadcast ultima est ante proximum rete, `10.20.0.95`, et omnia in medio machinarum sunt: `.65` ad `.94`.\n\nScribe tabulam in charta quam accipis, antequam primam quaestionem inspicias. Duo minuta postulat, et se quinquies solvit."
+  "body": "Inscriptio IPv4 numerus cum 32 bitis est, et eam ut quattuor numeros scribimus solum quia homines 32 bita legere non possunt. Larva (mask) dicit ubi via finiatur et numerus domus incipiat. `/24` significat: prima 24 bita via sunt.\n\n## Quis quo uti possit\n\n**Inscriptiones publicae** semel in mundo exsistunt, et aliquis eas locat. **Inscriptionibus privatis** omnes uti possunt, et nullum itineratrum in interreti eas transmittit. Documentum **RFC 1918** tres nominat: `10.0.0.0/8`, `172.16.0.0/12` (ergo 172.16 ad 172.31), et `192.168.0.0/16`.\n\n**APIPA**, 169.254.x.x, est quod computatrum sibi dat cum nullus servitor DHCP respondet. **Loopback** aut **localhost**, 127.0.0.1, ipsum computatrum est.\n\n## Classes: historia cum loco in examine\n\nOlim solus primus numerus decernebat quam magnum rete esset. **Classis A**: 1 ad 126, larva /8. **Classis B**: 128 ad 191, /16. **Classis C**: 192 ad 223, /24. **Classis D**: 224 ad 239, pro multicast. **Classis E**: 240 ad 255, pro experimentis. Numerus 127 deest quia loopback est. Nemo hodie sic aedificat, et homines adhuc «classem C» dicunt cum /24 significant.\n\n## Via moderna\n\n**CIDR** classes abiecit: larva quaelibet esse potest, cum linea obliqua scripta. Et **VLSM** significat partes unius retis diversas magnitudines habere posse. Magna pars officio, et minima lineae inter duo itineratra.\n\n| Larva | Cum punctis | Inscriptiones | Utiles |\n| --- | --- | --- | --- |\n| /24 | 255.255.255.0 | 256 | 254 |\n| /25 | 255.255.255.128 | 128 | 126 |\n| /26 | 255.255.255.192 | 64 | 62 |\n| /27 | 255.255.255.224 | 32 | 30 |\n| /28 | 255.255.255.240 | 16 | 14 |\n| /29 | 255.255.255.248 | 8 | 6 |\n| /30 | 255.255.255.252 | 4 | 2 |\n\n## Artificium pro examine\n\nDeme numerum larvae gravem de 256. Hic est **gradus**. Exemplum: `10.20.0.77/27`. Larva in 224 finitur, et 256 − 224 = 32. Ergo retia in 0, 32, 64, 96 incipiunt. 77 inter 64 et 96 habitat. Rete est `10.20.0.64`, broadcast ultima est ante proximum rete, `10.20.0.95`, et omnia in medio machinarum sunt: `.65` ad `.94`.\n\nScribe tabulam in charta quam accipis, antequam primam quaestionem inspicias. Duo minuta postulat, et se quinquies solvit."
  },
  "n-step": {
   "title": "Gradus",
-  "body": "Nunc tu. Computatrum inscriptionem `10.20.0.200/28` habet, et aliquis scire vult qui vicini eius sint. Quattuor numeris eges: reti, prima inscriptione utili, ultima inscriptione utili, broadcast.\n\nPersona `/28` in 240 finitur. Ergo gradus est 256 − 240 = 16. Numera sursum gradibus 16 donec 200 transieris. Ultimus ante id rete tuum est. Broadcast unum ante proximum rete est.\n\nPowerShell pro te numerare potest, sed semel in capite fac. In examine PowerShell non est.",
+  "body": "Nunc tu. Computatrum inscriptionem `10.20.0.200/28` habet, et aliquis scire vult qui vicini eius sint. Quattuor numeris eges: reti, prima inscriptione utili, ultima inscriptione utili, broadcast.\n\nLarva `/28` in 240 finitur. Ergo gradus est 256 − 240 = 16. Numera sursum gradibus 16 donec 200 transieris. Ultimus ante id rete tuum est. Broadcast unum ante proximum rete est.\n\nPowerShell pro te numerare potest, sed semel in capite fac. In examine PowerShell non est.",
   "task": "Computa quattuor inscriptiones pro `10.20.0.200/28`, et scribe eas in `C:\\Reports\\subnet.txt`, unam per versum: `Network: ...`, `First: ...`, `Last: ...`, `Broadcast: ...`.",
-  "key": "256 minus persona gradus est.",
+  "key": "256 minus larva gradus est.",
   "linux": "`ipcalc 10.20.0.200/28` responsum dat, et nihil docet.",
   "anatomy": [
    "gradus: 16",
@@ -127,7 +127,7 @@ export default {
  },
  "n-vlsm": {
   "title": "Quattuor hospites, una placenta",
-  "body": "Sedes principalis novum rete accipit, `10.20.40.0/24`, et quattuor greges partem eius volunt. Officium 100 machinas habet, horreum 50, camerae 20, et linea inter duo itineratra exacte 2 eget.\n\nCum partibus aequalibus hoc non succedit: quater `/26` singulis 62 dat, et officium non capitur. Ergo partes **diversae magnitudinis** secas, et hoc VLSM est. Regula quae te servat: **incipe a maxima**. Tum omnis pars sua sponte in recto numero incipit, et nihil alii superponitur.\n\nPro quoque grege sume minimam personam quae satis magna est. Numera inscriptiones utiles: duae semper perduntur, una reti et una broadcast. Ergo 100 machinae `/25` egent, quod 126 habet.",
+  "body": "Sedes principalis novum rete accipit, `10.20.40.0/24`, et quattuor greges partem eius volunt. Officium 100 machinas habet, horreum 50, camerae 20, et linea inter duo itineratra exacte 2 eget.\n\nCum partibus aequalibus hoc non succedit: quater `/26` singulis 62 dat, et officium non capitur. Ergo partes **diversae magnitudinis** secas, et hoc VLSM est. Regula quae te servat: **incipe a maxima**. Tum omnis pars sua sponte in recto numero incipit, et nihil alii superponitur.\n\nPro quoque grege sume minimam larvam quae satis magna est. Numera inscriptiones utiles: duae semper perduntur, una reti et una broadcast. Ergo 100 machinae `/25` egent, quod 126 habet.",
   "task": "Scribe consilium in `C:\\Reports\\plan.txt`, unum versum pro quoque grege: `Office: 10.20.40.0/25`, et eodem modo `Warehouse`, `Cameras` et `Line`. Omnis pars quam minima esse debet, intra `10.20.40.0/24` iacere, et nulli aliarum superponi.",
   "key": "Maxima pars prima.",
   "linux": "`ipcalc` cum `--split` idem opus facit.",
@@ -349,7 +349,7 @@ export default {
     "256 − 224 = 32. Retia in 0, 32, 64, 96 incipiunt."
    ],
    [
-    "Reti pro 50 machinis eges et quam minimum perdere vis. Quae persona?",
+    "Reti pro 50 machinis eges et quam minimum perdere vis. Quae larva?",
     [
      "/26",
      "/25",
@@ -394,7 +394,7 @@ export default {
      "Subretia diversae magnitudinis in uno reti",
      "Eandem inscriptionem in duobus computatris simul",
      "VLAN cum pluribus quam 4094 numeris",
-     "Inscriptiones sine ulla persona subretis"
+     "Inscriptiones sine ulla larva subretis"
     ],
     "Magna pars officio, minima lineae."
    ],
