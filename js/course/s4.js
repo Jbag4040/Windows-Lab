@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 4: network services for the remote network engineer
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270102030611';
-import { ADM, csv, onM } from './s1.js?v=20270102030611';
-import { NOW, connect, nic, ping, path, resolve, dhcpAsk } from '../sim/world.js?v=20270102030611';
-import { findSvc, syncSwitch } from '../sim/ops.js?v=20270102030611';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270102043904';
+import { ADM, csv, onM } from './s1.js?v=20270102043904';
+import { NOW, connect, nic, ping, path, resolve, dhcpAsk } from '../sim/world.js?v=20270102043904';
+import { findSvc, syncSwitch } from '../sim/ops.js?v=20270102043904';
 const TNC = 'test-netconnection|test-connection|ping';
 export const items = [
   R('s4-layers', 'From the cable to the name',

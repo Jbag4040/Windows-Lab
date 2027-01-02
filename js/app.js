@@ -1,25 +1,25 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
-import { courses } from './course/index.js?v=20270102030611';
-import { createShell } from './sim/shell.js?v=20270102030611';
-import { createTerminal } from './terminal.js?v=20270102030611';
-import { createEditor } from './editor.js?v=20270102030611';
-import { createScenery } from './scenery.js?v=20270102030611';
-import { initMobile } from './mobile.js?v=20270102030611';
-import { startDemo } from './demo.js?v=20270102030611';
-import { store } from './store.js?v=20270102030611';
-import { LANGS, language, locale, setLanguage, firstLanguage, translated, original, t as tr } from './i18n.js?v=20270102030611';
-import { html, line, esc, words } from './text.js?v=20270102030611';
-import { netmap } from './netmap.js?v=20270102030611';
-import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270102030611';
-import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270102030611';
-import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270102030611';
-import { ACRONYMS } from './acronyms.js?v=20270102030611';
-import { EXAMS, CHECKED, PREP } from './exams.js?v=20270102030611';
-import { QUESTIONS, story } from './interview.js?v=20270102030611';
-import { createReport } from './report.js?v=20270102030611';
-import { createAccount } from './account.js?v=20270102030611';
-import { accountBox } from './account-ui.js?v=20270102030611';
-import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270102030611';
+import { courses } from './course/index.js?v=20270102043904';
+import { createShell } from './sim/shell.js?v=20270102043904';
+import { createTerminal } from './terminal.js?v=20270102043904';
+import { createEditor } from './editor.js?v=20270102043904';
+import { createScenery } from './scenery.js?v=20270102043904';
+import { initMobile } from './mobile.js?v=20270102043904';
+import { startDemo } from './demo.js?v=20270102043904';
+import { store } from './store.js?v=20270102043904';
+import { LANGS, language, locale, setLanguage, firstLanguage, translated, original, t as tr } from './i18n.js?v=20270102043904';
+import { html, line, esc, words } from './text.js?v=20270102043904';
+import { netmap } from './netmap.js?v=20270102043904';
+import { COMMANDS, EVENTS, PORTS, WORDS, PEOPLE } from './guide-data.js?v=20270102043904';
+import { PRIORITIES, judgePriority, judgeNote } from './desk.js?v=20270102043904';
+import { due, next as plan, today, PER_DAY, STEPS, DAY } from './review.js?v=20270102043904';
+import { ACRONYMS } from './acronyms.js?v=20270102043904';
+import { EXAMS, CHECKED, PREP } from './exams.js?v=20270102043904';
+import { QUESTIONS, story } from './interview.js?v=20270102043904';
+import { createReport } from './report.js?v=20270102043904';
+import { createAccount } from './account.js?v=20270102043904';
+import { accountBox } from './account-ui.js?v=20270102043904';
+import { recordHtml, employersHtml, sample, pack, unpack, SITE } from './work.js?v=20270102043904';
 
 const $ = id => document.getElementById(id), index = new Map(), flat = {};
 for (const c of courses) { flat[c.id] = c.chapters.flatMap(k => k.items.map(item => ({ course: c, chapter: k, item }))); flat[c.id].forEach((x, i) => { x.i = i; index.set(x.item.id, x); }); }
