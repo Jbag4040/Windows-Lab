@@ -1,10 +1,10 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Native tools, part 3: what CompTIA A+ Core 2 asks for and the first two parts did not need. Editions, drive formats,
 // power plans, boot options, encryption of files, Wi-Fi, restore points, and the names of the consoles with a window.
-import { exe, EXES, cmdlet } from './eval.js?v=20270101223709';
-import { obj, str, VIEWS } from './objects.js?v=20270101223709';
-import { locate } from './fs.js?v=20270101223709';
-import { GB, adUser, connect, resolve, ownerOf, listening } from './world.js?v=20270101223709';
+import { exe, EXES, cmdlet } from './eval.js?v=20270102020527';
+import { obj, str, VIEWS } from './objects.js?v=20270102020527';
+import { locate } from './fs.js?v=20270102020527';
+import { GB, adUser, connect, resolve, ownerOf, listening } from './world.js?v=20270102020527';
 const has = (a, re) => a.some(x => re.test(x)), fail = (out, code = 1) => ({ out, code }), ELEV = 'Access is denied. You need an elevated window (Run as administrator).\n';
 
 // ---------------------------------------------------------------- tools that open a window
