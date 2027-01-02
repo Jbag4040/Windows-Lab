@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network+, area 3: network operations. Objectives 3.1 to 3.5.
-import { L, R, Q, K, M, T, O, talk, has, same } from './lib.js?v=20270102020527';
-import { ADM } from './s1.js?v=20270102020527';
-import { core, said, rt, sc } from './n1.js?v=20270102020527';
-import { switchRun } from '../sim/exes2.js?v=20270102020527';
+import { L, R, Q, K, M, T, O, talk, has, same } from './lib.js?v=20270102030611';
+import { ADM } from './s1.js?v=20270102030611';
+import { core, said, rt, sc } from './n1.js?v=20270102030611';
+import { switchRun } from '../sim/exes2.js?v=20270102030611';
 const conf = (W, n) => switchRun({ ...W, swlog: [] }, { sw: n, swMode: 'exec' }, 'show running-config'), flat = t => (t ?? '').split(/\r?\n/).map(x => x.trim()).filter(Boolean).join('\n');
 
 export const keeping = [

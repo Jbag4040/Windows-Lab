@@ -133,7 +133,7 @@ details.chap{margin-bottom:3px}
 #lesson h1{margin-bottom:.55em;font-size:1.95rem;font-weight:800;letter-spacing:-.02em;line-height:1.14}
 #lesson h2{margin:1.4em 0 .4em;font-size:1.12rem;font-weight:750}
 #lesson p,#lesson li{max-width:68ch}
-#lesson ul{margin:.2em 0 1em;padding-left:1.15em}#lesson .numbered{margin:.2em 0 1em;padding-left:1.5em}
+:lang(zh) em,:lang(ja) em{font-style:normal;font-weight:600}#lesson ul{margin:.2em 0 1em;padding-left:1.15em}#lesson .numbered{margin:.2em 0 1em;padding-left:1.5em}
 #lesson li{margin:.35em 0}
 .pmeta{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:8px;color:var(--muted);font-size:.94rem}
 .isdone{color:var(--ok);font-weight:650}
