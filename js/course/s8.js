@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Part 2, chapter 8: automation
-import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270101223709';
-import { ADM, csv, onM } from './s1.js?v=20270101223709';
-import { NOW, D, F, GB } from '../sim/world.js?v=20270101223709';
-import { regGet } from '../sim/exes2.js?v=20270101223709';
+import { L, S, R, Q, K, has, same, labels } from './lib.js?v=20270102020527';
+import { ADM, csv, onM } from './s1.js?v=20270102020527';
+import { NOW, D, F, GB } from '../sim/world.js?v=20270102020527';
+import { regGet } from '../sim/exes2.js?v=20270102020527';
 export const items = [
   R('s8-trust', 'A colleague who never asks',
     "A script is a colleague with remarkable properties. He never gets tired, never forgets a step, and works at three in the morning without complaining. He also has no judgment at all. If you tell him to delete everything in a folder whose name is empty, he will delete everything in the folder where he happens to stand, and report success.",

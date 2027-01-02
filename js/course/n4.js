@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network+, area 4: network security, and area 5: troubleshooting. Objectives 4.1 to 5.5. And the practice exam.
-import { L, S, R, Q, K, M, T, O, talk, has } from './lib.js?v=20270101223709';
-import { ADM } from './s1.js?v=20270101223709';
-import { core, said, rt, sc } from './n1.js?v=20270101223709';
-import { allows, reaches } from '../sim/ios.js?v=20270101223709';
+import { L, S, R, Q, K, M, T, O, talk, has } from './lib.js?v=20270102020527';
+import { ADM } from './s1.js?v=20270102020527';
+import { core, said, rt, sc } from './n1.js?v=20270102020527';
+import { allows, reaches } from '../sim/ios.js?v=20270102020527';
 const on = (v, n) => v.W.sw[n].cfg.saved && !v.s.sw, asked = (v, re, n) => said(v, re, n);
 
 export const guarding = [

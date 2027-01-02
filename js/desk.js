@@ -16,7 +16,11 @@ export const PRIO = new Map([...P.matchAll(/(p-[a-z]+) ([1-4])([A-Z])/g)].map(m 
 /** What is said about the chosen priority: one step away is a matter of opinion, two steps are not. */
 export function judgePriority(id, n) { const p = PRIO.get(id); if (!p) return null; const d = Math.abs(p.n - n); return { ok: !d, near: d === 1, text: `${!d ? 'We would have said the same.' : d === 1 ? `We would have said ${p.n}. One step apart, people may differ.` : `We would have said ${p.n}.`} ${p.why}` }; }
 
-const NAMED = /\b(WS-\d{3}|BR2-\w+|ADM01|DC0[12]|FS01|WEB01|PRN01|HV01|SW\d*|[a-z]\.[a-z]{2,}|GG-[\w-]+|svc-[\w-]+|(HQ|BR2)-[A-Z]\w+|[a-z]+\.harborpine\.example|\d{1,3}(\.\d{1,3}){3})\b/i, count = s => String(s ?? '').trim().split(/\s+/).filter(Boolean).length;
+const NAMED = /\b(WS-\d{3}|BR2-\w+|ADM01|DC0[12]|FS01|WEB01|PRN01|HV01|SW\d*|[a-z]\.[a-z]{2,}|GG-[\w-]+|svc-[\w-]+|(HQ|BR2)-[A-Z]\w+|[a-z]+\.harborpine\.example|\d{1,3}(\.\d{1,3}){3})\b/i, LOOSE = /[\u0e00-\u0e7f]+|[\u3040-\u30ff\u3400-\u9fff]+/g;
+// Words: counted at the spaces. Chinese, Japanese and Thai write without spaces, so two characters, or four Thai ones, count as a word
+const count = s => { const t = String(s ?? ''); let n = 0; for (const [m] of t.matchAll(LOOSE)) n += Math.ceil(m.length / (m < '\u3000' ? 4 : 2)); return n + t.replace(LOOSE, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length; };
+// A command in the answer to a customer. “Excel-Datei” or “Start-Menü” is a word and no command
+const COMMAND = /\b(Get|Set|New|Remove|Stop|Restart|Enable|Disable|Add|Invoke|Clear|Unlock|Move|Rename|Copy|Resolve|Repair|Revoke|Restore|Resume|Suspend|Close|Enter|Connect|Install|Uninstall|Register|Unregister|Checkpoint|Resize|Grant|Search|Compare|Receive|Send)-[A-Z][A-Za-z]+\b|\b(Start|Update|Backup|Test|Reset|Format|Export|Import|Show|Wait)-(Service|Computer|Process|AD[A-Z]\w+|Net\w+|VM\b|Mp\w+|Website|ScheduledTask|Job|Table|List|Csv|ComputerSecureChannel)\w*|\bevent\s*(id)?\s*\d{3,}/;
 // Passwords that were typed in this ticket: 'text' | ConvertTo-SecureString, net user name password, cmdkey /pass:
 export const secrets = log => [...new Set((log ?? []).flatMap(l => [...String(l).matchAll(/ConvertTo-SecureString\s+(?:-String\s+)?(['"])(.+?)\1|(['"])([^'"]+)\3\s*\|\s*ConvertTo-SecureString|\/pass:(\S+)|Password\s*=\s*(['"])(.+?)\6/gi)].map(m => m[2] ?? m[4] ?? m[5] ?? m[7])).filter(x => x && x.length > 5))];
 /** note: {s, c, f, p, r}: symptom, cause, fix, proof, reply. Returns [[good, sentence]]. */
@@ -28,6 +32,6 @@ export function judgeNote(note, log) {
   add(count(note.p) >= 3, 'The proof is there.', 'How do you know that it works, and who has confirmed it?');
   add(NAMED.test(inside), 'A machine or an account is named.', 'No machine and no account is named. In six months, nobody will know where this was.');
   add(!secrets(log).some(x => [inside, note.r].join('\n').includes(x)), 'There is no password in it.', 'There is a password in the note. Take it out: tickets are read by many people, and kept for years.');
-  if (String(note.r ?? '').trim()) add(count(note.r) >= 6 && !/\b[A-Z][a-z]+-[A-Z][A-Za-z]+\b|\bevent\s*(id)?\s*\d{3,}/.test(note.r), 'The customer can understand the answer.', count(note.r) < 6 ? 'The answer to the customer is very short. What was it, is it over, and what now?' : 'There is a command or an event number in the answer to the customer. Say it in words that the person knows.');
+  if (String(note.r ?? '').trim()) add(count(note.r) >= 6 && !COMMAND.test(note.r), 'The customer can understand the answer.', count(note.r) < 6 ? 'The answer to the customer is very short. What was it, is it over, and what now?' : 'There is a command or an event number in the answer to the customer. Say it in words that the person knows.');
   return out;
 }

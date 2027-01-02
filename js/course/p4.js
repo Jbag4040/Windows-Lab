@@ -1,11 +1,11 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Practice Scenarios, level 3: difficult customers. Every ticket has a conversation and a technical problem.
-import { P, talk, talked, same } from './lib.js?v=20270101223709';
-import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, ping, mkProc, mkService, mkAcl } from './practice-kit.js?v=20270101223709';
-import { ADM, DAY, user, inG, calm, members, fresh, reach } from './p1.js?v=20270101223709';
-import { person } from './p3.js?v=20270101223709';
-import { findSvc, stopSvc, syncSwitch } from '../sim/ops.js?v=20270101223709';
-import { http } from '../sim/exes.js?v=20270101223709';
+import { P, talk, talked, same } from './lib.js?v=20270102020527';
+import { NOW, D, F, GB, MB, SYS, NB, DN, ev, nic, connect, ping, mkProc, mkService, mkAcl } from './practice-kit.js?v=20270102020527';
+import { ADM, DAY, user, inG, calm, members, fresh, reach } from './p1.js?v=20270102020527';
+import { person } from './p3.js?v=20270102020527';
+import { findSvc, stopSvc, syncSwitch } from '../sim/ops.js?v=20270102020527';
+import { http } from '../sim/exes.js?v=20270102020527';
 
 const A = 'BUILTIN\\Administrators', AREA = 'Customer care';
 const said = miss => ['You brought the conversation to a good end, without doing harm.', talked, miss ?? 'The conversation is not finished, or one of your sentences made it worse.'];
