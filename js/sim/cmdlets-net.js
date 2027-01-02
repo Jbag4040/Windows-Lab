@@ -1,12 +1,12 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network cmdlets: addresses, routes, DNS, connection tests, firewall, web requests, VPN, and the DNS and DHCP servers.
-import { cmdlet, METHODS, PSError } from './eval.js?v=20270102043904';
-import { obj, TYPE, prop, str, truthy, toNum, list, Hash, Span, isObj, like, wild, dateFmt, VIEWS } from './objects.js?v=20270102043904';
-import { resolve, dnsAsk, ping, path, connect, listening, reverse, nic, isIp, maskOf, prefixOf, ipn, ips, same, dhcpAsk, DOMAIN, NB, findMachine, ownerOf, strip, inRange } from './world.js?v=20270102043904';
-import { findSvc, log } from './ops.js?v=20270102043904';
-import { http, conns, neighbors } from './exes.js?v=20270102043904';
-import { fromJ } from './cmdlets-core.js?v=20270102043904';
-import { locate, write } from './fs.js?v=20270102043904';
+import { cmdlet, METHODS, PSError } from './eval.js?v=20270102060342';
+import { obj, TYPE, prop, str, truthy, toNum, list, Hash, Span, isObj, like, wild, dateFmt, VIEWS } from './objects.js?v=20270102060342';
+import { resolve, dnsAsk, ping, path, connect, listening, reverse, nic, isIp, maskOf, prefixOf, ipn, ips, same, dhcpAsk, DOMAIN, NB, findMachine, ownerOf, strip, inRange } from './world.js?v=20270102060342';
+import { findSvc, log } from './ops.js?v=20270102060342';
+import { http, conns, neighbors } from './exes.js?v=20270102060342';
+import { fromJ } from './cmdlets-core.js?v=20270102060342';
+import { locate, write } from './fs.js?v=20270102060342';
 const N = { mod: 'NetTCPIP', cim: true }, A = { mod: 'NetAdapter', cim: true }, FW = { mod: 'NetSecurity', cim: true }, DC = { mod: 'DnsClient', cim: true };
 const ifs = c => { let l = c.m.net.adapters; if (c.has('InterfaceAlias')) l = l.filter(a => list(c.p.InterfaceAlias).some(n => like(a.Name, n))); if (c.has('InterfaceIndex')) l = l.filter(a => list(c.p.InterfaceIndex).map(toNum).includes(a.idx)); if ((c.has('InterfaceAlias') || c.has('InterfaceIndex')) && !l.length) c.fail(`No matching MSFT_NetIPInterface objects found by CIM query. Check the name of the interface with Get-NetAdapter.`); return l; };
 cmdlet('Get-NetIPConfiguration', 'Gets IP network configuration.', 'InterfaceAlias:0 InterfaceIndex Detailed? All?', c => ifs(c).filter(a => a.enabled).forEach(a => c.one(obj('NetIPConfiguration', { InterfaceAlias: a.Name, InterfaceIndex: a.idx, InterfaceDescription: a.desc, NetProfile: obj('Prof', { Name: a.up ? (a.apipa ? 'Unidentified network' : DOMAIN) : 'Disconnected' }), IPv4Address: a.up ? a.ip : null, IPv4DefaultGateway: a.gw, DNSServer: a.dns, NetAdapter: obj('NA', { Status: a.up ? 'Up' : 'Disconnected' }) }))), { ...N, alias: 'gip', ex: ['Get-NetIPConfiguration'] });

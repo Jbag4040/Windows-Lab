@@ -1,9 +1,9 @@
 /* Windows Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Network+, area 4: network security, and area 5: troubleshooting. Objectives 4.1 to 5.5. And the practice exam.
-import { L, S, R, Q, K, M, T, O, talk, has } from './lib.js?v=20270102043904';
-import { ADM } from './s1.js?v=20270102043904';
-import { core, said, rt, sc } from './n1.js?v=20270102043904';
-import { allows, reaches } from '../sim/ios.js?v=20270102043904';
+import { L, S, R, Q, K, M, T, O, talk, has } from './lib.js?v=20270102060342';
+import { ADM } from './s1.js?v=20270102060342';
+import { core, said, rt, sc } from './n1.js?v=20270102060342';
+import { allows, reaches } from '../sim/ios.js?v=20270102060342';
 const on = (v, n) => v.W.sw[n].cfg.saved && !v.s.sw, asked = (v, re, n) => said(v, re, n);
 
 export const guarding = [
@@ -145,7 +145,7 @@ export const finding = [
     "## Switching\n\n- **A network loop**: everything in the building is dead at the same moment, and all lights flash like a disco. Somebody connected two sockets with each other, or switched off spanning tree. Pull out the cable that was plugged in last.\n- **Root bridge**: everything works, but takes a detour through the oldest switch.\n- **Port roles**: *root* is the way to the chief, *designated* leads away from it, *alternate* is the reserve. **Port states**: *discarding* (older: blocking), *learning*, *forwarding*. If a computer waits half a minute after being plugged in, and then gets its address, the port went through all the states. For ports to computers, there is PortFast.\n- **Wrong VLAN assignment**: one computer has an address from a foreign network, or none.\n- **The trunk does not allow the VLAN**: on one switch it works, on the next one it does not.",
     "## Routing\n\n- **Routing table**: is there an entry for this network? On the way there *and* on the way back?\n- **Default route**: everything inside works, the internet does not.\n- **An ACL**: one thing works, another does not, between the same two computers. Cables do not do that.",
     "## Addresses\n\n- **Address pool exhaustion**: everybody who came in early works, whoever comes late gets 169.254.\n- **Incorrect default gateway**: the own network works, nothing else does.\n- **Incorrect subnet mask**: some neighbors can be reached, others cannot. This is the nastiest one on the list, because it looks like magic.\n- **Duplicate IP address**: works, does not work, works. In the ARP table, the MAC address for this IP changes.\n- **Incorrect IP address**: typed by hand, and nobody remembers why.",
-    "Read this list once more, and only the first halves of the sentences. In practice, you get the symptom and look for the word.")),
+    "Read this list once more, and only the second halves of the sentences. In practice, you get the symptom and look for the word.")),
   O('5.3', M('n-wrong-match', 'Only the symptom', { body: 'Nobody tells you the cause. You only hear this.', ask: 'Cause', rows: [['"I can reach my neighbors, but nothing outside"', 'Wrong default gateway'], ['"Some neighbors I can reach, others not"', 'Wrong subnet mask'], ['"Early birds work, late ones get 169.254"', 'Address pool exhausted'], ['"It works for a minute, then not, then again, always with this address"', 'Duplicate IP address'], ['"The whole building died at the same second, and the lights flash"', 'Network loop'], ['"I can open the page on this server, but not the shared folder"', 'An access list'], ['"After plugging in, I wait 30 seconds for the network"', 'Spanning tree port states'], ['"Everything inside works, only the internet does not"', 'Missing default route']], key: 'Neighbors yes, world no: the gateway.' })),
   O('5.3', S('n-sc-trunk', 'On this switch yes, on that one no', { ...fault(s => { Object.assign(s.vlans, { 30: 'CAMERAS' }); s.ports['Gi1/0/10'].vlan = 30; s.ports['Gi1/0/12'] = { d: 'CAM-GATE', st: 'connected', vlan: 10, shut: false, err: 0 }; Object.assign(s.ports['Gi1/0/1'], { allow: '1,10,20,99' }); }),
     body: ["The cameras in VLAN 30 get no addresses. The scope on the DHCP server is right, the helper on the router is right, and a laptop plugged directly into the router gets an address at once. So it is somewhere on `SW-CORE`.", "Two cameras are connected to it: `CAM-DOCK` and `CAM-GATE`. The line to the router `RTR-HQ` is port `Gi1/0/1`. There are two mistakes, and they are independent of each other."],
